@@ -13,7 +13,7 @@ translation: /codedeck/manual/de/nachschlagen/probleme/
 <aside class="plan">
 
 **Instructions:** Worded as questions, each answer with cause and remedy. Collect questions from field tests and feedback
- (`docs/PLAN.md`, `docs/praxistest-*`). Starting list below, add to it while writing.
+ (`docs/NOTIZEN.md`, `docs/praxistest-*`). Starting list below, add to it while writing.
 
 </aside>
 

@@ -12,7 +12,7 @@ draft: true
 <aside class="plan">
 
 **Arbeitsanweisung:** Als Fragen formuliert, je Antwort Ursache und Abhilfe. Fragen aus Praxistests und Rückmeldungen sammeln
- (`docs/PLAN.md`, `docs/praxistest-*`). Startliste unten, beim Schreiben ergänzen.
+ (`docs/NOTIZEN.md`, `docs/praxistest-*`). Startliste unten, beim Schreiben ergänzen.
 
 </aside>
 
