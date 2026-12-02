@@ -4,13 +4,20 @@ import Base from "../layouts/Base.astro";
 import AppCard from "../components/AppCard.astro";
 import Shot from "../components/Shot.astro";
 import Command from "../components/Command.astro";
-import { appsOf, featured, groups, iconOf, onWindows, previewsOf, released, shown, standalone } from "../data/apps";
+import { appsOf, appsOnShelf, featured, groups, iconOf, onWindows, previewsOf, released, shelves, shown, standalone, type App } from "../data/apps";
 
 const packages = released.map((a) => a.pkg).join(" ");
 /** Released apps that also run on Windows: the site says "for Linux" only as long as there are none. */
 const forWindows = released.filter(onWindows);
 const alsoWindows = forWindows.length > 0 ? " – some also for Windows" : "";
 const photoSorter = shown.some((a) => a.slug === "pictorix") ? "; a photo sorter" : "";
+const fileBrowser = shown.some((a) => a.slug === "filedeck") ? "; a file browser for local folders, SSH servers and cloud storage" : "";
+/** The dock rows of the first screen: the groups, then the shelves, then anything else. */
+const dockRows: { label: string; apps: App[]; tinted: boolean }[] = [
+  ...groups.map((g) => ({ label: `${g.name} · ${g.kind}`, apps: appsOf(g.id), tinted: true })),
+  ...shelves.map((sh) => ({ label: `${sh.name} · ${sh.kind}`, apps: appsOnShelf(sh.id), tinted: false })),
+  ...(standalone.length ? [{ label: "More apps", apps: standalone, tinted: false }] : []),
+].filter((row) => row.apps.length > 0);
 /** Who makes the apps and which there are, for search engines. */
 const schema = {
   "@context": "https://schema.org",
@@ -38,7 +45,7 @@ const schema = {
 ---
 <Base
   title="be spex – apps for the way you work"
-  description={`be spex makes free desktop apps for Linux${alsoWindows}: CodeDeck, which shows what your AI coding sessions do and lets you go back to any turn; quick viewers for React components (TSX/JSX), Markdown, JSON, XML, HTML, CSV, diffs and Mermaid diagrams; mail in your tray; one task in focus, with notes, in your tray; work contexts with a time log; a tidy system tray${photoSorter}.`}
+  description={`be spex makes free desktop apps for Linux${alsoWindows}: CodeDeck, which shows what your AI coding sessions do and lets you go back to any turn; quick viewers for React components (TSX/JSX), Markdown, JSON, XML, HTML, CSV, diffs and Mermaid diagrams; mail in your tray; one task in focus, with notes, in your tray; work contexts with a time log; a tidy system tray${photoSorter}${fileBrowser}.`}
   schema={schema}
 >
   <section class="hero wrap">
@@ -81,11 +88,11 @@ const schema = {
           pleasant to use. Free, open source, and made for everyday work.
         </p>
         <div class="dock">
-          {groups.map((g) => (
-            <div class="dock-group tinted">
-              <p class="dock-label">{g.name} · {g.kind}</p>
-              <ul aria-label={`${g.name}: ${g.kind}`}>
-                {appsOf(g.id).map((a) => (
+          {dockRows.map((row) => (
+            <div class:list={["dock-group", { tinted: row.tinted }]}>
+              <p class="dock-label">{row.label}</p>
+              <ul aria-label={row.label}>
+                {row.apps.map((a) => (
                   <li>
                     <a href={`/${a.slug}/`} title={`${a.name} – ${a.kind}`}>
                       <img src={iconOf(a)} alt="" width="56" height="56" />
@@ -99,22 +106,6 @@ const schema = {
               </ul>
             </div>
           ))}
-          <div class="dock-group">
-            <p class="dock-label">Desktop apps</p>
-            <ul aria-label="Desktop apps">
-              {standalone.map((a) => (
-                <li>
-                  <a href={`/${a.slug}/`} title={`${a.name} – ${a.kind}`}>
-                    <img src={iconOf(a)} alt="" width="56" height="56" />
-                    <span class="dock-text">
-                      <strong>{a.name}</strong>
-                      <small>{a.kind}<Platforms app={a} /></small>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
         <p class="actions"><a class="btn" href="#apps">Browse all apps</a></p>
       </div>
@@ -152,15 +143,29 @@ const schema = {
       </section>
     ))}
 
-    <section class="desktop wrap" id="desktop">
-      <header class="section-head">
-        <p class="eyebrow">Desktop apps</p>
-        <h2>More for the desktop <span>Apps that stay with you all day.</span></h2>
-      </header>
-      <div class:list={["cards", { even: standalone.length % 3 === 1 }]}>
-        {standalone.map((a) => <AppCard app={a} />)}
-      </div>
-    </section>
+    {shelves.filter((sh) => appsOnShelf(sh.id).length > 0).map((sh) => (
+      <section class="desktop wrap" id={sh.id}>
+        <header class="section-head">
+          <p class="eyebrow">{sh.name}</p>
+          <h2>{sh.kind} <span>{sh.tagline}</span></h2>
+        </header>
+        <div class:list={["cards", { even: appsOnShelf(sh.id).length === 2 || appsOnShelf(sh.id).length % 3 === 1 }]}>
+          {appsOnShelf(sh.id).map((a) => <AppCard app={a} />)}
+        </div>
+      </section>
+    ))}
+
+    {standalone.length > 0 && (
+      <section class="desktop wrap" id="desktop">
+        <header class="section-head">
+          <p class="eyebrow">More apps</p>
+          <h2>More for the desktop</h2>
+        </header>
+        <div class:list={["cards", { even: standalone.length % 3 === 1 }]}>
+          {standalone.map((a) => <AppCard app={a} />)}
+        </div>
+      </section>
+    )}
   </div>
 
   <section class="install wrap" id="install">

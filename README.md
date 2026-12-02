@@ -16,8 +16,9 @@ npm run build    # into dist/
 
 1. Add an entry to [`src/data/apps.ts`](src/data/apps.ts): name, what it is in two or three words, one
    sentence that tells a visitor what to expect, three highlights, the feature list, package and repository.
-   With `group: "qiew"` it becomes a card in that group, without a group a card under "Desktop apps"; the order
-   of the entries is the order on the home page. Optional fields, all described in `apps.ts`:
+   With `group: "qiew"` it becomes a card in that group (a family with its own shared section). Outside a group,
+   `shelf` puts it on a shelf of the home page: `"tray"` (Tray apps · Stay with you all day) or `"desk"` (Desktop
+   apps · Special little helpers), see `shelves` in `apps.ts`. The order of the entries is the order on the home page. Optional fields, all described in `apps.ts`:
    - `platforms: ["linux", "windows"]` if it also runs on Windows (default: Linux only). The page title says
      "for Linux and Windows", cards show a small "Windows" label, the install block gets a column with the
      setup `.exe` from the newest release, and the home page and footer mention Windows from then on.

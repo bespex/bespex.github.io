@@ -66,6 +66,8 @@ export interface App {
   featured?: boolean;
   /** Group the app is presented in (see `groups`), if any. */
   group?: string;
+  /** For apps outside a group: the shelf on the home page they stand on (see `shelves`). */
+  shelf?: "tray" | "desk";
   /** Accent colour, taken from the app icon. */
   accent: string;
   /** Icon file in public/icons, if not `<slug>.svg` (e.g. a PNG until the SVG exists). */
@@ -144,6 +146,23 @@ export const groups: Group[] = [
       ],
     }),
   },
+];
+
+/**
+ * The home page's shelves for the apps outside a group: not a family like Qiew (no shared page, no
+ * "part of"), only where they stand on the home page.
+ */
+export interface Shelf {
+  id: "tray" | "desk";
+  name: string;
+  /** The line that says what the apps on it have in common. */
+  kind: string;
+  tagline: string;
+}
+
+export const shelves: Shelf[] = [
+  { id: "tray", name: "Tray apps", kind: "Stay with you all day", tagline: "In the panel, one click away, whatever you are doing." },
+  { id: "desk", name: "Desktop apps", kind: "Special little helpers", tagline: "Open them for one job and they do it well." },
 ];
 
 const viewerShot = (file: string, title: string, alt: string, caption?: string): Shot => ({
@@ -296,6 +315,7 @@ export const apps: App[] = [
       "Maillet is a free mail client for the Linux system tray: new mail at a glance, mails as tasks, one-time passwords ready to copy. IMAP, private, open source.",
     description:
       "Maillet is a mail client that lives in the system tray and organises mail around what you do with it. See what's new at a glance, turn a mail into a task and keep track of where it stands. One-time passwords appear the moment they arrive.",
+    shelf: "tray",
     accent: "#0f7f73",
     category: "CommunicationApplication",
     labels: ["IMAP", "System tray"],
@@ -333,6 +353,7 @@ export const apps: App[] = [
       "Tasqlet is a free task and notes app for the Linux system tray: one task in focus, a short queue, small things for in between and ideas, with the ticket, mail or file of the task one click away. Local data, no time tracking, open source.",
     description:
       "Tasqlet keeps one task in focus and everything else calm: a short queue of what comes next, small things for in between, and ideas that grow over days. Capture a thought or a link in seconds, and open the ticket, mail or file of the current task with one click. Your data stays on your computer, and nothing measures your time.",
+    shelf: "tray",
     accent: "#b4410e",
     category: "ProductivityApplication",
     labels: ["System tray", "Jira"],
@@ -412,6 +433,7 @@ export const apps: App[] = [
       "PocketTray is a Cinnamon applet for Linux Mint that collapses the system tray: everyday icons stay in the panel, the rest go into a pocket. Free and open source.",
     description:
       "Cinnamon's panel fills up with tray icons. PocketTray keeps the ones you use every day in the panel and tucks the rest into a small pocket that opens with a click.",
+    shelf: "tray",
     accent: "#8fa3c4",
     category: "DesktopEnhancementApplication",
     labels: ["Cinnamon", "Linux Mint"],
@@ -606,6 +628,7 @@ export const apps: App[] = [
       "Pictorix is a free photo sorter for Linux and Windows: rank, rate or categorize a folder of photos one decision at a time, then rename the files or move them into folders. No database, open source; the successor of Image Organizr.",
     description:
       "Pictorix shows you one image or one pair of images at a time and asks a single question: which one comes first, how many stars, which category? When you are done, it renames the files or moves them into folders, so any file manager shows your result – no database, no lock-in. It is the successor of Image Organizr (iorg).",
+    shelf: "desk",
     accent: "#284f93",
     platforms: ["linux", "windows"],
     category: "MultimediaApplication",
@@ -663,6 +686,55 @@ export const apps: App[] = [
     tagPrefix: "v",
     appImage: true,
   },
+  {
+    // One name everywhere (FileDeck D13): program, command and package filedeck
+    slug: "filedeck",
+    name: "FileDeck",
+    kind: "File browser",
+    shelf: "desk",
+    tagline: "Local folders, your servers and your cloud storage in one calm window.",
+    search:
+      "FileDeck is a free file browser for Linux that brings local folders, SSH/SFTP servers, Proton Drive and rclone cloud storage (Google Drive, S3 and more) into one window, with two panes, Commander keys and copying between any of them. No FUSE mounts, open source.",
+    description:
+      "FileDeck shows local folders, the servers of your ssh-config, Proton Drive and every rclone remote side by side, without mounting anything. Copy and move between any two of them by drag and drop or with F5 and F6, from one server straight to another. A guided assistant connects a new server and sets up an SSH key for you.",
+    accent: "#f26500",
+    category: "UtilitiesApplication",
+    labels: ["SFTP", "Proton Drive", "rclone"],
+    highlights: [
+      "Folders, servers and cloud storage side by side",
+      "Copy between any two of them, remote to remote",
+      "A new server connected in a guided minute",
+    ],
+    features: [
+      { title: "Every source in one bar", text: "Home, your standard folders and drives, every host of your ~/.ssh/config, Proton Drive and every rclone remote. Each source shows whether it is reachable and connected." },
+      { title: "One pane or two", text: "F9 shows the second pane, Ctrl+U swaps them, a lock keeps a pane on its source. Double click a source to open it on the left, middle click on the right, or drag it onto a pane." },
+      { title: "Copy between anything", text: "Drag and drop (Shift moves) or F5 and F6, also from one server or cloud straight to another. Transfers show their progress, can be cancelled and retried; files are checked before a move deletes them." },
+      { title: "Commander keys", text: "F3 view, F4 edit, F7 new folder, Ctrl+0–3 to move between the areas; a key bar shows what the keys do. Each file kind opens in the viewer and editor you choose." },
+      { title: "Remote files, opened locally", text: "Open a file from a server in your own app; when you save a change, FileDeck offers to upload it." },
+      { title: "Connect a server, guided", text: "Paste user@host or a whole ssh command: FileDeck checks the connection step by step, says what is missing and can set up an SSH key in a terminal, every step explained. A template for Hetzner Storage Boxes is built in." },
+      { title: "No mounts, no surprises", text: "FileDeck talks SFTP, the Proton Drive CLI and rclone directly; nothing is mounted, nothing syncs behind your back. Passwords stay in memory only." },
+      { title: "Your look", text: "The colour themes and styles of all be spex apps, light or dark. In English and German." },
+    ],
+    shots: [
+      { file: "filedeck", themed: true, width: 2800, height: 1720, title: "FileDeck", alt: "FileDeck: the source bar with local folders, SSH servers and cloud storage on the left, a local folder and a Storage Box side by side, a finished copy in the transfers on the right" },
+      { file: "filedeck-connect", themed: true, width: 2800, height: 1720, title: "FileDeck", alt: "FileDeck's assistant for a new server: the connection checked step by step, the log-in failed, and the key setup following the steps in the terminal", caption: "Connect a server: each step checked, and an SSH key set up for you." },
+    ],
+    keys: [
+      { where: "Source bar", key: "Enter / Ctrl+Enter", action: "Open on the left / on the right" },
+      { where: "Source bar", key: "F2", action: "Rename the source" },
+      { where: "Pane", key: "F3 / F4", action: "View / edit with the app chosen for the file kind" },
+      { where: "Pane", key: "F5 / F6", action: "Copy / move to the other pane" },
+      { where: "Pane", key: "F7, Ctrl+N", action: "New folder, New menu" },
+      { where: "Anywhere", key: "F9 / Ctrl+U", action: "Second pane on or off / swap the panes" },
+      { where: "Anywhere", key: "Ctrl+0 … 3", action: "Source bar, left pane, right pane, transfers" },
+    ],
+    pkg: "filedeck",
+    repo: "bespex/FileDeck",
+    tagPrefix: "v",
+    appImage: true,
+    alsoInstall: [{ pkg: "rclone", why: "brings Google Drive, OneDrive, Dropbox, S3 and many more as sources" }],
+    note: "Proton Drive needs Proton's command-line tool proton-drive; FileDeck finds it when it is installed.",
+  },
 ];
 
 /** Apps the site shows; private ones only have their page, reached by its address. */
@@ -674,8 +746,10 @@ export const previewsOf = (group: string) => shown.filter((a) => a.group === gro
 export const released = shown.filter((a) => a.status !== "preview");
 /** The app the home page leads with. */
 export const featured = shown.find((a) => a.featured)!;
-/** Apps outside the groups, except the featured one (it has the first screen to itself). */
-export const standalone = shown.filter((a) => !a.group && !a.featured);
+/** Released apps on a shelf of the home page. */
+export const appsOnShelf = (shelf: Shelf["id"]) => shown.filter((a) => a.shelf === shelf);
+/** Apps outside the groups and shelves, except the featured one (it has the first screen to itself). */
+export const standalone = shown.filter((a) => !a.group && !a.shelf && !a.featured);
 export const sourceUrl = (a: App) => `https://github.com/${a.repo}${a.repoPath ? `/tree/main/${a.repoPath}` : ""}`;
 /** Where the app runs; Linux unless it says otherwise. */
 export const platformsOf = (a: App): Platform[] => a.platforms ?? ["linux"];
