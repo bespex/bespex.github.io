@@ -104,10 +104,24 @@ export interface App {
   alsoInstall?: { pkg: string; why: string }[];
   /** Commands to run after installing the package, e.g. a setup step. */
   afterInstall?: string[];
+  /**
+   * Optional ways to connect other programs, e.g. an AI assistant over MCP: a section of their own on the
+   * app's page, between the screenshots and the install block. `text` may mark `code` with backticks;
+   * `lines` are commands (with a copy button), `file` a config file with `config` as its content.
+   */
+  connect?: { title: string; intro?: string; items: Connect[] };
   /** SPDX identifier, if not MIT. */
   license?: string;
   /** A limitation worth knowing before installing. */
   note?: string;
+}
+
+export interface Connect {
+  title: string;
+  text: string;
+  lines?: string[];
+  file?: string;
+  config?: string;
 }
 
 export interface Group {
@@ -350,13 +364,13 @@ export const apps: App[] = [
     kind: "Focus in your tray",
     tagline: "One task in focus, everything else calm – a thought captured in seconds.",
     search:
-      "Tasqlet is a free task and notes app for the Linux system tray: one task in focus, a short queue, small things for in between and ideas, with the ticket, mail or file of the task one click away. Local data, no time tracking, open source.",
+      "Tasqlet is a free task and notes app for the Linux system tray: one task in focus, a short queue, small things for in between and ideas, with the ticket, mail or file of the task one click away. Works with AI assistants like Claude over MCP. Local data, no time tracking, open source.",
     description:
       "Tasqlet keeps one task in focus and everything else calm: a short queue of what comes next, small things for in between, and ideas that grow over days. Capture a thought or a link in seconds, and open the ticket, mail or file of the current task with one click. Your data stays on your computer, and nothing measures your time.",
     shelf: "tray",
     accent: "#b4410e",
     category: "ProductivityApplication",
-    labels: ["System tray", "Jira"],
+    labels: ["System tray", "Jira", "MCP"],
     highlights: [
       "One task in focus, the rest out of the way",
       "Capture a thought or a link in seconds",
@@ -369,6 +383,7 @@ export const apps: App[] = [
       { title: "Resources, one key away", text: "Links, Jira tickets, mails, files and folders of a task, each with Alt+1 … 9. Drop them from the file manager or the browser onto a task." },
       { title: "Ideas and delegated work", text: "Ideas grow over days with brainstorm notes until they become a task. Delegated tasks are grouped by person, so you know whom to ask." },
       { title: "From the command line", text: "tasqlet add, list, current and open: capture from scripts, open the current task's resources from the terminal." },
+      { title: "With your AI assistant", text: "Claude and other assistants see the task you have in focus over MCP and, when you ask, split it into steps, sort or reword them and note a finding. Every change shows with “AI” and can be undone." },
       { title: "Organise, not monitor", text: "No time tracking, no deadlines that nag, no reminders. Local files, no cloud, undo for every step." },
       { title: "Your look", text: "The colour themes and styles of all be spex apps, light or dark with your desktop. In English and German." },
     ],
@@ -381,6 +396,24 @@ export const apps: App[] = [
     tagPrefix: "v",
     appImage: true,
     note: "The global key works on X11; on Wayland bind tasqlet --toggle to a key of your desktop.",
+    connect: {
+      title: "Connect your AI assistant",
+      intro:
+        "Tasqlet comes with an MCP server: an AI assistant sees the task you have in focus – only that one – and works on it when you ask: review it, split it into steps, sort, reword or tick them, add a finding to the note, attach a link, or capture a new task or idea. It cannot start, finish, reorder, delegate or delete tasks. Every change shows in Tasqlet marked “AI”, with undo. It runs locally, without a network port or a token.",
+      items: [
+        {
+          title: "Claude Code",
+          text: "Register it once, for all your projects. Then take a task into focus and ask, for example: “Review my task in Tasqlet.”",
+          lines: ["claude mcp add --scope user tasqlet -- tasqlet mcp"],
+        },
+        {
+          title: "Claude Desktop and other MCP clients",
+          text: "Add Tasqlet as a server that runs the command `tasqlet mcp`, then restart the client.",
+          file: "~/.config/Claude/claude_desktop_config.json",
+          config: '{ "mcpServers": { "tasqlet": { "command": "tasqlet", "args": ["mcp"] } } }',
+        },
+      ],
+    },
   },
   {
     slug: "hatrack",

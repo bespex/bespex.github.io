@@ -29,6 +29,8 @@ npm run build    # into dist/
    - `icon` if the icon is not `public/icons/<slug>.svg` (e.g. a PNG for now), `afterInstall` for a command
      after `apt install`, `sample` (command lines shown where there is no screenshot), `modes` (ways of
      working, each with a picture, question and result) and `keys` (a keyboard table) for the app's page.
+   - `connect`: ways to connect other programs, e.g. an AI assistant over MCP (Tasqlet): a section with an
+     intro and, per client, a short text with the commands or the config file to set it up.
 2. Put the icon into `public/icons/<slug>.svg`.
 3. Put the screenshots into `public/shots/` as WebP – `<name>-light.webp` and `<name>-dark.webp` if the app
    follows the colour scheme. The first screenshot is the one on the home page: it has to make the impression.

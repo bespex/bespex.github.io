@@ -131,6 +131,23 @@ const schema = {
     </section>
   )}
 
+  {app.connect && (
+    <section class="wrap connect" id="connect">
+      <h2>{app.connect.title}</h2>
+      {app.connect.intro && <p class="lead">{app.connect.intro}</p>}
+      <div class="connect-grid">
+        {app.connect.items.map((c) => (
+          <div>
+            <h3>{c.title}</h3>
+            <p>{parts(c.text).map((p) => (p.code ? <code>{p.t}</code> : p.t))}</p>
+            {c.lines && <Command lines={c.lines} />}
+            {c.config && <Command label={c.file} lines={[c.config]} />}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {group && (
     <section class="wrap features shared-block">
       <h2>Like every {group.name} viewer</h2>

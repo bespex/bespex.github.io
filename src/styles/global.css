@@ -327,6 +327,14 @@ code { font-family: var(--mono); font-size: .92em; }
 .shared-block li { border-top-color: var(--line); }
 @media (max-width: 900px) { .features ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .features ul { grid-template-columns: 1fr; } }
+.connect { padding-block: clamp(32px, 5vw, 56px); }
+.connect h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 12px; }
+.connect .lead { max-width: 72ch; margin-bottom: 26px; }
+.connect-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 36px; }
+.connect-grid > div { padding-top: 14px; border-top: 2px solid var(--accent); min-width: 0; }
+.connect h3 { font-size: 16.5px; font-weight: 700; margin-bottom: 4px; }
+.connect p { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 760px) { .connect-grid { grid-template-columns: 1fr; } }
 .siblings { padding-block: clamp(32px, 5vw, 56px); border-top: 1px solid var(--line); }
 .siblings ul { display: flex; flex-wrap: wrap; gap: 14px; }
 .siblings a { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--fg); text-decoration: none; }
