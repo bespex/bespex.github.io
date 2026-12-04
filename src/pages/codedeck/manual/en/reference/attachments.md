@@ -61,6 +61,6 @@ translation: /codedeck/manual/de/nachschlagen/anhaenge/
 
 <aside class="plan">
 
-**Content:** the area “Prepared” below Next prompt, files in `.scratch/prompts/`, saving automatically, copying. Still open, to be added later: handing over to a session, attachments to a prompt. The basics are in [the tutorial, chapter 7](/codedeck/manual/en/tutorial/07-next-prompt/).
+**Content:** the area “Prepared” below Next prompt, files in `.scratch/prompts/`, saving automatically, copying. Still open, to be added later: handing over to a session, attachments to a prompt. The basics are in [the tutorial, chapter 3](/codedeck/manual/en/tutorial/03-start-session/).
 
 </aside>

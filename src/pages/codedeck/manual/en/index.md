@@ -22,8 +22,9 @@ translation: /codedeck/manual/de/
    shortened constructions; write full clauses such as "When an AI session …". A new point starts a new
    paragraph. Highlight important terms subtly (bold) so the topic can be found when skimming.
  - Terms as in the interface: "AI session" (at its first mention in a paragraph, then "session"), "coding agent"
-   for the program (never "AI tool"), "round", "turn", "snapshot" (briefly explained at its first mention on a page: a backup of the project files you can return to), "trail", "deck", "Workbench",
-   "Next prompt", "attach". Names of buttons and tabs exactly as in the English interface.
+   for the program (never "AI tool"), "round", "turn", "snapshot" (briefly explained at its first mention on a page: a backup of the project files you can return to), "project bar", "project management",
+   "deck", "way" (the stations in the Changes tab), "Workbench", "draft", "reference", "@ai comment",
+   "Second opinion". Names of buttons and tabs exactly as in the English interface.
  - Check every statement about behaviour in the code before writing it (CodeDeck repo: `CLAUDE.md` "Karte", then the
    files named there; `docs/KONZEPT.md` for the why). What is not built does not go into the manual.
  - Pictures: crops from the preview with sample data (project `orbit-api`, branch `feature/rate-limit`),

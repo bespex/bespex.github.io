@@ -3,7 +3,7 @@ layout: ../../../../../layouts/Manual.astro
 title: "Die Runde abschließen"
 nav: "Runde abschließen"
 part: 2
-order: 10
+order: 9
 purpose: >-
   Du fasst die Runde zusammen, kennst den Weg in die nächste und weißt, wie du mit mehreren Sessions und Projekten zugleich arbeitest.
 draft: true
@@ -18,11 +18,11 @@ Eine Runde endet nicht wirklich, sie geht in die nächste über. Mit deinem näc
 ![Die Arbeitsrunde als Kreislauf mit sechs Stationen: Auftrag geben, Arbeit verfolgen, Änderungen prüfen, Werkbank sichten, Prompt vorbereiten, Sichern](/codedeck/manual/de/runde-kreislauf.svg)
 
 1. **Auftrag geben:** Du startest eine KI-Session oder schreibst einer laufenden im Chat, was sie tun soll ([Kapitel 3](/codedeck/manual/de/tutorial/03-session-starten/)).
-2. **Arbeit verfolgen:** Während sie arbeitet, zeigt dir die Sessionspalte ihren Zustand und der Reiter Aktivität den Verlauf. Fragt sie etwas, meldet sich CodeDeck ([Kapitel 4](/codedeck/manual/de/tutorial/04-aktivitaet/)).
+2. **Arbeit verfolgen:** Während sie arbeitet, zeigt dir die Sessionspalte ihren Zustand und der Reiter Aktivität den Verlauf. Fragt sie etwas, meldet sich CodeDeck ([Kapitel 8](/codedeck/manual/de/tutorial/08-aktivitaet/)).
 3. **Änderungen prüfen:** Ist die Runde fertig, siehst du dir im Reiter Änderungen an, was sie getan hat, und kommentierst Zeilen ([Kapitel 5](/codedeck/manual/de/tutorial/05-aenderungen/)).
 4. **Werkbank sichten:** Du schaust, was nebenbei entstanden ist, übernimmst Brauchbares und räumst den Rest weg ([Kapitel 6](/codedeck/manual/de/tutorial/06-werkbank/)).
-5. **Prompt vorbereiten:** Du hängst an, was die KI für die nächste Runde braucht ([Kapitel 7](/codedeck/manual/de/tutorial/07-naechster-prompt/)).
-6. **Sichern:** Ist das Ergebnis gut, committest und pushst du es. Ist es misslungen, gehst du zu einem Snapshot zurück ([Kapitel 8](/codedeck/manual/de/tutorial/08-trail/) und [9](/codedeck/manual/de/tutorial/09-commit/)).
+5. **Prompt vorbereiten:** Du hängst an, was die KI für die nächste Runde braucht ([Kapitel 4](/codedeck/manual/de/tutorial/04-dateien/)).
+6. **Sichern:** Ist das Ergebnis gut, committest und pushst du es. Ist es misslungen, gehst du zu einem Snapshot zurück ([Kapitel 5](/codedeck/manual/de/tutorial/05-aenderungen/)).
 
 Nicht jede Runde braucht jede Station. Oft prüfst du nur kurz die Änderungen und schickst den nächsten Prompt, und committest erst nach einigen Runden. Die Snapshots sichern dich in der Zwischenzeit ab.
 

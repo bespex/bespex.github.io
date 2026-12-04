@@ -3,7 +3,7 @@ layout: ../../../../../layouts/Manual.astro
 title: "Closing the round"
 nav: "Closing the round"
 part: 2
-order: 10
+order: 9
 purpose: >-
   You sum up the round, know the way into the next one, and know how to work with several sessions and projects at once.
 draft: true
@@ -19,11 +19,11 @@ A round doesn't really end; it leads into the next one. With your next prompt, t
 ![The round of work as a cycle with six stations: give the task, follow the work, check the changes, sort the Workbench, prepare the prompt, keep it safe](/codedeck/manual/en/runde-kreislauf.svg)
 
 1. **Give the task:** You start an AI session, or you tell a running one in the chat what it should do ([chapter 3](/codedeck/manual/en/tutorial/03-start-session/)).
-2. **Follow the work:** While it works, the sessions column shows you its state and the Activity tab its course. If it asks something, CodeDeck lets you know ([chapter 4](/codedeck/manual/en/tutorial/04-activity/)).
+2. **Follow the work:** While it works, the sessions column shows you its state and the Activity tab its course. If it asks something, CodeDeck lets you know ([chapter 8](/codedeck/manual/en/tutorial/08-activity/)).
 3. **Check the changes:** When the turn is done, you look in the Changes tab at what it did, and you comment on lines ([chapter 5](/codedeck/manual/en/tutorial/05-changes/)).
 4. **Look through the Workbench:** You look at what came about on the side, take over what is useful and clear away the rest ([chapter 6](/codedeck/manual/en/tutorial/06-workbench/)).
-5. **Prepare the prompt:** You attach what the AI needs for the next turn ([chapter 7](/codedeck/manual/en/tutorial/07-next-prompt/)).
-6. **Keep it safe:** If the result is good, you commit and push it. If it went wrong, you go back to a snapshot ([chapters 8](/codedeck/manual/en/tutorial/08-trail/) and [9](/codedeck/manual/en/tutorial/09-commit/)).
+5. **Prepare the prompt:** You attach what the AI needs for the next turn ([chapter 4](/codedeck/manual/en/tutorial/04-files/)).
+6. **Keep it safe:** If the result is good, you commit and push it. If it went wrong, you go back to a snapshot ([chapter 5](/codedeck/manual/en/tutorial/05-changes/)).
 
 Not every round needs every station. Often you only check the changes briefly and send the next prompt, and you commit only after a few rounds. The snapshots keep you safe in the meantime.
 

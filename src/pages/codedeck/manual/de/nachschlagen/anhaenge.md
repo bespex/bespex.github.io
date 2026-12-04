@@ -60,6 +60,6 @@ draft: true
 
 <aside class="plan">
 
-**Inhalt:** Bereich „Vorbereitet“ unter dem Nächsten Prompt, Dateien in `.scratch/prompts/`, Autospeichern, Kopieren. Noch offen und später zu ergänzen: Übergabe an eine Session, Anhänge an einen Prompt. Grundlagen stehen im [Tutorial, Kapitel 7](/codedeck/manual/de/tutorial/07-naechster-prompt/).
+**Inhalt:** Bereich „Vorbereitet“ unter dem Nächsten Prompt, Dateien in `.scratch/prompts/`, Autospeichern, Kopieren. Noch offen und später zu ergänzen: Übergabe an eine Session, Anhänge an einen Prompt. Grundlagen stehen im [Tutorial, Kapitel 3](/codedeck/manual/de/tutorial/03-session-starten/).
 
 </aside>

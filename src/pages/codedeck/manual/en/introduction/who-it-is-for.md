@@ -25,7 +25,7 @@ You don't need to know Git, though. CodeDeck uses Git in the background, and the
 
 ## What you need on your computer
 
-CodeDeck runs on **Linux**. It also needs three programs: **git** for the state and the history of your projects, a **coding agent** you work with, and **tmux**, so that CodeDeck can start, resume and end AI sessions for you. As a coding agent, CodeDeck supports Claude Code today. More are to follow.
+CodeDeck runs on **Linux**. It also needs three programs: **git** for the state and the history of your projects, a **coding agent** you work with, and **tmux**, so that CodeDeck can start, resume and end AI sessions for you. As coding agents, CodeDeck supports **Claude Code** and **Codex**, also both side by side. Not every one of them can do everything: opening a session in a desktop app and reaching sessions in the background, for example, only works with Claude Code. CodeDeck itself shows you under the bell what each coding agent can do with CodeDeck.
 
 CodeDeck also works without tmux, but then only as an observer: it shows you the AI sessions you started yourself, but it can't start new ones. Also helpful are a terminal program in which CodeDeck can open a session with one click, and an icon in your desktop's panel that quickly brings CodeDeck to the front. A few small viewers for Markdown, diffs and other formats make the work more pleasant, but they aren't required.
 

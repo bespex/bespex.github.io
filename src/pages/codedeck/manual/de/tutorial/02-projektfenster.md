@@ -5,86 +5,82 @@ nav: "Das Projektfenster"
 part: 2
 order: 2
 purpose: >-
-  Du lernst die Bereiche des Projektfensters kennen und weißt, wo du was findest und wie du zwischen Projekten wechselst.
+  Du lernst die Bereiche des Projektfensters kennen, weißt, wo du was findest, und wechselst zwischen deinen Projekten.
 ---
 
-Im vorigen Kapitel hast du dein erstes Projekt geöffnet. Das Fenster, das sich dabei geöffnet hat, ist das **Projektfenster**. Es zeigt dir immer ein Projekt, das gerade angezeigte, mit allem, was dazugehört: seine KI-Sessions, ihre Änderungen, seinen Verlauf und seine Dateien. In diesem Fenster verbringst du die meiste Zeit mit CodeDeck. Dieses Kapitel verschafft dir einen Überblick über seine Bereiche. Danach lernst du die Projektliste genauer kennen, mit der du bestimmst, welches Projekt das Fenster zeigt, und die Menüs, die du von überall erreichst.
+Im vorigen Kapitel hast du dein erstes Projekt geöffnet. Das Fenster, das sich dabei geöffnet hat, ist das **Projektfenster**. Es zeigt dir immer ein Projekt mit allem, was dazugehört: seine KI-Sessions, seine Dateien, was sich darin geändert hat und was als Nächstes ansteht. In diesem Fenster verbringst du die meiste Zeit mit CodeDeck. Dieses Kapitel verschafft dir einen Überblick über seine Bereiche, zeigt dir, wie du zwischen Projekten wechselst, und stellt die Menüs vor, die du von überall erreichst.
 
 ## Die Bereiche auf einen Blick
 
-Das Projektfenster ist in Spalten aufgeteilt. Jede Spalte beantwortet eine Frage, die sich bei der Arbeit mit der KI stellt.
+Das Projektfenster ist in Spalten aufgeteilt, die du von links nach rechts liest. Jede beantwortet eine Frage, die sich bei der Arbeit mit der KI stellt.
 
-![Das Projektfenster mit allen Spalten, nummeriert von 1 bis 6: links die Projektliste, daneben die KI-Sessions und darunter Nächster Prompt, in der Mitte das Deck, rechts davon der Trail und ganz rechts die Dateiliste](/codedeck/manual/de/projektfenster-bereiche.webp)
+![Das Projektfenster mit allen Bereichen, nummeriert von 1 bis 5: ganz links die schmale Projektleiste, daneben die KI-Sessions, dann die Dateien des Projekts, rechts das Deck mit der Zeile „Als Nächstes“ und den Reitern Änderungen, Werkbank und Aktivität](/codedeck/manual/de/projektfenster-bereiche.webp)
 
-1. **Die Projektliste** ganz links zeigt, welches Projekt das Fenster gerade anzeigt, und ob in deinen anderen Projekten etwas los ist. Mit ihr wechselst du zu einem anderen Projekt. Wie das geht, erklärt der Abschnitt [Die Projektliste](#die-projektliste) weiter unten.
-2. **Die Sessions** daneben zeigen alle KI-Sessions dieses Projekts, was sie gerade tun und ob eine auf dich wartet. Oben in dieser Spalte startest du neue Sessions. Darum geht es in Kapitel 3, [KI-Session starten](/codedeck/manual/de/tutorial/03-session-starten/).
-3. **Nächster Prompt** unten in derselben Spalte fasst zusammen, was du für die nächste Runde an den Prompt gehängt hast. Kapitel 7, [Nächster Prompt](/codedeck/manual/de/tutorial/07-naechster-prompt/), erklärt das Anhängen.
-4. **Das Deck** in der Mitte ist die große Arbeitsfläche. Es hat vier Reiter: **Aktivität** zeigt, was die Sessions in den letzten Stunden getan haben, **Änderungen** zeigt, was sie geändert haben, **Werkbank** sammelt, was sonst noch angefallen ist, und **Nächster Prompt** zeigt alles, was mit deinem nächsten Prompt mitgeht. Rechts in der Reiterleiste steht die Frage, die der offene Reiter beantwortet, und die Glocke daneben zeigt dir die letzten Ereignisse und Tipps. Jeder Reiter hat sein eigenes Kapitel, von [Aktivität](/codedeck/manual/de/tutorial/04-aktivitaet/) bis [Nächster Prompt](/codedeck/manual/de/tutorial/07-naechster-prompt/).
-5. **Der Trail** ist die schmale Spalte mit der senkrechten Linie. Er zeigt den Verlauf deines Projekts in Git und die Snapshots, also die Sicherungen, die CodeDeck während der Runden anlegt, und seine Farbe sagt dir, wie sicher deine Arbeit gerade ist. Mehr dazu in Kapitel 8, [Trail und Snapshots](/codedeck/manual/de/tutorial/08-trail/).
-6. **Die Dateiliste** ganz rechts zeigt die Dateien deines Projekts als Baum. Oben steht der Branch, auf dem du arbeitest, und von dort aus erreichst du die Git-Aktionen wie Commit und Push. Wenn du ein Projekt zum ersten Mal öffnest, ist die Dateiliste zugeklappt, damit das Deck mehr Platz hat. Von ihr siehst du dann nur eine schmale Leiste am rechten Rand. Mit dem Knopf oben in dieser Leiste oder mit **Strg+B** blendest du sie ein, im Bild ist sie eingeblendet. Darum geht es in Kapitel 9, [Dateien und Commit](/codedeck/manual/de/tutorial/09-commit/).
+1. **Die Projektleiste** ganz links zeigt deine angehefteten Projekte und, ob in einem anderen Projekt eine KI-Session auf dich wartet. Mit ihr wechselst du das Projekt. Wie das geht, erklärt der Abschnitt [Projekte wechseln](#projekte-wechseln) weiter unten.
+2. **Die Sessions** zeigen alle KI-Sessions dieses Projekts, was sie gerade tun und ob eine auf dich wartet. Oben in dieser Spalte stehen der Name und der Ordner des Projekts und der Knopf **Neue Session**, unten die Prompts, die **Bereit zum Start** sind, und ganz unten der Verbrauch deiner Konten. Darum geht es in Kapitel 3, [KI-Session starten](/codedeck/manual/de/tutorial/03-session-starten/).
+3. **Die Dateien** zeigen dein ganzes Projekt als Baum, nicht nur das, was die KI angefasst hat. In der Werkzeugleiste darüber steht der Branch, auf dem du arbeitest, und von dort erreichst du die Git-Aktionen. Unter dem Baum steht der **Steckbrief** der gewählten Datei. Darum geht es in Kapitel 4, [Dateien, Referenzen und Kommentare](/codedeck/manual/de/tutorial/04-dateien/).
+4. **Als Nächstes** ist die Zeile oben im Deck. Sie zeigt die aktuelle Etappe aus dem Plan deines Projekts und die nächste Aufgabe, sofern dein Projekt eine Datei `ROADMAP.md` hat. Ein Klick darauf öffnet den Plan in der Werkbank, mehr dazu in Kapitel 6, [Werkbank](/codedeck/manual/de/tutorial/06-werkbank/).
+5. **Das Deck** ist die große Arbeitsfläche rechts. Es hat drei Reiter: **Änderungen** zeigt den Weg deiner Arbeit vom nicht Committeten bis zum Server (Kapitel 5, [Änderungen](/codedeck/manual/de/tutorial/05-aenderungen/)), **Werkbank** den Plan und die Entwürfe der KI (Kapitel 6) und **Aktivität** einen Rückblick auf die letzten Stunden und den Verbrauch (Kapitel 8, [Aktivität und Meldungen](/codedeck/manual/de/tutorial/08-aktivitaet/)). Die Zahl am Reiter Änderungen nennt die Dateien, die noch nicht committet sind, ein Punkt am Reiter Werkbank zeigt, dass dort etwas Neues liegt. Rechts in der Reiterleiste steht die Frage, die der offene Reiter beantwortet, und daneben öffnet die Glocke die letzten Ereignisse und Tipps.
 
-Du musst dir diese Aufteilung nicht sofort merken. Jedes Symbol in CodeDeck erklärt sich in einem kleinen Hinweis, wenn du mit der Maus darauf zeigst. Und die Führung „Tutorial: Projektfenster“ im CodeDeck-Menü leuchtet die Bereiche bei Bedarf noch einmal der Reihe nach aus.
+Ein Projekt öffnet im Reiter Änderungen. Du musst dir diese Aufteilung nicht sofort merken. Jedes Symbol in CodeDeck erklärt sich in einem kleinen Hinweis, wenn du mit der Maus darauf zeigst. Und die Führung **Tutorial: Projektfenster** im CodeDeck-Menü leuchtet die Bereiche bei Bedarf noch einmal der Reihe nach aus.
 
-## Die Projektliste
+## Projekte wechseln
 
-Ganz oben in der linken Spalte steht der **Name des Projekts**, das dieses Fenster gerade zeigt, und darunter der Ordner, in dem es liegt. Das farbige Zeichen links daneben ist die **Marke** des Projekts. CodeDeck gibt jedem Projekt eine eigene Farbe und zeigt zunächst den Anfangsbuchstaben seines Namens, damit du die Projekte auch in der Taskleiste deines Desktops auseinanderhalten kannst. Du kannst die Marke aber auch selbst gestalten: Öffne mit einem Rechtsklick auf das Projekt in der Liste sein Menü und wähle **Marke ändern…**. Dort suchst du dir ein Symbol aus einer großen Auswahl, ein Emoji oder einen Buchstaben aus und legst die Farbe fest. Die Marke erscheint danach in der Projektliste, im Projektfenster und im Symbol des Fensters in der Taskleiste. Über das Menü einer Gruppe änderst du die Marke aller Projekte darin auf einmal.
+Die **Projektleiste** ist schmal und zeigt jedes Projekt als **Marke** mit einem kurzen Namen darunter. CodeDeck gibt jedem Projekt eine eigene Farbe und zeigt zunächst den Anfangsbuchstaben seines Namens, damit du die Projekte auch in der Taskleiste deines Desktops auseinanderhältst. Das Projekt, das dieses Fenster gerade zeigt, ist hervorgehoben.
 
-![Die Projektliste: oben das aktuelle Projekt orbit-api, darunter „Wartet in anderen Projekten“ mit vier Karten, dann „Zuletzt“ und die Projekte, gruppiert nach Ordnern](/codedeck/manual/de/projektfenster-projektliste.webp)
+Oben in der Leiste stehen die Projekte, die du **angeheftet** hast. Beim ersten Start heftet CodeDeck die drei Projekte an, die du zuletzt geöffnet hast. Darunter erscheinen **vorübergehend** auch andere Projekte, nämlich solche, in denen eine KI-Session dich etwas fragt oder mit ihrer Runde fertig ist. Sie bleiben dort, bis du sie dir angesehen hast. Eine **Zahl** an einer Marke bedeutet, dass dort Sessions etwas fragen, ein **Punkt**, dass eine Runde fertig ist. So siehst du, ob in einem anderen Projekt etwas los ist, ohne es zu öffnen.
 
-Darunter folgt die Liste aller deiner Projekte. Sie ist in mehrere Abschnitte gegliedert:
+**Ein Klick auf eine Marke** zeigt das Projekt in diesem Fenster. CodeDeck merkt sich dabei für jedes Projekt, welcher Reiter offen war und was du dir angesehen hast, sodass du beim Zurückwechseln dort weitermachst, wo du aufgehört hast. Mit **Strg+Tab** kommst du jederzeit zum vorigen Projekt zurück. Willst du ein Projekt lieber in einem eigenen Fenster neben dem aktuellen haben, klickst du es mit gedrückter **Strg**-Taste oder mit der mittleren Maustaste an. Ein Rechtsklick auf eine Marke öffnet ein kleines Menü, in dem du das Projekt anheftest oder löst.
 
-- **Wartet in anderen Projekten** erscheint nur, wenn es etwas zu melden gibt. Hier stehen KI-Sessions aus anderen Projekten, die dich gerade etwas fragen oder mit ihrer Runde fertig sind. Jede Karte nennt die Session und in einer Zeile, worauf sie wartet. Karten mit einer Frage sind farbig umrandet, damit du sie nicht übersiehst.
-- **Zuletzt** zeigt die Projekte, die du zuletzt geöffnet hast. So kommst du schnell zu den zwei, drei Projekten zurück, zwischen denen du gerade hin und her wechselst.
-- Darunter stehen **alle deine Projekte**, gruppiert nach den Ordnern, in denen sie liegen. Liegen zum Beispiel mehrere Projekte im Ordner `acme`, bilden sie eine Gruppe, die du mit einem Klick auf ihre Überschrift zu- und aufklappen kannst.
+Ein Projekt, das nicht in der Leiste steht, erreichst du mit einem **Rechtsklick auf eine freie Stelle** der Leiste. Dann öffnet sich eine Auswahl aller deiner Projekte, nach Gruppen geordnet und mit einem Suchfeld. Mit der Nadel neben einem Projekt heftest du es an die Leiste.
 
-Neben dem Namen eines Projekts stehen manchmal kleine Zeichen. Sie zeigen dir, mit welchem Konto die KI-Sessions dieses Projekts arbeiten, ob es dort Änderungen gibt, die noch nicht committet oder gepusht sind, und ob auf der Werkbank etwas Neues liegt. Zeigst du mit der Maus auf ein Zeichen, erklärt CodeDeck, was es bedeutet.
+![Die Auswahl aller Projekte nach einem Rechtsklick auf die Projektleiste: oben das Feld „Projekte suchen …“, darunter die Gruppen „acme“ und „projects“ mit ihren Projekten, Nadeln zum Anheften und „fragt“ oder „fertig“ bei Projekten, in denen eine Session wartet, ganz unten „Projekte verwalten …“](/codedeck/manual/de/projektfenster-auswahl.webp)
 
-**Ein Klick auf ein Projekt** zeigt es in diesem Fenster. CodeDeck merkt sich dabei für jedes Projekt, welcher Reiter offen war und was du dir angesehen hast, sodass du beim Zurückwechseln dort weitermachst, wo du aufgehört hast. Mit **Strg+Tab** kommst du jederzeit zum vorigen Projekt zurück. Wenn du ein Projekt lieber in einem eigenen Fenster neben dem aktuellen haben möchtest, klickst du es mit gedrückter **Strg**-Taste oder mit der mittleren Maustaste an. Zeigst du mit der Maus auf ein Projekt, erscheinen außerdem kleine Werkzeuge, darunter eines zum Öffnen in einem neuen Fenster. Weitere Befehle für ein Projekt findest du in seinem Menü, das du mit einem Rechtsklick öffnest.
+## Die Projektverwaltung
 
-Neue Projekte nimmst du über das Menü ⋯ neben der Überschrift „Projekte“ auf, wie im [vorigen Kapitel](/codedeck/manual/de/tutorial/01-vorbereitung/) beschrieben. Dort kannst du die Liste auch sortieren.
+Das **CodeDeck-Logo** ganz oben links öffnet die **Projektverwaltung** über dem Fenster. Das geht auch mit **Strg+Umschalt+P**, und mit derselben Tastenkombination oder **Esc** schließt du sie wieder. Es ist dieselbe Liste, die du als Startseite aus dem [vorigen Kapitel](/codedeck/manual/de/tutorial/01-vorbereitung/) kennst.
 
-## Die Dateiliste in Kürze
+![Die Projektverwaltung über dem Projektfenster: oben die Suche, „Nach Namen sortieren“ und „Hinzufügen“, darunter die Filter „Alle“, „Angeheftet“ und „Wartet auf dich“, die Gruppenkarten „acme“ und „projects“ und rechts die Übersicht mit „Wartet auf dich“, KI-Sessions, Plänen und „Zuletzt gestartet mit“](/codedeck/manual/de/projektfenster-verwaltung.webp)
 
-In den nächsten Kapiteln brauchst du die Dateiliste ab und zu, deshalb hier das Wichtigste. Sie zeigt die Dateien deines Projekts als Baum. Dateien und Ordner mit Änderungen, die noch nicht committet sind, sind farbig hervorgehoben. Hat eine Session eine Datei gerade geändert, steht daneben ein Punkt in der Farbe dieser Session. Über das Feld **Im Projekt suchen** oben findest du jede Datei im ganzen Projekt, und die kleinen Schaltflächen darunter grenzen die Liste ein, zum Beispiel auf geänderte oder angehängte Dateien.
+Die Projekte stehen hier in **Gruppenkarten**, eine Karte je Ordner, in dem mehrere deiner Projekte liegen. Mit den Filtern oben zeigst du alle Projekte, nur die angehefteten oder nur die, in denen etwas **auf dich wartet**. Mit **Strg+F** springst du ins Suchfeld. Innerhalb einer Gruppe ordnest du die Projekte, indem du sie mit der Maus an eine andere Stelle ziehst.
 
-Ein Doppelklick öffnet eine Datei zum Ansehen, ein Klick mit der mittleren Maustaste zum Bearbeiten. Zeigst du mit der Maus auf eine Datei, erscheinen zwei Werkzeuge: **Bearbeiten** und die **Büroklammer**, mit der du die Datei an deinen nächsten Prompt hängst. Alles Weitere steht im Menü, das du mit ⋯ oder einem Rechtsklick öffnest, zum Beispiel Umbenennen, Ausblenden oder Als wichtig markieren. Außerdem kannst du Dateien aus der Werkbank auf einen Ordner der Dateiliste ziehen, um sie ins Projekt zu übernehmen. Alles Weitere, vor allem die Git-Aktionen oben in der Liste, zeigt [Kapitel 9](/codedeck/manual/de/tutorial/09-commit/).
+Ein **Klick** auf ein Projekt wählt es aus, und rechts erscheinen seine Einzelheiten: seine KI-Sessions mit den Wegen hinein, sein Plan und Knöpfe zum Öffnen, für den Ordner, das Terminal und zum Anheften. Ohne Auswahl steht rechts eine Übersicht über alle Projekte. Ein **Doppelklick** öffnet ein Projekt in diesem Fenster. Mit einem Rechtsklick auf ein Projekt öffnest du sein Menü. Dort findest du zum Beispiel **Marke ändern…**: Du suchst dir ein Symbol, ein Emoji oder einen Buchstaben aus und legst die Farbe fest. Die Marke erscheint danach in der Projektleiste und im Symbol des Fensters in der Taskleiste.
+
+Neue Projekte nimmst du hier über **Hinzufügen** auf, wie im [vorigen Kapitel](/codedeck/manual/de/tutorial/01-vorbereitung/) beschrieben.
 
 ## Das CodeDeck-Menü und die Schnelleinstellungen
 
-Oben rechts in der Kopfzeile der Projektliste sitzen zwei Knöpfe, die du immer wieder brauchen wirst.
+Unter dem Logo, oben in der Projektleiste, öffnet das Symbol ☰ das **CodeDeck-Menü**. Es enthält alles, was nicht zu einem bestimmten Projekt gehört.
 
-Das **CodeDeck-Logo** ganz rechts öffnet das **CodeDeck-Menü**. Es enthält alles, was nicht zu einem bestimmten Projekt gehört.
-
-![Das CodeDeck-Menü mit den Einträgen Über CodeDeck, Willkommen und Rechner-Check, Tutorial: Projektfenster, Tutorial: Tastenkürzel, Handbuch, Webseite, Diagnose kopieren, Fehler melden und Projekt schließen](/codedeck/manual/de/projektfenster-menue.webp)
+![Das CodeDeck-Menü mit den Einträgen Über CodeDeck, Einstellungen…, Willkommen und Rechner-Check, Tutorial: Projektfenster, Tutorial: Tastenkürzel, Handbuch, Webseite, Diagnose kopieren, Fehler melden… und Projekt schließen](/codedeck/manual/de/projektfenster-menue.webp)
 
 - **Über CodeDeck** zeigt die Version und die Lizenz.
+- **Einstellungen…** öffnet die Einstellungen in einem eigenen Fenster, darunter die Sprache und das Farbschema unter **Benutzeroberfläche** und deine Coding-Agents unter **Coding-Agents**.
 - **Willkommen und Rechner-Check** öffnet das Willkommensfenster aus dem ersten Kapitel wieder, etwa nachdem du ein fehlendes Programm installiert hast.
 - **Tutorial: Projektfenster** startet die Führung durch das Fenster, und **Tutorial: Tastenkürzel** zeigt dir die wichtigsten Tastenkürzel.
 - **Handbuch** und **Webseite** öffnen die Seiten von CodeDeck im Browser.
 - **Diagnose kopieren** legt Angaben über deine CodeDeck-Version, deinen Desktop und die Verbindungen in die Zwischenablage. Die brauchst du, wenn du mit **Fehler melden…** ein Problem meldest.
 - **Projekt schließen** schließt das Projekt und mit ihm das Fenster. Das geht auch mit **Strg+W**.
 
-Links neben dem Logo öffnet das Symbol mit den Schiebereglern die **Schnelleinstellungen**. Hier findest du, was du im Alltag öfter umstellst.
+Ganz unten in der Projektleiste öffnet das Symbol mit den Schiebereglern die **Schnelleinstellungen**. Hier findest du, was du im Alltag öfter umstellst.
 
 ![Die Schnelleinstellungen: „Nicht stören“ mit einer Auswahl, darunter „Melden, wenn ich woanders bin“ mit den Häkchen „eine Session fragt“, „eine Runde ist fertig“, „ein Git-Befehl scheitert“, in der Taskleiste und als Meldung, ganz unten „Alle Einstellungen…“](/codedeck/manual/de/projektfenster-schnelleinstellungen.webp)
 
-Mit **Nicht stören** schaltest du die Meldungen von CodeDeck für eine Weile ab, zum Beispiel während einer Besprechung. Unter **Melden, wenn ich woanders bin** legst du fest, wann CodeDeck sich meldet, während du in einem anderen Fenster arbeitest: wenn eine Session dich etwas fragt, wenn eine Runde fertig ist oder wenn ein Git-Befehl scheitert. Außerdem wählst du, ob es das in der Taskleiste tut, mit einer Nachricht auf dem Desktop oder auf beide Arten. **Alle Einstellungen…** öffnet die Einstellungen mit allen übrigen Möglichkeiten in einem eigenen Fenster, darunter die Sprache und das Farbschema unter **Benutzeroberfläche**.
+Mit **Nicht stören** schaltest du die Meldungen von CodeDeck für eine Weile ab, zum Beispiel während einer Besprechung. Unter **Melden, wenn ich woanders bin** legst du fest, wann CodeDeck sich meldet, während du in einem anderen Fenster arbeitest, und auf welche Art. Mehr dazu steht in [Kapitel 8](/codedeck/manual/de/tutorial/08-aktivitaet/). **Alle Einstellungen…** öffnet die Einstellungen in ihrem eigenen Fenster.
 
 ## Spalten anpassen
 
-Die Breite der Sessions und der Dateiliste kannst du ändern, indem du die Trennlinie zwischen zwei Spalten mit der Maus ziehst. Das Deck in der Mitte nimmt sich den Platz, der übrig bleibt.
+Die Breite der Sessions und der Dateien kannst du ändern, indem du die Trennlinie zwischen zwei Spalten mit der Maus ziehst. Das Deck rechts nimmt sich den Platz, der übrig bleibt. Die Projektleiste bleibt immer gleich schmal. Zuklappen lässt sich keine Spalte: Alles, was du für die Arbeit mit der KI brauchst, bleibt im Blick.
 
-Wenn du mehr Platz brauchst, kannst du Spalten auch ganz zuklappen. Die **Dateiliste** ist bei einem neuen Projekt zugeklappt. Du klappst sie mit **Strg+B** auf und wieder zu. Zugeklappt bleibt von ihr eine schmale Leiste am rechten Rand, und ein Klick auf den Knopf oben in der Leiste öffnet sie. Die **Projektliste** klappst du mit **Strg+Shift+L** oder mit einem Klick auf die Marke des Projekts oben links zu. Zugeklappt zeigt sie nur noch die Marken deiner Projekte untereinander, und ein Klick auf eine Marke wechselt weiterhin das Projekt.
-
-CodeDeck merkt sich die Breiten und die zugeklappte Dateiliste für jedes Projekt einzeln. So kann jedes Projekt so aussehen, wie es für die Arbeit daran am besten passt. Ob die Projektliste zugeklappt ist, gilt dagegen für alle Projekte gemeinsam, denn mit ihr bewegst du dich zwischen den Projekten.
+CodeDeck merkt sich die Breiten für jedes Projekt einzeln. So kann jedes Projekt so aussehen, wie es für die Arbeit daran am besten passt.
 
 ## Probier es aus
 
-Füge ein zweites Projekt zur Liste hinzu, falls du noch keines hast, und wechsle mit einem Klick dorthin. Kehre dann mit **Strg+Tab** zum ersten Projekt zurück und wieder zurück zum zweiten. Klappe anschließend die Dateiliste mit **Strg+B** zu und wieder auf, und ziehe die Trennlinie neben den Sessions ein Stück nach rechts. Wenn du danach das Projekt wechselst und zurückkommst, hat CodeDeck sich die neue Breite gemerkt.
+Füge ein zweites Projekt hinzu, falls du noch keines hast, und hefte es in der Projektverwaltung an die Leiste. Wechsle mit einem Klick auf seine Marke dorthin, kehre mit **Strg+Tab** zum ersten Projekt zurück und wieder zurück zum zweiten. Öffne mit **Strg+Umschalt+P** die Projektverwaltung, wähle ein Projekt mit einem Klick und sieh dir rechts seine Einzelheiten an. Ziehe zum Schluss die Trennlinie neben den Sessions ein Stück nach rechts. Wenn du danach das Projekt wechselst und zurückkommst, hat CodeDeck sich die neue Breite gemerkt.
 
 ## Mehr dazu
 
-- [Projekte und Fenster](/codedeck/manual/de/nachschlagen/projekte/): die Projektliste, Gruppen, mehrere Fenster und die Startseite im Detail.
+- [Projekte und Fenster](/codedeck/manual/de/nachschlagen/projekte/): die Projektverwaltung, Gruppen, mehrere Fenster und die Startseite im Detail.
 - [Meldungen](/codedeck/manual/de/nachschlagen/aufmerksamkeit/): wann und wie CodeDeck sich meldet, und „Nicht stören“.
 - [Einstellungen](/codedeck/manual/de/nachschlagen/einstellungen/): alle Einstellungen, Themes und die Sprache.
 - [Tastenkürzel](/codedeck/manual/de/nachschlagen/tastenkuerzel/): alle Tastenkürzel auf einen Blick.

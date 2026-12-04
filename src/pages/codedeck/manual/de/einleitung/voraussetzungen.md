@@ -24,7 +24,7 @@ Git-Kenntnisse brauchst du dagegen nicht. CodeDeck nutzt Git im Hintergrund, und
 
 ## Was du auf deinem Rechner brauchst
 
-CodeDeck läuft unter **Linux**. Außerdem braucht es drei Programme: **git** für den Stand und den Verlauf deiner Projekte, einen **Coding-Agent**, mit dem du arbeitest, und **tmux**, damit CodeDeck KI-Sessions für dich starten, fortsetzen und beenden kann. Als Coding-Agent unterstützt CodeDeck heute Claude Code. Weitere sollen folgen.
+CodeDeck läuft unter **Linux**. Außerdem braucht es drei Programme: **git** für den Stand und den Verlauf deiner Projekte, einen **Coding-Agent**, mit dem du arbeitest, und **tmux**, damit CodeDeck KI-Sessions für dich starten, fortsetzen und beenden kann. Als Coding-Agent unterstützt CodeDeck **Claude Code** und **Codex**, auch beide nebeneinander. Nicht jeder kann dabei alles: Eine Session in einer Desktop-App öffnen und Sessions im Hintergrund erreichen geht zum Beispiel nur mit Claude Code. Was jeder Coding-Agent mit CodeDeck kann, zeigt dir CodeDeck selbst unter der Glocke.
 
 Ohne tmux funktioniert CodeDeck auch, dann aber nur als Beobachter: Es zeigt dir die KI-Sessions, die du selbst gestartet hast, kann aber keine neuen starten. Hilfreich sind außerdem ein Terminal-Programm, in dem CodeDeck eine Session mit einem Klick öffnen kann, und ein Symbol in der Leiste deines Desktops, über das du CodeDeck schnell nach vorn holst. Einige kleine Betrachter für Markdown, Diffs und andere Formate machen die Arbeit angenehmer, sind aber nicht nötig.
 

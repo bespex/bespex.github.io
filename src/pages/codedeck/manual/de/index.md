@@ -21,8 +21,9 @@ draft: true
    („Schreibt eine KI-Session, …“), sondern „Wenn eine KI-Session …“. Ein neuer Gesichtspunkt beginnt einen neuen
    Absatz. Wichtige Begriffe dezent hervorheben (fett), damit man das Thema beim Überfliegen findet.
  - Begriffe wie in der Oberfläche: „KI-Session“ (bei der ersten Nennung im Absatz, danach „Session“), „Coding-Agent“
-   für das Programm (nie „KI-Werkzeug“, nie „Sitzung“), „Runde“, „Snapshot“ (bei der ersten Nennung auf einer Seite kurz erklärt: eine Sicherung der Projektdateien, zu der man zurückkehren kann), „Trail“, „Deck“, „Werkbank“,
-   „Nächster Prompt“, „Anhängen“. Namen von Knöpfen und Reitern genau wie in der deutschen Oberfläche.
+   für das Programm (nie „KI-Werkzeug“, nie „Sitzung“), „Runde“, „Snapshot“ (bei der ersten Nennung auf einer Seite kurz erklärt: eine Sicherung der Projektdateien, zu der man zurückkehren kann), „Projektleiste“, „Projektverwaltung“,
+   „Deck“, „Weg“ (die Stationen im Reiter Änderungen), „Werkbank“, „Entwurf“, „Referenz“, „@ai-Kommentar“,
+   „Zweite Meinung“. Namen von Knöpfen und Reitern genau wie in der deutschen Oberfläche.
  - Jede Aussage über das Verhalten vor dem Schreiben im Code prüfen (CodeDeck-Repo: `CLAUDE.md` „Karte“, dann die
    genannten Dateien; `docs/KONZEPT.md` für das Warum). Was nicht gebaut ist, steht nicht im Handbuch.
  - Bilder: Ausschnitte aus der Vorschau mit Beispieldaten (Projekt `orbit-api`, Branch `feature/rate-limit`),

@@ -5,75 +5,95 @@ nav: "Änderungen"
 part: 2
 order: 5
 purpose: >-
-  Du siehst dir an, was eine Runde geändert hat, kommentierst einzelne Zeilen für die KI und markierst Dateien als angesehen.
+  Du siehst dir an, was die KI geändert hat, kommentierst einzelne Zeilen, committest und pushst das Ergebnis und gehst bei Bedarf zu einem früheren Stand zurück.
 ---
 
-Deine Session meldet **Runde fertig**. Jetzt kommt der wichtigste Schritt einer Arbeitsrunde: Du prüfst, was die KI geändert hat. Dafür ist der Reiter **Änderungen** da. Am schnellsten kommst du mit **Runde ansehen** auf der Karte der Session hin.
+Deine Session meldet **fertig**. Jetzt ist es Zeit nachzusehen, was sie getan hat. Dafür ist der Reiter **Änderungen** im Deck da. Er zeigt dir den Weg, den deine Arbeit nimmt: von den Änderungen, die nur in deinem Ordner liegen, über Commits auf deinem Rechner bis zum Server. Unterwegs prüfst du, was die KI geändert hat, sagst ihr, was noch fehlt, und sicherst das Ergebnis.
 
-## Was eine Runde ist
+## Der Weg in drei Stationen
 
-Eine **Runde** ist alles, was eine KI-Session auf einen deiner Prompts hin tut, bis sie fertig ist und wieder auf dich wartet. CodeDeck legt vor der ersten Änderung einer Runde einen **Snapshot** an, eine Sicherung deiner Projektdateien, und, wenn sich etwas geändert hat, einen zweiten am Ende. Was zwischen diesen beiden Punkten liegt, ist genau das, was die Runde geändert hat. So kannst du jede Runde für sich ansehen, auch wenn mehrere Sessions im selben Projekt arbeiten.
+Für jedes Git-Repository in deinem Projekt zeigt der Reiter einen eigenen **Weg**. Oben steht der Name des Repositorys mit seinem Branch, rechts eine kurze Zusammenfassung, etwa „5 offen · 2 Commits nicht gepusht“. Darunter folgen drei **Stationen**, verbunden durch eine Linie am linken Rand:
 
-## Was du dir ansiehst
+![Der Reiter Änderungen mit dem Weg von orbit-api: oben „Nicht committet“ mit 11 Dateien und dem Knopf „Commit …“, darunter die Dateien gruppiert nach den Sessions „Config defaults“ und „Per-client rate limit for orders“, dann „Committet, nicht gepusht“ mit einem Commit und dem Knopf „Push“, dann der Remote-Branch „origin/feature/rate-limit“ mit „Frühere Stände: Commits und 9 Snapshots“, darunter der Weg eines zweiten Repositorys docs](/codedeck/manual/de/aenderungen-weg.webp)
 
-Oben im Reiter wählst du, welche Änderungen angezeigt werden:
+1. **Nicht committet** sind Änderungen, die nur in deinem Projektordner liegen. Git kennt sie noch nicht.
+2. **Committet, nicht gepusht** sind Commits, die auf deinem Rechner gesichert sind, aber noch nicht auf dem Server.
+3. Die letzte Station ist der **Remote**, also der Branch auf dem Server, mit dem Stand deines letzten Fetch.
 
-- **Alles nicht Committete** zeigt alle Änderungen seit dem letzten Commit, egal von wem. So öffnet der Reiter, wenn du nichts anderes gewählt hast.
-- **Runde 6**, **Runde 7** und so weiter zeigen die letzten Runden, jeweils mit dem Kurznamen der Session. Ältere Runden seit dem letzten Commit findest du unter **Frühere**.
-- Wählst du einen Punkt auf dem **Trail**, zeigt der Reiter, was dieser Commit oder Snapshot geändert hat. Klickst du mit gedrückter **Strg**-Taste einen zweiten Punkt an, vergleicht CodeDeck die beiden. Mehr dazu in [Kapitel 8](/codedeck/manual/de/tutorial/08-trail/).
+Je weiter unten deine Arbeit steht, desto sicherer ist sie. Was die Begriffe Commit, Push und Fetch genau bedeuten, erklären die [Git-Grundlagen](/codedeck/manual/de/nachschlagen/git-grundlagen/). Hat dein Projekt mehrere Repositorys, etwa eines für den Code und eines für die Dokumentation, steht für jedes ein eigener Weg untereinander.
 
-![Eine gewählte Runde im Reiter Änderungen: „Was Claude in Runde 6 getan hat“ mit „fertig 11:45“, darunter die Session, was du gefragt hast, was sie am Ende gesagt hat, die Zahlen der Änderungen und der Baum der geänderten Dateien](/codedeck/manual/de/aenderungen-runde.webp)
+## Was die KI geändert hat
 
-Bei einer Runde steht oben ein **Kurzbericht**: welche Session sie ausgeführt hat, was du gefragt hast und was die Session am Ende gesagt hat. Läuft die Runde noch, steht dort **arbeitet noch**, und du siehst, was sich bisher geändert hat. Rechts daneben hängst du mit **Anhängen** die ganze Runde an deinen nächsten Prompt, öffnest sie mit **Dirq** im Diff-Programm von be spex, falls es installiert ist (siehe [Mit Dirq](#mit-dirq)), oder springst mit **Vor dieser Runde…** zum Snapshot davor, von dem aus du zurückgehen kannst.
+Unter **Nicht committet** stehen die geänderten Dateien, gruppiert nach den KI-Sessions, die sie seit dem letzten Commit geändert haben. Jede Gruppe trägt das Zeichen und den Titel ihrer Session. Hast du selbst Dateien geändert, stehen sie in einer eigenen Gruppe ohne Session. Im Kopf der Station siehst du, wie viele Dateien und Zeilen sich geändert haben und wie viele davon du schon angesehen hast.
 
-## Den Diff lesen
+Jede Datei steht in einer Zeile mit ihrem Git-Zustand, ihrem Pfad und der Zahl der hinzugefügten und entfernten Zeilen. Der **Kreis** rechts zeigt, ob du die Änderung schon angesehen hast. So arbeitest du dich Datei für Datei durch:
 
-Ein **Diff** zeigt, was sich in einer Datei geändert hat: entfernte Zeilen rot mit einem Minus, neue Zeilen grün mit einem Plus, dazwischen ein paar unveränderte Zeilen zur Orientierung. Mehr dazu erklären die [Git-Grundlagen](/codedeck/manual/de/nachschlagen/git-grundlagen/).
+- **Ein Klick** auf die Zeile klappt den **Diff** der Datei auf, also die Gegenüberstellung von altem und neuem Stand. Entfernte Zeilen sind rot, hinzugefügte grün.
+- **Ein Doppelklick** öffnet die Datei in Dirq, wenn es installiert ist, und hakt sie als angesehen ab.
+- **Ein Rechtsklick** öffnet das Menü der Zeile. Dort findest du unter anderem **Im Baum zeigen**, die Referenzen und **Änderungen verwerfen**, das die Datei auf den Stand des letzten Commits zurücksetzt.
 
-Rechts oben wählst du zwischen zwei Ansichten. **Struktur** zeigt die geänderten Dateien und Ordner als Baum und sagt bei jeder, was mit ihr geschehen ist: neu, gelöscht, geändert, verschoben oder umbenannt. Die Zahlen darüber fassen das zusammen, und ein Klick auf eine Zahl filtert den Baum. Ein Klick auf eine Datei klappt ihren Diff an Ort und Stelle auf. **Code** zeigt alle Diffs untereinander, Datei für Datei.
+Ist die Datei seit deinem letzten Blick wieder geändert worden, zeigt der Kreis das an, und du siehst sie dir noch einmal an.
 
-Neben jeder Datei steht der Kurzname der Session, die sie geschrieben hat, in ihrer Farbe. Die Zahlen rechts nennen die hinzugefügten und entfernten Zeilen.
+Zeigst du mit der Maus auf den Kopf einer Session-Gruppe, erscheinen ihre Werkzeuge: **Bericht in Marq** zeigt alles, was du die Session gefragt hast und was sie am Ende jeder Runde geantwortet hat. Mit dem Dirq-Symbol öffnest du ihre Dateien in Dirq, mit **Referenz kopieren** legst du einen Verweis auf ihre Änderungen in die Zwischenablage, und **Zweite Meinung** lässt eine andere KI ihre Arbeit prüfen (siehe [Kapitel 7](/codedeck/manual/de/tutorial/07-zweite-meinung/)). **@ai 3 erledigt** am Kopf der Gruppe zählt die @ai-Kommentare, die diese Session seit dem Commit abgearbeitet hat.
 
-### Mit Dirq
+## Eine Zeile kommentieren
 
-Ist **Dirq** installiert, das Diff-Programm von be spex, nimmt CodeDeck es automatisch für die Diff-Anzeige. Einstellen musst du dafür nichts. Der Reiter zeigt dann in beiden Ansichten nur noch die Dateien: Ein Klick klappt nichts mehr auf, ein **Doppelklick** öffnet den Diff dieser Datei in Dirq. Der Knopf **Dirq** oben öffnet die ganze Änderung mit allen Dateien. **Angesehen**, **Anhängen** und die übrigen Werkzeuge bleiben hier im Reiter.
+Fällt dir im Diff etwas auf, sagst du es der KI genau an dieser Stelle. Zeige dazu im aufgeklappten Diff auf eine Zeile. An ihrer Zeilennummer erscheint ein kleines Sprechblasen-Symbol. Ein Klick darauf öffnet unter der Zeile ein Feld, in das du deinen Kommentar schreibst. Entfernte Zeilen lassen sich nicht kommentieren, denn sie stehen nicht mehr in der Datei.
 
-Dirq kann mehr als die eingebaute Ansicht, zum Beispiel alt und neu nebeneinander mit markierten geänderten Wörtern, Syntaxfarben und weitere Zeilen rund um eine Änderung. Was Dirq alles kann, steht auf [seiner Seite](/dirq/). Ist Dirq nicht installiert, zeigt CodeDeck die Diffs so, wie dieses Kapitel es beschreibt.
+![Ein aufgeklappter Diff von src/routes/orders.rs mit roten und grünen Zeilen, darunter ein Kommentarfeld mit dem Text „Hier bitte auch den Fall ohne Client-ID abdecken.“, dem Hinweis „Kommt als @ai-Kommentar über diese Zeile in die Datei; nenne die Datei im Chat.“ und den Knöpfen „Abbrechen“ und „In die Datei schreiben“](/codedeck/manual/de/aenderungen-diff.webp)
 
-## Zeilen kommentieren
+**In die Datei schreiben** setzt deinen Kommentar als **@ai-Kommentar** über die Zeile in die Datei, so wie du es aus dem [vorigen Kapitel](/codedeck/manual/de/tutorial/04-dateien/#ai-kommentare) kennst. Er bleibt dort, bis die KI ihn abgearbeitet und gelöscht hat. Damit sie das tut, nennst du ihr im Chat die Datei, am einfachsten mit **Referenz mit Kommentaren kopieren** aus dem Menü der Datei. Kommentare, die du in Dirq schreibst, landen auf dieselbe Weise in der Datei.
 
-Fällt dir an einer Zeile etwas auf, schreibst du der KI direkt dort einen **Kommentar**. Zeige in der Ansicht Code mit der Maus auf die Zeile und klicke auf die Sprechblase, die am Rand erscheint. Schreibe, was sich ändern soll, und klicke auf **An den nächsten Prompt hängen** oder drücke **Strg+Enter**.
+## Schau dir das an
 
-![Ein Kommentar unter einer Zeile im Diff: „Hier bitte auch den Fall ohne Client-ID abdecken.“, darunter der Hinweis, dass er mit Datei, Zeile und Zeilentext an den nächsten Prompt gehängt wird, und die Knöpfe „Abbrechen“ und „An den nächsten Prompt hängen“](/codedeck/manual/de/aenderungen-kommentar.webp)
+Manche Änderungen verdienen einen zweiten Blick: ein abgeschalteter Test, eine neue Abhängigkeit, eine vergessene Testausgabe. CodeDeck sucht in jeder Änderung danach und zeigt am Kopf einer Session-Gruppe ein **Fähnchen** mit der Zahl der Funde. Ein Klick darauf klappt die Liste auf.
 
-Der Kommentar bleibt an der Zeile stehen und geht mit deinem nächsten Prompt an die Session, zusammen mit der Datei, der Zeilennummer und dem Text der Zeile. So musst du der KI nicht beschreiben, welche Stelle du meinst.
+![Die aufgeklappte Liste „Schau dir das an“ der Session Config defaults: unter „Bitte prüfen“ ein gelöschter Ordner und ein abgeschalteter Test, unter „Wirkt über die Datei hinaus“ eine neue Abhängigkeit und eine jetzt ausführbare Datei, unter „Vor dem Commit aufräumen“ eine Debug-Ausgabe und ein neues TODO, jeweils mit Datei, Zeile und einer kurzen Erklärung](/codedeck/manual/de/aenderungen-schau.webp)
 
-Mit Dirq kommentierst du die Zeilen in Dirq, bei den nicht committeten Änderungen, der laufenden Runde und den Änderungen seit einem Snapshot. Die Kommentare kommen genauso an deinen nächsten Prompt. Wie das Anhängen im Ganzen funktioniert, zeigt [Kapitel 7](/codedeck/manual/de/tutorial/07-naechster-prompt/).
+Die Funde sind nach Dringlichkeit geordnet. Jeder nennt die Datei und die Zeile, zeigt die auffällige Stelle und erklärt in einem Satz, warum sie auffällt. Ein Fund ist erledigt, sobald du ihn angesehen, nachgefragt oder für gut befunden hast. **Was wird geprüft?** unten rechts listet alle Regeln, nach denen CodeDeck sucht. Dieselben Fähnchen findest du auch an den Dateien in der Spalte Dateien.
 
-## Dateien als angesehen markieren
+## Die Runde einer Session
 
-Bei vielen geänderten Dateien verliert man leicht den Überblick, was man schon geprüft hat. Rechts an jeder Datei steht deshalb der Schalter **Angesehen**. Hast du dir eine Datei angesehen, klickst du darauf: Sie klappt zu, und oben steigt die Zahl, zum Beispiel „2 von 5 angesehen“.
+Der Knopf **Runde** auf der Karte einer Session bringt dich hierher und zeigt genau das, was die Session in ihrer letzten Runde geändert hat. CodeDeck vergleicht dazu zwei **Snapshots**. Ein Snapshot ist eine Sicherung deiner Projektdateien, zu der du später zurückkehren kannst. CodeDeck legt einen an, bevor eine Session in einer Runde zum ersten Mal schreibt, und einen weiteren, wenn die Runde zu Ende ist. Die Snapshots liegen in deinem Git-Repository, ohne deinen Branch oder deine Commits zu verändern.
 
-Die Markierung gilt nur für dich und hat keinen Einfluss darauf, was in einen Commit kommt. Ändert sich die Datei danach noch einmal, zum Beispiel in der nächsten Runde, zeigt CodeDeck **seit dem Ansehen geändert**, damit du sie dir erneut ansiehst.
+Auf dieselbe Weise kannst du zwei beliebige Stände vergleichen: Klicke einen Commit oder Snapshot mit gedrückter **Strg**-Taste an, oder wähle **Vergleichen** beim Überfahren. Der Vergleich erscheint oben im Reiter, bis du ihn schließt.
 
-## Dateien öffnen, anhängen und verwerfen
+## Commit
 
-Zeigst du mit der Maus auf eine Datei, erscheinen ihre beiden häufigsten Werkzeuge und das Menü ⋯:
+Bist du mit den Änderungen zufrieden, sicherst du sie mit einem **Commit**. Klicke dazu im Kopf der Station **Nicht committet** auf **Commit …**. Es öffnet sich ein Feld für die Commit-Nachricht, in die du in einem Satz schreibst, was sich geändert hat.
 
-![Eine Datei im Baum mit eingeblendeten Werkzeugen: Bearbeiten, Anhängen und ⋯, rechts der Schalter „Angesehen“](/codedeck/manual/de/aenderungen-werkzeuge.webp)
+![Das geöffnete Commit-Feld von orbit-api: „Commit-Nachricht für orbit-api“, rechts der Knopf „Commit“, darunter der Hinweis „2 Dateien liegen schon im Index (von dir oder einer KI vorgemerkt). Der Commit nimmt trotzdem alle 11 Dateien. · 11 nicht angesehen“](/codedeck/manual/de/aenderungen-commit.webp)
 
-- **Bearbeiten** öffnet die Datei in deinem Editor. Welches Programm dabei startet, sagt der Hinweis am Symbol.
-- **Anhängen** hängt die Änderung dieser einen Datei an deinen nächsten Prompt.
-- **⋯** öffnet ein Menü mit allem Weiteren: **Ansehen** zum Lesen, **Diff in Dirq**, falls Dirq installiert ist, **Im Baum zeigen**, das die Datei in der Dateiliste aufsucht, und **Verwerfen**. Verwerfen nimmt die Änderungen an der Datei zurück, die noch nicht committet sind. CodeDeck fragt vorher nach, denn das lässt sich nicht rückgängig machen.
+Mit **Strg+Enter** oder dem Knopf **Commit** legst du den Commit an. Er nimmt immer alle Änderungen des Repositorys. Haben du oder eine KI einzelne Dateien schon vorgemerkt, sagt der Hinweis unter dem Feld das in Klartext, damit dich nichts überrascht. Er nennt auch, wie viele Dateien du noch nicht angesehen hast.
 
-Ein Klick auf eine Datei klappt nur ihren Diff auf und zu, mit Dirq tut er nichts. Öffnen, Bearbeiten und alles andere geht bewusst nur über die Werkzeuge und das Menü (mit Dirq zusätzlich der Doppelklick), damit du nichts aus Versehen auslöst.
+Danach steht dein Commit unter **Committet, nicht gepusht**. Ein Klick auf einen Commit klappt ihn auf und zeigt seine Dateien. Solange ein Commit noch nicht gepusht ist, kannst du beim Überfahren seine Nachricht mit **Nachricht ändern** korrigieren.
+
+## Push und Remote
+
+Mit **Push** im Kopf der zweiten Station schickst du deine Commits auf den Server. Erst dann sind sie auch dort sicher. Gibt es deinen Branch auf dem Server noch nicht, heißt der Knopf **Veröffentlichen**.
+
+Die letzte Station zeigt den Branch auf dem Server mit dem Stand deines letzten **Fetch**. Zeigst du mit der Maus darauf, erscheinen **Fetch**, das nachsieht, ob es auf dem Server Neues gibt, und **Pull**, das die neuen Commits holt. Pull geht nur, wenn es dort etwas Neues gibt und du selbst nichts Ungepushtes hast.
+
+## Zu einem früheren Stand zurückgehen
+
+Manchmal geht etwas schief, und du willst zu einem Stand zurück, bevor die KI etwas geändert hat. Klappe dazu unter der letzten Station **Frühere Stände** auf. Dort stehen deine Commits und die Snapshots der letzten Tage, nach Tagen geordnet.
+
+![„Frühere Stände: Commits und 9 Snapshots“: oben der Filter „Snapshots von“ mit „allen Sessions“, „Config defaults“ und „Per-client rate limit for orders“, darunter unter „Heute“ ein Stapel „7 Snapshots“, Commits und die Snapshots „Nach: Tighten the config defaults“ mit einer Fahne und „Vor: Tighten the config defaults“ mit einem Anker, darunter „Gestern“ und „Dienstag“ mit weiteren Commits](/codedeck/manual/de/aenderungen-frueher.webp)
+
+Die Zeichen sagen, wann ein Snapshot entstand: Der **Anker** markiert den Stand **vor** einer Runde, die **Fahne** den Stand **nach** einer Runde, und ein gebogener Pfeil einen Stand, den CodeDeck vor einem Zurückgehen gesichert hat. Folgen drei oder mehr Snapshots aufeinander, fasst CodeDeck sie zu einem Stapel zusammen, den du mit einem Klick aufklappst. Mit **Snapshots von** zeigst du nur die Snapshots einer bestimmten Session.
+
+Ein Klick auf einen Snapshot zeigt, welche Dateien sich seitdem geändert haben. Mit **Auf diesen Stand …** gehst du zurück. CodeDeck fragt vorher nach und erklärt, was passiert.
+
+![Ein aufgeklappter Snapshot „Vor: Tighten the config defaults“ mit Datum und Session, darunter die Rückfrage „Setzt 11 Dateien in orbit-api zurück, wie sie waren; seitdem neue Dateien werden gelöscht. Der jetzige Stand wird vorher als Snapshot gesichert, du kannst also wieder zurück.“ mit den Knöpfen „Abbrechen“ und „Zurückgehen“, darunter die betroffenen Dateien](/codedeck/manual/de/aenderungen-snapshot.webp)
+
+Mit **Zurückgehen** setzt CodeDeck die Dateien auf diesen Stand. Vorher sichert es den jetzigen Stand als Snapshot, du kannst also jederzeit wieder vor. Snapshots bleiben 14 Tage erhalten, höchstens 50 je Repository. Für alles, was länger bleiben soll, ist ein Commit da.
 
 ## Probier es aus
 
-Öffne nach einer fertigen Runde den Reiter **Änderungen** über **Runde ansehen** und lies den Kurzbericht. Klicke in der Ansicht **Struktur** auf eine Datei und sieh dir ihren Diff an. Wechsle zur Ansicht **Code**, kommentiere eine Zeile und markiere danach eine Datei als **Angesehen**. Ist Dirq installiert, öffne eine Datei mit einem Doppelklick in Dirq.
+Öffne nach einer fertigen Runde mit **Runde** auf der Karte die Änderungen der Session. Klappe den Diff einer Datei auf, klicke an einer Zeile auf das Sprechblasen-Symbol und schreibe einen Kommentar in die Datei. Gib der Session im Chat die Referenz mit Kommentaren und warte, bis sie fertig ist. Sieh dir danach die Dateien an, bis alle Kreise abgehakt sind, und lege mit **Commit …** einen Commit an. Klappe zum Schluss **Frühere Stände** auf und sieh nach, welche Snapshots CodeDeck in dieser Runde angelegt hat.
 
 ## Mehr dazu
 
-- [Änderungen und Runden](/codedeck/manual/de/nachschlagen/aenderungen/): alle Ansichten, Vergleiche und Sonderfälle wie sehr lange Diffs.
-- [Nächster Prompt](/codedeck/manual/de/nachschlagen/anhaenge/): was alles angehängt werden kann und wie es bei der KI ankommt.
-- [Git-Grundlagen](/codedeck/manual/de/nachschlagen/git-grundlagen/): Diff, Commit und Branch erklärt.
+- [Änderungen](/codedeck/manual/de/nachschlagen/aenderungen/): Diffs, Kommentare, „angesehen“ und externe Betrachter im Detail.
+- [Snapshots](/codedeck/manual/de/nachschlagen/snapshots/): wann CodeDeck sichert, wo die Snapshots liegen und wie lange sie bleiben.
+- [Git-Grundlagen](/codedeck/manual/de/nachschlagen/git-grundlagen/): Commit, Push, Fetch und Pull für Einsteiger.

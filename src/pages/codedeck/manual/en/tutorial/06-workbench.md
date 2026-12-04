@@ -1,66 +1,65 @@
 ---
 layout: ../../../../../layouts/Manual.astro
-title: "Whatever else came up: Workbench"
+title: "Plan and drafts: the Workbench"
 nav: "Workbench"
 part: 2
 order: 6
 purpose: >-
-  You know where the AI's drafts and throwaway files end up, how you take what is useful into the project, and how you leave the AI tasks in files with @ai hints.
+  You see in the plan what's next in your project, look through the AI's drafts and decide which of them go into the project.
 translation: /codedeck/manual/de/tutorial/06-werkbank/
 ---
 
-Besides the actual changes, a turn often produces more: a draft, test data, a small script to try something out, or a page the AI published somewhere. The **Workbench** tab collects all of this, kept apart from your actual work. It also lists the tasks you left for the AI in your files with `@ai`.
+Not everything that comes about while working with the AI belongs in the project right away. A session sketches an interface, writes a concept to look at or creates a test script. And besides the single turn there is the bigger question of what's next. You find both in the **Workbench** tab: at the top the **plan** of your project, below it the AI's **drafts**.
 
-## Why there is a Workbench
+## The plan
 
-Without being told otherwise, the AI usually puts such files into a temporary folder like `/tmp`, sometimes into your home folder, far away from the project. You will hardly find them there again, and after a restart they are often gone. If they land in the middle of the project instead, they sit among the real changes and easily slip into a commit. That is why CodeDeck gives every new AI session a **start rule**: drafts, mock-ups, throwaway scripts and test data belong in the `.scratch/` folder in the project. Whatever still ends up elsewhere, CodeDeck finds as well and shows you.
+The plan comes from two files in your project: `ROADMAP.md` and `TODO.md`. CodeDeck reads them and shows you what's coming up. You don't have to change anything in CodeDeck for this. You keep the files up to date yourself or let the AI do it.
 
-The Workbench shows its content in **tiles**, with what most likely needs a decision from you at the top. Anything you have not seen since you last looked carries the mark **new** or **changed**, and a dot on the tab shows that there is something new. Each tile can be folded with the arrow in front of its title, and the question mark on the right explains it.
+![The Plan card from ROADMAP.md: the stage "M2 · Limits per client" in progress, "1 of 4 done", below it the tasks T9 struck through and "done", T11 with the chip "next", T12 and T13, at the bottom the note on dragging and the line "Also in progress: 2 stages", "TODO: 1 open question · 4 tasks" and "4 ideas"](/codedeck/manual/en/werkbank-plan.webp)
 
-## The scratch folder
+In `ROADMAP.md` you divide a larger piece of work into **stages**. Each stage is a heading such as `## M2: Limits per client` with a line `Status: in progress` and its tasks below it as a list with check boxes. `TODO.md` holds all tasks, open questions and ideas with their details. A task carries the same ID in both files, for example `T11`; that is how CodeDeck finds it in both.
 
-The **scratch folder** `.scratch/` is in your project, but git ignores it. To do this, CodeDeck adds it to git's local exclude list (`.git/info/exclude`), not to `.gitignore`, so nothing in your project changes. What lies there therefore never ends up in a commit by accident.
+The card shows the **current stage** with its tasks. Tasks that are done are struck through and say **done**, the next open one carries the chip **next**. At the top right you see how many tasks are already done.
 
-![The Scratch folder tile with 20 files: files with their size and age, two of them marked “new”, and two folders](/codedeck/manual/en/werkbank-scratch.webp)
+You decide the order yourself: drag a task with the mouse to another place, or choose **Make it next** when you point at it. CodeDeck writes the new order into `ROADMAP.md`. When you point at a task you also find **Copy reference**. With it you put the task with its ID and its stage on the clipboard and give it to a session in the chat, for example with "Implement this:" in front of it.
 
-The tile lists the files and folders with their size, age and the session that wrote them. With the tools on the right, you view a file, edit it, show it in the file manager or move it to the trash. A double click opens a file for viewing, a middle click for editing.
+The line at the bottom of the card unfolds further parts: other stages that are also in progress, the open questions and tasks from `TODO.md` and the **ideas**. Ideas are drafts for later: none of them is built without your go-ahead.
 
-If you want to keep a file, **drag it onto a folder in the file list**. CodeDeck moves it there, and it becomes part of your project. Whatever you no longer need, you move to the trash, from where you can still get it back.
+You also see the next task without opening the Workbench: the line **Next up** at the top of the deck shows the current stage with its progress and the next task. A click on it opens the plan and highlights the task.
 
-## Outside the project
+## The drafts
 
-Sometimes a session still writes a file outside the project, for example to `/tmp` or into its own folder. The **Outside the project** tile shows such files under **Files**, with the session that wrote them.
+When an AI session creates something for you to look at, a sketch, a concept or a trial page, it puts it in the folder `.scratch/` of your project. The start rules that CodeDeck gives every session tell it to. Git ignores this folder, so none of it ends up in a commit by accident. Every subfolder in `.scratch/` is a **draft**.
 
-![The “Outside the project” tile: under Files a new file in ~/.claude/plans with the “Into scratch” button and a file from /tmp that was already copied, under Online an artifact on claude.ai](/codedeck/manual/en/werkbank-ausserhalb.webp)
+![The Drafts card with 5 entries, pinned ones first: "Limiter: Grenzen je Client" with a pin and limiter-sketch.html, "Werkbank neu: drei Zonen" with the label NEW, a thumbnail and the files index.html, variante-b.html and Zonen.tsx, "Icons" with four SVG files](/codedeck/manual/en/werkbank-entwuerfe.webp)
 
-With **Into scratch**, you bring a copy into the project, and from there you can drag it into the project as described above. The original stays where it is.
+Each draft stands as an entry with a title CodeDeck takes from its content, with its age and its folder. Below it are the files you are meant to open, each with the program it opens in. A double click opens a file for viewing, the middle mouse button for editing. Whatever else is in the folder is summed up in one line. Drafts you haven't seen yet carry the label **new**, and a dot on the Workbench tab shows you that there is something new.
 
-Under **Online** are pages a session published on the web, such as an artifact on claude.ai, a gist or a paste. There is no file of these, only the address the session names at the end of its turn. CodeDeck keeps it so that it does not get lost in the chat. You open the page in the browser or copy its link.
+For each draft you decide what becomes of it:
 
-The cross takes an entry off the list. The file or page itself stays. This tile only appears when there is something to show.
+- **Pin** keeps it at the top of the list. CodeDeck never clears away pinned drafts by itself.
+- **Move into the project…** takes it over into your project. CodeDeck shows you the folder tree of your project and suggests a suitable place. You can also simply drag a draft into the Files column.
+- **Move to trash** throws it away. You can get it back from there.
 
-## @ai hints
+Everything else CodeDeck clears away by itself after a while. When that happens is shown on the draft, for example "tidied up in 3 days". You set how long which kind of file stays in the settings.
 
-Sometimes, while reading a file, you notice something the AI should take care of. Instead of describing it to the AI later in a roundabout way, you write it right at the spot, in the editor you are used to. Such a line starts with `@ai`, either on its own or as a comment in the file's own syntax:
+Some sessions also publish a page elsewhere, for example as a shared page on the web. Then the draft of the same session shows **↗ published** with the link. If there is no draft for it, the page appears as an entry of its own with **↗ only published**.
 
-```
-@ai An example with curl is missing here.
-// @ai The error message should name the limit.
-# @ai Explain this option in the README.
-<!-- @ai Shorten this paragraph. -->
-```
+## Whatever else came up
 
-What matters is that `@ai` is at the start of the line. If other text comes before it, or if the line is in a code block in a Markdown file, it is not a hint. This way, texts that only talk about such hints are left out.
+Below the drafts, a footer sums up whatever else came up. You unfold each line with a click.
 
-![The “Hints in your files” tile with three open hints in docs/api.md and docs/limits.md, each with its line number, “Attach all” at the top right](/codedeck/manual/en/werkbank-hinweise.webp)
+![The footer of the drafts: "Handovers and reviews 1 · in .scratch/, written by CodeDeck", "Loose files 5 · scripts, data and outputs; they expire by the rules" with "Tidy up…" and "Outside the project 1 · written by AI sessions elsewhere, e.g. in /tmp; fetch what you want to keep"](/codedeck/manual/en/werkbank-fusszeile.webp)
 
-The **Hints in your files** tile collects all hints in the project with their file and line. The paperclip on a hint attaches it to your next prompt, and **Attach all** attaches all of them at once. Once the AI has dealt with a hint and removed the line, it disappears from the list, and CodeDeck counts it as done. If your coding agent cannot take attachments, you copy the hints with **Copy as a task** and paste them into the chat.
+- **Handovers and reviews** are the tasks CodeDeck wrote for a second opinion or a relief, with their results.
+- **Loose files** are files that lie directly in `.scratch/` instead of in a draft folder, for example scripts, test data or outputs. **Tidy up…** suggests what can go, what you should look at first and what stays. Whatever you tick goes to the trash.
+- **Outside the project** lists files that sessions put elsewhere, for example in `/tmp`. With **Into scratch** you copy what you want to keep into your project; the original stays where it is. With **Forget** you take an entry off the list.
 
-## Try it
+## Try it out
 
-In a file of your project, write a line like `// @ai Add a comment to this function` and save it. Open the **Workbench** tab: the hint is listed under **Hints in your files**. Attach it to your next prompt with the paperclip. Then look at the scratch folder and, if something is already there, try dragging a file onto a folder in the file list.
+Create a file `ROADMAP.md` with one stage and three tasks in your project, or ask your session to do it. Open the Workbench and look at the plan. Drag the last task to the top and look at how `ROADMAP.md` has changed. Then ask a session to draft a small HTML sketch for you. As soon as it appears under **Drafts**, open it with a double click and pin it.
 
 ## More on this
 
-- [Workbench](/codedeck/manual/en/reference/workbench/): the scratch folder, files kept elsewhere and @ai hints in detail.
-- [Next prompt](/codedeck/manual/en/reference/attachments/): how attached hints reach the AI and when they count as done.
+- [Workbench](/codedeck/manual/en/reference/workbench/): the scratch folder, findings and "new" in detail.
+- [Settings](/codedeck/manual/en/reference/settings/): how long files stay in the scratch folder.
