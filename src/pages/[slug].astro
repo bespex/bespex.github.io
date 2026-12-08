@@ -178,6 +178,7 @@ const schema = {
       <p class="eyebrow">Install</p>
       <h2>Get {app.name}</h2>
       {app.note && <p class="note">{app.note}</p>}
+      {app.more && <p><a href={app.more.href}>{app.more.text} →</a></p>}
     </header>
     <div class:list={["install-grid", { three: windows }]}>
       <div>

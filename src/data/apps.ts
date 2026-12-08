@@ -114,6 +114,8 @@ export interface App {
   license?: string;
   /** A limitation worth knowing before installing. */
   note?: string;
+  /** A page of the site with more about the app, linked below the note (Shoqe: its format). */
+  more?: { text: string; href: string };
 }
 
 export interface Connect {
@@ -607,6 +609,38 @@ export const apps: App[] = [
     repo: "bespex/Qiew",
     repoPath: "apps/maiqe",
     tagPrefix: "maiqe-v",
+    appImage: true,
+  },
+  {
+    slug: "shoqe",
+    name: "Shoqe",
+    say: "shoke",
+    ipa: "ʃoʊk",
+    kind: "Presentation viewer",
+    tagline: "Presentations written in Markdown, shown slide by slide.",
+    search:
+      "Shoqe is a free presentation viewer for Linux: it plays slides written in Markdown in the format of Marp – columns, images, Mermaid diagrams, page numbers – designs them from the colour scheme and scales them to any window, with live reload.",
+    description:
+      "Shoqe shows a presentation that is a Markdown file, in the format of Marp. Without a theme or a line of CSS the slides come out designed, from your colour scheme, and they scale to any window. It follows the file while an assistant or you write it. An alpha: full screen and presenter remotes come next.",
+    group: "qiew",
+    accent: "#a21caf",
+    labels: [".shoqe.md", "Marp"],
+    highlights: ["Slides from a Markdown file, in Marp's format", "Designed from your colour scheme, no CSS", "Scales to any window, marks a slide that does not fit"],
+    features: [
+      { title: "Marp's format", text: "Slides split at ---, directives in comments (paginate, header, footer, class, colours), images with ![bg left:40%] and ![w:300px]. The same file plays in Marp." },
+      { title: "Designed for you", text: "An accent line, header and footer as a band, a tinted title slide and numbered chapter slides, derived from the colour scheme you chose – light, dark, sepia or nord." },
+      { title: "Columns and chapters", text: "Shoqe's own classes, which Marp passes over: columns 40/60 with a heading over them, and section for chapter slides." },
+      { title: "Same on every screen", text: "A slide has a fixed size and is scaled to the window. Too much on a slide? The font gets smaller, down to 70 %, then the window marks it." },
+      { title: "Images, diagrams, formulas", text: "Paths relative to the file, Mermaid diagrams drawn like in Marq and Maiqe, formulas with KaTeX." },
+      { title: "Made for assistants", text: "shoqe --format prints the whole format for people and AI assistants; with --line it shows the slide an assistant is writing." },
+    ],
+    shots: [wideShot("shoqe", 2320, 1560, "release.shoqe.md – Shoqe", "Shoqe showing a slide with a header band, a flow diagram in the left column, a numbered list and a quote in the right one, and the page number in the footer")],
+    note: "Shoqe is an alpha: it shows and steps through a presentation in its window; full screen and presenter remotes come next.",
+    more: { text: "The presentation format, with an example", href: "/shoqe/format/" },
+    pkg: "shoqe",
+    repo: "bespex/Qiew",
+    repoPath: "apps/shoqe",
+    tagPrefix: "shoqe-v",
     appImage: true,
   },
   {

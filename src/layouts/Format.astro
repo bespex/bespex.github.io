@@ -1,0 +1,24 @@
+---
+// A page that describes a file format of an app (/shoqe/format/): a Markdown file under
+// src/pages/<slug>/ with this layout; `app` in its frontmatter names the app (for the accent and the
+// link back), `title` and `description` are the page's.
+import Base from "./Base.astro";
+import { apps } from "../data/apps";
+
+interface Frontmatter {
+  title: string;
+  description: string;
+  app: string;
+}
+const { frontmatter } = Astro.props as { frontmatter: Frontmatter };
+const app = apps.find((a) => a.slug === frontmatter.app);
+---
+<Base title={`${frontmatter.title} – be spex`} description={frontmatter.description} accent={app?.accent}>
+  <div class="wrap">
+    <article class="manual-page format-page">
+      <p class="eyebrow"><a href={`/${frontmatter.app}/`}>{app?.name ?? frontmatter.app}</a></p>
+      <h1>{frontmatter.title}</h1>
+      <div class="manual-body"><slot /></div>
+    </article>
+  </div>
+</Base>

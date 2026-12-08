@@ -406,3 +406,8 @@ code { font-family: var(--mono); font-size: .92em; }
 .also { margin: -6px 0 22px; padding: 0; list-style: none; color: var(--muted); font-size: 14.5px; }
 .also li { margin: 3px 0; }
 .also code { color: var(--fg); font-weight: 600; }
+
+/* A page describing a file format (layouts/Format.astro, e.g. /shoqe/format/) */
+.format-page { padding-block: 36px 64px; }
+.format-page .manual-body pre { padding: 14px 18px; border-radius: 10px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.format-page .manual-body table { margin: .6em 0 1.2em; }
