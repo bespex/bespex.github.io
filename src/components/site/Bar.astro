@@ -1,0 +1,116 @@
+---
+// The bar on top of every page: logo, areas, language; on a phone the areas fold into a menu.
+import { routes, site, type Lang, type Page } from "../../lib/site";
+
+interface Props {
+  lang: Lang;
+  /** The page shown, to mark its area and to find it in the other language. */
+  page?: Page;
+  /** Dark letters for a light header. */
+  light?: boolean;
+  /** Address in the other language, for pages outside of `routes`. */
+  other?: string;
+}
+const { lang, page, light = false, other } = Astro.props;
+const { t, to } = site(lang);
+const otherLang = lang === "de" ? "en" : "de";
+const otherUrl = other ?? routes[page ?? "start"][otherLang];
+const apps: Page[] = ["spexlets", "pictorix"];
+const areas: { page: Page; name: string; color: string }[] = [
+  { page: "linux", name: t("Linux-Werkzeuge", "Linux tools"), color: "#f0813f" },
+  { page: "codedeck", name: "CodeDeck", color: "#8d86ff" },
+  { page: "familydeck", name: "FamilyDeck", color: "#ffb37a" },
+];
+const here = (p: Page) => (p === page ? ("page" as const) : undefined);
+---
+
+<div class:list={["bar", { light }]}>
+  <a class="logo" href={to("start")} aria-label={t("be spex, zur Startseite", "be spex, home page")}>be<span>spex</span></a>
+  <nav class="wide" aria-label={t("Bereiche", "Areas")}>
+    <details class="drop">
+      <summary class:list={{ on: page && apps.includes(page) }}><i style="background:#2fa08f"></i>{t("Anwendungen", "Applications")}</summary>
+      <div class="sheet">
+        <a href={to("spexlets")} aria-current={here("spexlets")}><b>Spexlets</b>{t("Mail, Aufgaben, Termine", "Mail, tasks, dates")}</a>
+        <a href={to("pictorix")} aria-current={here("pictorix")}><b>Pictorix</b>{t("Fotos sortieren", "Sort photos")}</a>
+      </div>
+    </details>
+    {areas.map((a) => <a class:list={{ on: a.page === page }} href={to(a.page)} aria-current={here(a.page)}><i style={`background:${a.color}`}></i>{a.name}</a>)}
+    <a class:list={{ on: page === "about" }} href={to("about")} aria-current={here("about")}>{t("Über mich", "About me")}</a>
+  </nav>
+  <div class="lang">
+    <b aria-current="true">{lang.toUpperCase()}</b><a href={otherUrl} hreflang={otherLang} lang={otherLang} aria-label={t("English", "Deutsch")} data-lang>{otherLang.toUpperCase()}</a>
+  </div>
+  <details class="menu">
+    <summary aria-label={t("Menü", "Menu")}><i></i><i></i><i></i></summary>
+    <nav class="sheet" aria-label={t("Menü", "Menu")}>
+      <small>{t("Anwendungen", "Applications")}</small>
+      <a href={to("spexlets")} aria-current={here("spexlets")}><i style="background:#2fa08f"></i>Spexlets</a>
+      <a href={to("pictorix")} aria-current={here("pictorix")}><i style="background:#2fa08f"></i>Pictorix</a>
+      <a href={to("familydeck")} aria-current={here("familydeck")}><i style="background:#ffb37a"></i>FamilyDeck</a>
+      <small>{t("Werkzeuge", "Tools")}</small>
+      <a href={to("linux")} aria-current={here("linux")}><i style="background:#f0813f"></i>{t("Linux-Werkzeuge", "Linux tools")}</a>
+      <a href={to("codedeck")} aria-current={here("codedeck")}><i style="background:#8d86ff"></i>CodeDeck</a>
+      <small>be spex</small>
+      <a href={to("install")} aria-current={here("install")}>{t("Installieren", "Install")}</a>
+      <a href={to("about")} aria-current={here("about")}>{t("Über mich", "About me")}</a>
+      <a href={to("contact")} aria-current={here("contact")}>{t("Kontakt", "Contact")}</a>
+    </nav>
+  </details>
+</div>
+
+<script>
+  // A click elsewhere or Escape closes an open menu.
+  const close = (except?: Node) =>
+    document.querySelectorAll<HTMLDetailsElement>(".bar details[open]").forEach((d) => {
+      if (!except || !d.contains(except)) d.open = false;
+    });
+  document.addEventListener("click", (e) => close(e.target as Node));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") close();
+  });
+</script>
+
+<style>
+  .bar { --ink: #fff; --edge: #ffffff47; --flip: #1b1c2e; display: flex; align-items: center; gap: 14px; padding: 18px 0; font: 15px/1.4 "Figtree Variable", sans-serif; color: var(--ink); position: relative; z-index: 20; }
+  .light { --ink: #22343a; --edge: #22343a40; --flip: #fff; }
+  .bar a { color: inherit; text-decoration: none; }
+  .logo { font: 800 27px/0.85 "Open Sans Variable", sans-serif; color: #f26500 !important; }
+  .logo span { display: block; font-size: 18px; color: var(--ink); }
+  .wide { display: none; }
+  .wide i, .menu a i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .lang { margin-left: auto; display: flex; gap: 2px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--edge); border-radius: 99px; padding: 3px; }
+  .lang > * { padding: 3px 10px; border-radius: 99px; }
+  .lang b { background: var(--ink); color: var(--flip); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  .menu summary { display: grid; gap: 4px; padding: 13px 10px; margin: -13px -10px; }
+  .menu summary i { width: 20px; height: 2px; background: var(--ink); transition: transform 0.15s, opacity 0.15s; }
+  .menu[open] summary i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu[open] summary i:nth-child(2) { opacity: 0; }
+  .menu[open] summary i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .sheet { position: absolute; background: #fff; color: #1b1c2e; border-radius: 16px; box-shadow: 0 0 0 1px #1b1c2e1a, 0 22px 50px -12px #000a; }
+  .menu .sheet { left: 0; right: 0; top: 100%; padding: 8px 20px 18px; display: grid; }
+  .menu small { color: #5d6172; font-size: 13px; font-weight: 600; margin-top: 14px; }
+  .menu a { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 18px; font-weight: 600; border-bottom: 1px solid #e6e7ec; }
+  .menu a[aria-current] { color: #b84a00; }
+  .bar :focus-visible { outline: 2px solid #f26500; outline-offset: 4px; border-radius: 4px; }
+  @media (min-width: 900px) {
+    .bar { gap: 34px; padding: 16px 0; }
+    .logo { font-size: 28px; }
+    .menu { display: none; }
+    .wide { display: flex; gap: 28px; font-weight: 600; margin-left: 14px; }
+    .wide > a, .drop summary { display: flex; align-items: center; gap: 8px; }
+    .wide .on { border-bottom: 2px solid var(--on, #b5ecdf); padding-bottom: 3px; }
+    .light .on { --on: #c96f00; }
+    .drop { position: relative; }
+    .drop summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-2px, -2px); margin-left: 2px; }
+    .drop .sheet { left: -14px; top: calc(100% + 12px); padding: 8px; width: 250px; }
+    .drop .sheet a { display: block; padding: 9px 12px; border-radius: 10px; font-size: 14px; font-weight: 400; color: #565a68; }
+    .drop .sheet a:hover, .drop .sheet a[aria-current] { background: #eef3f2; }
+    .drop .sheet b { display: block; font-size: 16px; color: #1b1c2e; }
+  }
+  @media (min-width: 900px) and (max-width: 1080px) {
+    .bar { gap: 20px; }
+    .wide { gap: 18px; font-size: 15px; margin-left: 4px; }
+  }
+</style>

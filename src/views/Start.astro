@@ -1,0 +1,268 @@
+---
+import Site from "../layouts/Site.astro";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/start.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(
+    ["tasqlet-home", "maillet-home", "jayq", "marq", "codedeck", "karte", "ruumble"].map(async (name, i) => [name, await picture(lang, name, i < 3)]),
+  ),
+);
+---
+
+<Site
+  lang={lang}
+  page="start"
+  title={t("be spex: Software von Bert Speckels", "be spex: software by Bert Speckels")}
+  description={t(
+    "Drei Fragen, aus denen Software wurde: Programme für den Tag, Linux-Werkzeuge und CodeDeck, der Leitstand für KI-Sessions. Frei und quelloffen.",
+    "Three questions that turned into software: programs for your day, Linux tools, and CodeDeck, the control deck for AI sessions. Free and open source.",
+  )}
+>
+  <Fragment slot="top">
+    <div class="hl">
+      <h1>{t("Drei Fragen, aus denen Software wurde.", "Three questions that turned into software.")}</h1>
+      <p class="lead">
+        {t(
+          "Ich bin Softwareentwickler. Was mich im Alltag aufhält, denke ich neu und baue es selbst.",
+          "I am a software developer. When something slows me down in everyday life, I rethink it and build it myself.",
+        )}
+      </p>
+    </div>
+  </Fragment>
+  <div class="w">
+    <main>
+      <div class="g">
+        <article class="t" style="--c:#14665c;--a:#b5ecdf" id="anwendungen">
+          <div class="k">{t("Anwendungen", "Applications")}</div>
+          <h2>
+            <a href={to("spexlets")}>{t("Was ist heute wirklich dran?", "What really matters today?")}</a>
+          </h2>
+          <figure>
+            <div class="stage st-a">
+              <div class="win pop back">
+                <div class="vp">
+                  <img {...pic["tasqlet-home"]} alt="" />
+                </div>
+              </div>
+              <div class="win pop front">
+                <div class="vp">
+                  <img {...pic["maillet-home"]} alt="" />
+                </div>
+              </div>
+              <div class="panel">
+                <b>{t("Menü", "Menu")}</b>
+                <span></span>
+                <img src="/icons/maillet.svg" alt="" />
+                <img src="/icons/tasqlet.svg" alt="" />
+                <img src="/icons/daylet.svg" alt="" />
+                <em>21:08</em>
+              </div>
+            </div>
+            <figcaption>{t("Maillet und Tasqlet, geöffnet aus dem Panel", "Maillet and Tasqlet, opened from the panel")}</figcaption>
+          </figure>
+          <div>
+            <ul class="apps trio">
+              <li>
+                <img src="/icons/maillet.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("spexlets", "#maillet")}">Maillet</a></b>E-Mails sortieren und beantworten`,
+                    `<b><a class="to" href="${to("spexlets", "#maillet")}">Maillet</a></b>Sort and answer email`,
+                  )}
+                />
+              </li>
+              <li>
+                <img src="/icons/tasqlet.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("spexlets", "#tasqlet")}">Tasqlet</a></b>Aufgaben und Notizen im Tray`,
+                    `<b><a class="to" href="${to("spexlets", "#tasqlet")}">Tasqlet</a></b>Tasks and notes in the tray`,
+                  )}
+                />
+              </li>
+              <li>
+                <img src="/icons/daylet.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("spexlets", "#daylet")}">Daylet</a></b>Termine rechtzeitig vorbereiten`,
+                    `<b><a class="to" href="${to("spexlets", "#daylet")}">Daylet</a></b>Prepare for dates in good time`,
+                  )}
+                />
+              </li>
+            </ul>
+            <ul class="apps">
+              <li>
+                <img src="/icons/pictorix.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("pictorix")}">Pictorix</a></b>Fotos sortieren und bewerten`,
+                    `<b><a class="to" href="${to("pictorix")}">Pictorix</a></b>Sort and rate photos`,
+                  )}
+                />
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="t" style="--c:#a84a18;--a:#ffd7bd" id="linux">
+          <div class="k">{t("Linux-Werkzeuge", "Linux tools")}</div>
+          <h2>
+            <a href={to("linux")}>{t("Warum so viele Klicks für Kleines?", "Why so many clicks for small things?")}</a>
+          </h2>
+          <figure>
+            <div class="stage st-b">
+              <div class="win back">
+                <div class="tb">
+                  <img src="/icons/jayq.svg" alt="" />
+                  <span>stations.json – Jayq</span>
+                  <i class="mi"></i>
+                  <i class="ma"></i>
+                  <i class="cl"></i>
+                </div>
+                <div class="vp">
+                  <img {...pic["jayq"]} alt="" />
+                </div>
+              </div>
+              <div class="win front">
+                <div class="tb">
+                  <img src="/icons/marq.svg" alt="" />
+                  <span>{t("Tourennotizen.md – Marq", "Trail-Notes.md – Marq")}</span>
+                  <i class="mi"></i>
+                  <i class="ma"></i>
+                  <i class="cl"></i>
+                </div>
+                <div class="vp">
+                  <img {...pic["marq"]} alt="" />
+                </div>
+              </div>
+            </div>
+            <figcaption>{t("Zwei Qiew-Betrachter: Markdown und JSON", "Two Qiew viewers: Markdown and JSON")}</figcaption>
+          </figure>
+          <div>
+            <ul class="apps">
+              <li>
+                <img src="/icons/marq.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("linux", "#qiew")}">Qiew</a></b>Dateien ansehen: Markdown, JSON, CSV, Diff …`,
+                    `<b><a class="to" href="${to("linux", "#qiew")}">Qiew</a></b>View files: Markdown, JSON, CSV, diff …`,
+                  )}
+                />
+              </li>
+              <li>
+                <img src="/icons/filedeck.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("linux", "#filedeck")}">FileDeck</a></b>Zwischen Rechner, Server und Cloud kopieren`,
+                    `<b><a class="to" href="${to("linux", "#filedeck")}">FileDeck</a></b>Copy between computer, server and cloud`,
+                  )}
+                />
+              </li>
+              <li>
+                <img src="/icons/pockettray.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("linux", "#pockettray")}">PocketTray</a></b>Tray-Symbole im Panel aufräumen`,
+                    `<b><a class="to" href="${to("linux", "#pockettray")}">PocketTray</a></b>Tidy up the tray icons in your panel`,
+                  )}
+                />
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="t" style="--c:#3d378f;--a:#cbc6ff" id="codedeck">
+          <div class="k">{t("Profiwerkzeug", "Professional tool")}</div>
+          <h2>
+            <a href={to("codedeck")}>{t("Was ändert deine KI gerade?", "What is your AI changing right now?")}</a>
+          </h2>
+          <figure>
+            <div class="stage st-c">
+              <div class="win front">
+                <div class="tb">
+                  <img src="/icons/codedeck.svg" alt="" />
+                  <span>orbit-api – CodeDeck</span>
+                  <i class="mi"></i>
+                  <i class="ma"></i>
+                  <i class="cl"></i>
+                </div>
+                <div class="vp">
+                  <img {...pic["codedeck"]} alt="" />
+                </div>
+              </div>
+            </div>
+            <figcaption>{t("CodeDeck zeigt die Sessions, Qiew die Dateien", "CodeDeck shows the sessions, Qiew the files")}</figcaption>
+          </figure>
+          <div>
+            <ul class="apps">
+              <li>
+                <img src="/icons/codedeck.svg" alt="" />
+                <p
+                  set:html={t(
+                    `<b><a class="to" href="${to("codedeck")}">CodeDeck</a></b>Claude Code und Codex im Blick`,
+                    `<b><a class="to" href="${to("codedeck")}">CodeDeck</a></b>Keep an eye on Claude Code and Codex`,
+                  )}
+                />
+              </li>
+              <li class="f">
+                <ul>
+                  <li>{t("Sehen, welche Session dich braucht", "See which session needs you")}</li>
+                  <li>{t("Änderungen je Session prüfen", "Review the changes of each session")}</li>
+                  <li>{t("Zum Stand vor jedem Turn zurück", "Go back to the state before any turn")}</li>
+                  <li>{t("Dateien und Diffs öffnen sich in Qiew", "Files and diffs open in Qiew")}</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <div class="row">
+        <article class="sp">
+          <div>
+            <div class="k">{t("Speziallösung für Familienforscher", "A special solution for family historians")}</div>
+            <h2>
+              <a href={to("familydeck")}>{t("Wo kamen deine Vorfahren her?", "Where did your ancestors come from?")}</a>
+            </h2>
+            <div class="one">
+              <img src="/icons/familydeck.svg" alt="" />
+              <p
+                set:html={t(
+                  `<b><a class="to" href="${to("familydeck")}">FamilyDeck</a></b>wertet GEDCOM-Dateien aus`,
+                  `<b><a class="to" href="${to("familydeck")}">FamilyDeck</a></b>analyses GEDCOM files`,
+                )}
+              />
+            </div>
+          </div>
+          <img
+            class="map"
+            {...pic["karte"]}
+            alt={t("Karte mit dem häufigsten Umzug einer erfundenen Familie", "Map with the most frequent move of an invented family")}
+          />
+        </article>
+        <article class="side ru">
+          <div class="tx">
+            <div class="k" set:html={t(`<img src="/icons/ruumble.svg" alt="">Seitenprojekt`, `<img src="/icons/ruumble.svg" alt="">Side project`)} />
+            <h3>Ruumble</h3>
+            <p
+              set:html={t(
+                `Sprachchat als <mark>Bürogebäude</mark>: sehen, wer da ist, und einfach in den Raum gehen.`,
+                `Voice chat as an <mark>office building</mark>: see who is there and just walk into the room.`,
+              )}
+            />
+            <p class="go">
+              <a class="to" href="https://ruumble-project.github.io/">
+                ruumble-project.github.io →
+              </a>
+            </p>
+          </div>
+          <img class="rs" {...pic["ruumble"]} alt={t("Ruumble: ein Stockwerk mit Räumen und Personen", "Ruumble: a floor with rooms and people")} />
+        </article>
+      </div>
+    </main>
+  </div>
+</Site>

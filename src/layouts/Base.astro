@@ -1,7 +1,11 @@
 ---
 import "@fontsource-variable/open-sans";
 import "../styles/global.css";
-import { onWindows, released } from "../data/apps";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/newsreader/opsz.css";
+import Bar from "../components/site/Bar.astro";
+import Foot from "../components/site/Foot.astro";
+import Counter from "../components/site/Counter.astro";
 
 interface Props {
   title: string;
@@ -16,11 +20,12 @@ interface Props {
   noindex?: boolean;
   /** Language of the page, e.g. "de" for the German manual of CodeDeck. */
   lang?: string;
+  /** Address of the same page in the other language; the home page by default. */
+  other?: string;
 }
-const { title, description, accent, image, schema, noindex, lang = "en" } = Astro.props;
+const { title, description, accent, image, schema, noindex, lang = "en", other } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
-/** "for Linux" as long as no released app also runs on Windows. */
-const platforms = released.some(onWindows) ? "for Linux – some also for Windows" : "for Linux";
+const barLang = lang === "de" ? "de" : "en";
 ---
 <!doctype html>
 <html lang={lang} style={accent ? `--accent: ${accent}` : undefined}>
@@ -47,29 +52,11 @@ const platforms = released.some(onWindows) ? "for Linux – some also for Window
     <meta name="color-scheme" content="light dark" />
   </head>
   <body>
-    <header class="site-head">
-      <div class="wrap bar">
-        <a class="wordmark" href="/" aria-label="be spex – home"><span class="be">be</span><span class="spex">spex</span></a>
-        <nav aria-label="Main">
-          <a href="/#apps">Apps</a>
-          <a href="/#install">Install</a>
-          <a href="/#open-source">Open source</a>
-          <a class="gh" href="https://github.com/bespex">GitHub</a>
-        </nav>
-      </div>
+    <header class="site-top">
+      <div><Bar lang={barLang} other={other} /></div>
     </header>
     <main><slot /></main>
-    <footer class="site-foot">
-      <div class="wrap foot">
-        <a class="wordmark small" href="/" aria-label="be spex – home"><span class="be">be</span><span class="spex">spex</span></a>
-        <p>Apps for the way you work {platforms}. Free and open source.</p>
-        <nav aria-label="Footer">
-          <a href="https://github.com/bespex">GitHub</a>
-          <a href="/apt/">Package repository</a>
-          <a href="https://github.com/bespex/bespex.github.io">This site's source</a>
-        </nav>
-      </div>
-    </footer>
+    <Foot lang={barLang} other={other} />
     <script is:inline>
       // "Copy" buttons of the command blocks.
       document.addEventListener("click", (e) => {
@@ -81,6 +68,11 @@ const platforms = released.some(onWindows) ? "for Linux – some also for Window
         });
       });
     </script>
-    <script is:inline data-goatcounter="https://be-spex.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <Counter />
   </body>
 </html>
+
+<style>
+  .site-top { background: radial-gradient(60% 220% at 92% 0%, #4a42a8 0, #4a42a800 70%), #1b1c2e; }
+  .site-top > div { max-width: 1132px; margin: auto; padding: 0 16px; }
+</style>

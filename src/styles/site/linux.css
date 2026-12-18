@@ -1,0 +1,513 @@
+/* Only for the page "linux"; what the pages share is in base.css. */
+a {
+  color: inherit;
+}
+main {
+  display: grid;
+  gap: 14px;
+}
+.t {
+  background: var(--c);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 900px) {
+  main {
+    gap: 18px;
+  }
+  .t {
+    padding: 28px;
+  }
+}
+.lead {
+  font-size: 17px;
+  color: #dcdaf0;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+main {
+  margin-top: -84px;
+  position: relative;
+}
+.one {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.one img {
+  width: 32px;
+  height: 32px;
+}
+.one p {
+  font-size: 14px;
+  color: #ffffffd6;
+}
+.one b {
+  display: block;
+  color: #fff;
+  font-size: 15.5px;
+}
+@media (min-width: 900px) {
+  .lead {
+    font-size: 20px;
+  }
+  main {
+    margin-top: -118px;
+  }
+  .t {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    padding: 26px;
+  }
+}
+.win {
+  position: absolute;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px #0005,
+    0 14px 30px -6px #000a;
+}
+.win img {
+  box-shadow: none;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.tb {
+  height: 24px;
+  background: #2b2d34;
+  color: #e6e7ec;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tb img {
+  width: 14px !important;
+  height: 14px;
+}
+.tb span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb i {
+  position: relative;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ffffff24;
+}
+.tb i:after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+}
+.mi:after {
+  border-bottom: 1.5px solid #fff;
+}
+.ma:after {
+  border: 1.2px solid #fff;
+}
+.tb .cl {
+  background: #e0533d;
+}
+.vp {
+  overflow: hidden;
+}
+.vp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 27px;
+  background: #22242b;
+  color: #e6e7ec;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+.panel span {
+  flex: 1;
+}
+.panel img {
+  width: 17px !important;
+  height: 17px;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 1;
+}
+
+@media (min-width: 900px) {
+  .lead {
+    font-size: 17px;
+    padding-bottom: 7px;
+    max-width: 25em;
+  }
+  main {
+    margin-top: -76px;
+  }
+}
+
+.ds {
+  background:
+    radial-gradient(60% 130% at 88% 0%, #2a9a8a 0, #2a9a8a00 70%), radial-gradient(50% 110% at 0% 110%, #c77d0a90 0, #c77d0a00 70%), #0d3b37 !important;
+  padding-bottom: 150px !important;
+}
+.crumb {
+  font-size: 14px;
+  font-weight: 600;
+  color: #b5ecdf;
+  margin-top: 26px;
+}
+.ds h1 {
+  margin-top: 6px !important;
+}
+.app {
+  display: grid;
+  gap: 20px;
+  padding: 40px 0;
+  border-bottom: 1px solid #dcdee4;
+}
+.app .hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.app .hd img {
+  width: 44px;
+  height: 44px;
+}
+.app .hd b {
+  font-size: 20px;
+  display: block;
+  line-height: 1.15;
+}
+.app .hd span {
+  font-size: 14px;
+  color: #565a68;
+}
+.app h2 {
+  color: var(--d);
+  margin: 16px 0 8px;
+}
+.app p {
+  color: #454959;
+  font-size: 16px;
+}
+.app dl {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.app dt {
+  font-weight: 700;
+}
+.app dd {
+  color: #565a68;
+  font-size: 14.5px;
+}
+.box {
+  background: var(--d);
+  border-radius: 20px;
+  padding: 26px 22px 0;
+  overflow: hidden;
+  align-self: start;
+}
+.box .win {
+  position: static;
+  border-radius: 10px 10px 0 0;
+}
+.box small {
+  display: block;
+  color: #ffffffd0;
+  font-size: 12.5px;
+  margin: 0 0 12px;
+}
+.get {
+  background: #14665c;
+  color: #fff;
+  border-radius: 20px;
+  padding: 24px 22px;
+  display: grid;
+  gap: 12px;
+}
+.get h2 {
+  margin: 0;
+  font-size: 27px;
+}
+.get code {
+  display: block;
+  font:
+    14px/1.5 ui-monospace,
+    "DejaVu Sans Mono",
+    monospace;
+  background: #0a2d2a;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.get p {
+  font-size: 14px;
+  color: #cdeee6;
+}
+@media (min-width: 900px) {
+  .ds {
+    padding-bottom: 210px !important;
+  }
+  .ds h1 {
+    max-width: none !important;
+    margin-bottom: 14px !important;
+  }
+  .ds .lead {
+    max-width: 40em !important;
+  }
+  .app {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    padding: 60px 0;
+    align-items: center;
+  }
+  .app:nth-of-type(even) .box {
+    order: -1;
+  }
+  .app h2 {
+    font-size: 40px;
+  }
+  .box {
+    padding: 34px 40px 0;
+    align-self: center;
+  }
+  .box .vp {
+    max-height: 430px;
+  }
+  .get {
+    grid-template-columns: 1fr 1.4fr;
+    padding: 32px;
+    align-items: center;
+  }
+}
+
+.ds {
+  background:
+    radial-gradient(60% 130% at 90% 0%, #e07a35 0, #e07a3500 70%), radial-gradient(50% 110% at 0% 110%, #3d378fa0 0, #3d378f00 70%), #5d2408 !important;
+}
+.crumb {
+  color: #ffd7bd;
+}
+.wall {
+  position: relative;
+  height: 400px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #8b3a12, #3d1806);
+  box-shadow: 0 20px 50px -18px #000a;
+  overflow: hidden;
+}
+.wall .win:nth-child(1) {
+  left: 14px;
+  top: 18px;
+  width: 78%;
+}
+.wall .win:nth-child(2) {
+  right: 12px;
+  top: 108px;
+  width: 78%;
+}
+.wall .win:nth-child(3) {
+  left: 26px;
+  top: 206px;
+  width: 80%;
+}
+.wall .win .vp {
+  height: 210px;
+}
+.sech {
+  padding: 44px 0 18px;
+}
+.sech h2 {
+  color: #8f3d12;
+  margin: 8px 0;
+}
+.sech > p {
+  font-size: 17px;
+  color: #454959;
+  max-width: 40em;
+}
+.sech .hd {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sech .hd img {
+  width: 44px;
+  height: 44px;
+}
+.sech .hd b {
+  display: block;
+  font-size: 20px;
+  line-height: 1.15;
+}
+.sech .hd span {
+  font-size: 14px;
+  color: #565a68;
+}
+.types {
+  display: grid;
+  gap: 10px;
+}
+.ty {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #dcdee4;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.ty img {
+  width: 40px;
+  height: 40px;
+}
+.ty b {
+  font-size: 16px;
+}
+.ty code {
+  font:
+    700 12.5px ui-monospace,
+    "DejaVu Sans Mono",
+    monospace;
+  color: #a84a18;
+  margin-left: 7px;
+}
+.ty p {
+  font-size: 14px;
+  color: #565a68;
+}
+.rules {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 15px;
+}
+.rules li {
+  padding-left: 22px;
+  position: relative;
+}
+.rules li:before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  color: #a84a18;
+  font-weight: 700;
+}
+.lnk {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 700;
+  color: #3d378f;
+}
+.app {
+  border: 0;
+}
+.app .box {
+  padding-bottom: 26px;
+}
+.app .box .win {
+  border-radius: 10px;
+}
+.box .bare {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+.get {
+  background: #a84a18;
+}
+.get code {
+  background: #3d1806;
+}
+.get p {
+  color: #ffe4d3;
+}
+@media (min-width: 900px) {
+  .wall {
+    height: 400px;
+    margin-top: -190px;
+  }
+  .wall .win .vp {
+    height: 270px;
+  }
+  .wall .win:nth-child(1) {
+    left: 28px;
+    top: 34px;
+    width: 430px;
+  }
+  .wall .win:nth-child(2) {
+    left: 335px;
+    right: auto;
+    top: 74px;
+    width: 430px;
+  }
+  .wall .win:nth-child(3) {
+    left: auto;
+    right: 28px;
+    top: 34px;
+    width: 430px;
+  }
+  .types {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .rules {
+    grid-template-columns: repeat(3, auto);
+    gap: 24px;
+  }
+  .sech {
+    padding-top: 64px;
+  }
+  .box {
+    padding: 30px !important;
+  }
+  .box .vp {
+    max-height: none;
+  }
+  .app {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .app.rev {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .app:nth-of-type(even) .box {
+    order: 0;
+  }
+  .app.rev .box {
+    order: -1 !important;
+  }
+}
+
+.ty {
+  position: relative;
+}
+.to {
+  text-decoration: none;
+}
+.to::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.ty:hover .to {
+  text-decoration: underline;
+}

@@ -8,7 +8,8 @@ import { apps, groups, iconOf, onWindows, platformText, sourceUrl, tryOf, type A
 import { latestRelease } from "../lib/releases";
 
 export function getStaticPaths() {
-  return apps.map((app) => ({ params: { slug: app.slug }, props: { app } }));
+  // CodeDeck and Pictorix have pages of their own (src/views/)
+  return apps.filter((app) => !["codedeck", "pictorix"].includes(app.slug)).map((app) => ({ params: { slug: app.slug }, props: { app } }));
 }
 
 interface Props {
@@ -57,7 +58,7 @@ const schema = {
       <div>
         <h1>{app.name}</h1>
         <p class="kind">
-          {app.kind}{app.say && <span> · say “{app.say}”{app.ipa && <span class="ipa"> /{app.ipa}/</span>}</span>}{group && <span> · part of <a href={`/#${group.id}`}>{group.name}</a></span>}{windows && <span> · <Platforms app={app} text /></span>}
+          {app.kind}{app.say && <span> · say “{app.say}”{app.ipa && <span class="ipa"> /{app.ipa}/</span>}</span>}{group && <span> · part of <a href={group.id === "qiew" ? "/linux-tools/#qiew" : "/"}>{group.name}</a></span>}{windows && <span> · <Platforms app={app} text /></span>}
         </p>
       </div>
     </header>

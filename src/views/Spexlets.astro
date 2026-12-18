@@ -1,0 +1,312 @@
+---
+import Site from "../layouts/Site.astro";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/spexlets.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = site(lang);
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(
+    ["maillet-home", "tasqlet-home", "daylet", "maillet-tasks", "p-tasqlet", "p-maillet", "p-daylet"].map(async (name, i) => [
+      name,
+      await picture(lang, name, i < 3),
+    ]),
+  ),
+);
+---
+
+<Site
+  lang={lang}
+  page="spexlets"
+  title={t("Spexlets: Maillet, Tasqlet und Daylet · be spex", "Spexlets: Maillet, Tasqlet and Daylet · be spex")}
+  description={t(
+    "Drei kleine Programme im Tray für Mail, Aufgaben und Termine, für Linux und Android.",
+    "Three small programs in the tray for mail, tasks and dates, for Linux and Android.",
+  )}
+  top="ds"
+>
+  <Fragment slot="top">
+    <p class="crumb">{t("Anwendungen / Spexlets", "Applications / Spexlets")}</p>
+    <h1>{t("Kurz aufklappen. Klarheit. Wieder zu.", "Open. Get clarity. Close.")}</h1>
+    <p class="lead">
+      {t(
+        "Die Spexlets sind drei kleine Programme für Mail, Aufgaben und Termine. Sie wohnen im Tray, beantworten je eine Frage und lernen gerade, mit deinem KI-Assistenten zusammenzuarbeiten.",
+        "The Spexlets are three small programs for mail, tasks and dates. They live in the tray, answer one question each, and are learning to work with your AI assistant.",
+      )}
+    </p>
+  </Fragment>
+  <div class="w">
+    <main style="display:block">
+      <div class="desk">
+        <div class="win w1">
+          <div class="vp">
+            <img {...pic["maillet-home"]} alt="" />
+          </div>
+        </div>
+        <div class="win w3">
+          <div class="vp">
+            <img {...pic["tasqlet-home"]} alt="" />
+          </div>
+        </div>
+        <div class="win w2">
+          <div class="vp">
+            <img {...pic["daylet"]} alt="" />
+          </div>
+        </div>
+        <div class="panel">
+          <b>{t("Menü", "Menu")}</b>
+          <span></span>
+          <img src="/icons/maillet.svg" alt="" />
+          <img src="/icons/tasqlet.svg" alt="" />
+          <img src="/icons/daylet.svg" alt="" />
+          <em>21:08</em>
+        </div>
+      </div>
+      <p class="say">
+        {t(
+          "Mail, Aufgaben und Termine gehören zusammen. Deshalb sehen die drei gleich aus und bedienen sich gleich.",
+          "Mail, tasks and dates belong together. That is why all three look alike and work alike.",
+        )}
+      </p>
+      <section class="app" style="--d:#0f6b61" id="maillet">
+        <div>
+          <div class="hd">
+            <img src="/icons/maillet.svg" alt="" />
+            <div>
+              <b>Maillet</b>
+              <span>{t("E-Mail", "Email")}</span>
+            </div>
+          </div>
+          <h2>{t("Was mache ich mit dieser Mail?", "What do I do with this mail?")}</h2>
+          <p>
+            {t(
+              "Ein Posteingang ist keine Ablage. Maillet hilft dir, zu jeder Mail eine Entscheidung zu treffen, bis er leer ist.",
+              "An inbox is not a filing cabinet. Maillet helps you decide about each mail until the inbox is empty.",
+            )}
+          </p>
+          <dl>
+            <div>
+              <dt>{t("Nichts bleibt liegen", "Nothing gets forgotten")}</dt>
+              <dd>
+                {t(
+                  "Was du später erledigst, merkst du dir mit einem Stern. Maillet zeigt auch, auf welche Antworten du noch wartest.",
+                  "Keep a mail with a star to deal with it later. Maillet also shows which answers you are still waiting for.",
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Login-Codes sofort zur Hand", "Login codes at hand")}</dt>
+              <dd>
+                {t(
+                  "Maillet erkennt den Code und bietet ihn zum Kopieren an, ohne dass du die Mail öffnest.",
+                  "Maillet spots the code and offers to copy it, without you opening the mail.",
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Menschen zuerst", "People first")}</dt>
+              <dd>{t("Newsletter und automatische Mails stehen getrennt.", "Newsletters and automatic mails are kept apart.")}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="box">
+          <small>{t("Gemerkte Mails", "Kept mails")}</small>
+          <div class="win">
+            <div class="vp">
+              <img {...pic["maillet-tasks"]} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="app" style="--d:#a33a0c" id="tasqlet">
+        <div>
+          <div class="hd">
+            <img src="/icons/tasqlet.svg" alt="" />
+            <div>
+              <b>Tasqlet</b>
+              <span>{t("Aufgaben und Notizen", "Tasks and notes")}</span>
+            </div>
+          </div>
+          <h2>{t("Woran arbeite ich jetzt?", "What am I working on now?")}</h2>
+          <p>
+            {t(
+              "Eine Aufgabe steht im Fokus, der Rest wartet ruhig. Ohne Zeiterfassung und ohne Erinnerungen, die drängeln.",
+              "One task is in focus, the rest waits quietly. No time tracking and no nagging reminders.",
+            )}
+          </p>
+          <dl>
+            <div>
+              <dt>{t("In Sekunden notiert", "Noted in seconds")}</dt>
+              <dd>{t("Eine Zeile tippen: jetzt, als Nächstes, zwischendurch oder als Idee.", "Type one line: now, next, in between, or an idea.")}</dd>
+            </div>
+            <div>
+              <dt>{t("Alles zur Aufgabe dabei", "Everything for the task")}</dt>
+              <dd>{t("Ticket, Mail und Dateien öffnen sich mit einem Klick.", "Ticket, mail and files open with one click.")}</dd>
+            </div>
+            <div>
+              <dt>{t("Ideen dürfen reifen", "Ideas may ripen")}</dt>
+              <dd>{t("Sie sammeln Notizen, bis aus ihnen eine Aufgabe wird.", "They collect notes until they turn into a task.")}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="box">
+          <small>{t("Die Aufgabe im Fokus", "The task in focus")}</small>
+          <div class="win">
+            <div class="vp">
+              <img {...pic["tasqlet-home"]} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="app" style="--d:#9a6206" id="daylet">
+        <div>
+          <div class="hd">
+            <img src="/icons/daylet.svg" alt="" />
+            <div>
+              <b set:html={t(`Daylet <em>in Arbeit</em>`, `Daylet <em>in progress</em>`)} />
+              <span>{t("Tagesbegleiter", "Companion for the day")}</span>
+            </div>
+          </div>
+          <h2>{t("Was kann ich heute für morgen tun?", "What can I do today for tomorrow?")}</h2>
+          <p>
+            {t(
+              "Termine werfen Schatten voraus: ein Geschenk, ein Koffer, eine Unterlage. Daylet zeigt die Vorbereitung, nicht nur den Termin.",
+              "Dates cast their shadow ahead: a present, a suitcase, a document. Daylet shows the preparation, not just the date.",
+            )}
+          </p>
+          <dl>
+            <div>
+              <dt>{t("Vorbereitungen vorgeschlagen", "Suggested preparations")}</dt>
+              <dd>
+                {t(
+                  "Zum Geburtstag das Geschenk, zur Reise das Ticket. Du entscheidest, was passt.",
+                  "The present for the birthday, the ticket for the trip. You decide what fits.",
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Freie Zeit sichtbar", "Free time made visible")}</dt>
+              <dd>{t("Das Sonnenband zeigt, was vom Tag dir gehört.", "The sun band shows how much of the day is yours.")}</dd>
+            </div>
+            <div>
+              <dt>{t("Mit deinem Kalender", "With your calendar")}</dt>
+              <dd>{t("Termine und Geburtstage kommen über CalDAV und CardDAV.", "Dates and birthdays come in via CalDAV and CardDAV.")}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="box">
+          <small>{t("Entwurf der Oberfläche", "Design of the interface")}</small>
+          <div class="win">
+            <div class="vp">
+              <img {...pic["daylet"]} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="andro">
+        <div>
+          <div class="k">Android</div>
+          <h2>{t("Auch in der Hosentasche.", "In your pocket, too.")}</h2>
+          <p>{t("Dieselben drei Fragen, für den Daumen gedacht.", "The same three questions, made for the thumb.")}</p>
+          <ul>
+            <li
+              set:html={t(
+                `<img src="/icons/maillet.svg" alt="">Maillet <span>schon zu haben</span>`,
+                `<img src="/icons/maillet.svg" alt="">Maillet <span>available now</span>`,
+              )}
+            />
+            <li
+              set:html={t(
+                `<img src="/icons/tasqlet.svg" alt="">Tasqlet <span>im Test</span>`,
+                `<img src="/icons/tasqlet.svg" alt="">Tasqlet <span>in testing</span>`,
+              )}
+            />
+            <li
+              set:html={t(
+                `<img src="/icons/daylet.svg" alt="">Daylet <span>in Arbeit</span>`,
+                `<img src="/icons/daylet.svg" alt="">Daylet <span>in progress</span>`,
+              )}
+            />
+          </ul>
+        </div>
+        <div class="phones">
+          <div class="fon">
+            <img {...pic["p-tasqlet"]} alt={t("Tasqlet auf dem Handy, Entwurf", "Tasqlet on the phone, design")} />
+          </div>
+          <div class="fon">
+            <img {...pic["p-maillet"]} alt={t("Maillet auf dem Handy", "Maillet on the phone")} />
+          </div>
+          <div class="fon">
+            <img {...pic["p-daylet"]} alt={t("Daylet auf dem Handy", "Daylet on the phone")} />
+          </div>
+        </div>
+      </section>
+      <section class="ai">
+        <div>
+          <div class="k">{t("Mit KI", "With AI")}</div>
+          <h2>{t("Ein Assistent, der den Zusammenhang kennt.", "An assistant that knows the context.")}</h2>
+          <p>
+            {t(
+              "Mail, Aufgaben und Termine erzählen zusammen, was ansteht. Die Spexlets öffnen sich dafür deinem KI-Assistenten: Er hilft, wenn du ihn fragst, und du behältst die Entscheidung.",
+              "Mail, tasks and dates together tell you what is coming up. The Spexlets open up to your AI assistant for this: it helps when you ask, and the decision stays with you.",
+            )}
+          </p>
+          <p
+            class="now"
+            set:html={t(
+              `<b>Heute schon:</b> Tasqlet arbeitet mit Claude zusammen. Der Rest entsteht gerade.`,
+              `<b>Already today:</b> Tasqlet works with Claude. The rest is being built.`,
+            )}
+          />
+        </div>
+        <div class="talk">
+          <p class="q">{t("Was steht heute an, und was kann ich vorbereiten?", "What is on today, and what can I prepare?")}</p>
+          <div class="tri">
+            <img src="/icons/maillet.svg" alt="Maillet" />
+            <i></i>
+            <img src="/icons/tasqlet.svg" alt="Tasqlet" />
+            <i></i>
+            <img src="/icons/daylet.svg" alt="Daylet" />
+          </div>
+          <small>{t("So stelle ich es mir vor", "This is how I picture it")}</small>
+        </div>
+      </section>
+      <div class="same">
+        <h2>{t("Was die drei verbindet", "What the three have in common")}</h2>
+        <div>
+          <b>{t("Ein Klick entfernt", "One click away")}</b>
+          <p>{t("Als Fenster am Tray-Symbol. Esc, und es ist wieder weg.", "As a window at the tray icon. Press Esc and it is gone.")}</p>
+        </div>
+        <div>
+          <b>{t("Ein gemeinsames Aussehen", "One shared look")}</b>
+          <p>{t("Dieselben Farbthemen, hell oder dunkel, Deutsch und Englisch.", "The same colour themes, light or dark, in German and English.")}</p>
+        </div>
+        <div>
+          <b>{t("Deine Daten", "Your data")}</b>
+          <p>
+            {t(
+              "Sie liegen auf deinem Rechner oder deinem eigenen Server. Kein Konto bei mir.",
+              "It stays on your computer or your own server. No account with me.",
+            )}
+          </p>
+        </div>
+      </div>
+      <div class="get">
+        <div>
+          <h2>{t("Ausprobieren", "Try it")}</h2>
+          <p>{t("Daylet folgt, sobald es fertig ist.", "Daylet follows as soon as it is ready.")}</p>
+        </div>
+        <div>
+          <code>sudo apt install maillet tasqlet</code>
+          <p style="margin-top:8px">
+            {t("Vorher einmal das APT-Repository einrichten. Oder als AppImage.", "Set up the APT repository once before. Or use the AppImage.")}
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+</Site>

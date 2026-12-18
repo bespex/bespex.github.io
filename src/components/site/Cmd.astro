@@ -1,0 +1,12 @@
+---
+/** Shell commands with a copy button. */
+import { site, type Lang } from "../../lib/site";
+interface Props {
+  lang: Lang;
+  lines: string[];
+}
+const { lang, lines } = Astro.props;
+const { t } = site(lang);
+---
+
+<div class="cmd"><pre><code>{lines.join("\n")}</code></pre><button type="button" data-copy={t("Kopiert", "Copied")}>{t("Kopieren", "Copy")}</button></div>

@@ -1,0 +1,87 @@
+/* The quiet pages: install, about, contact, legal notice, privacy. */
+.q-top { padding-bottom: 46px; }
+.q-top h1 { max-width: 15em; margin: 30px 0 14px; }
+.q-top .lead a { text-underline-offset: 3px; }
+.q { max-width: 1132px; margin: 0 auto; padding: 44px 16px 24px; font-size: 17px; line-height: 1.55; display: grid; gap: 52px; }
+.q h2 { font-size: 32px; margin: 0 0 12px; }
+.q h3 { font: 500 23px/1.2 "Newsreader Variable", serif; margin: 0 0 8px; }
+.q p + p { margin-top: 12px; }
+.q p, .q li { max-width: 40em; text-wrap: pretty; }
+.q a:not(.btn) { color: #a3430c; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.q a:not(.btn):hover { text-decoration-thickness: 2px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 99px; background: #f26500; color: #1b1c2e; font-weight: 700; text-decoration: none; }
+.btn.plain { background: none; box-shadow: inset 0 0 0 1.5px #1b1c2e; }
+.small { font-size: 15px; color: #565a68; }
+/* A gap the author still has to fill. */
+.fill { background: #ffe39a; color: #4a3500; border-radius: 4px; padding: 1px 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.cmd { position: relative; background: #1b1c2e; color: #e6e7f2; border-radius: 12px; padding: 16px 18px; margin: 14px 0; max-width: 760px; }
+.cmd pre { overflow-x: auto; }
+.cmd code { font: 14.5px/1.7 ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; white-space: pre; }
+.cmd button { display: block; margin-top: 12px; font: 600 13px "Figtree Variable", sans-serif; background: #33354d; color: #fff; border: 0; border-radius: 99px; padding: 7px 13px; cursor: pointer; }
+.cmd button:hover { background: #474a69; }
+
+/* install */
+.ways { display: grid; gap: 14px; }
+.ways > a { display: block; background: #fff; border-radius: 16px; padding: 18px 20px; color: inherit !important; text-decoration: none; box-shadow: inset 0 0 0 1px #dcdee4; }
+.ways > a:hover { box-shadow: inset 0 0 0 2px #a84a18; }
+.ways b { display: block; font: 500 23px/1.2 "Newsreader Variable", serif; margin-bottom: 4px; }
+.steps { counter-reset: s; display: grid; gap: 30px; }
+.steps > li { counter-increment: s; position: relative; padding-left: 52px; max-width: none; min-width: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: -3px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #a84a18; color: #fff; font: 500 20px "Newsreader Variable", serif; }
+.tab { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tab th { text-align: left; font-size: 14px; color: #565a68; font-weight: 600; padding: 0 12px 8px 0; }
+.tab td { border-top: 1px solid #d5d8df; padding: 11px 12px 11px 0; vertical-align: top; }
+.tab td:first-child { font-weight: 700; white-space: nowrap; }
+.tab td:first-child img { width: 24px; height: 24px; vertical-align: -6px; margin-right: 9px; }
+.tab code { font: 14px ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
+
+/* about */
+.who { display: grid; gap: 26px; }
+.photo { aspect-ratio: 4 / 5; max-width: 300px; border-radius: 18px; background: #ffe39a; color: #4a3500; display: grid; place-items: center; text-align: center; padding: 24px; font-weight: 600; }
+.who .say { font: 400 25px/1.32 "Newsreader Variable", serif; max-width: 27em; }
+.how { background: #14665c; color: #fff; border-radius: 20px; padding: 30px 22px; display: grid; gap: 24px; }
+.how h2 { margin: 0; }
+.how h3 { color: #b5ecdf; }
+.line { display: grid; gap: 0; border-left: 2px solid #a84a18; margin-left: 6px; }
+.line li { position: relative; padding: 0 0 26px 26px; }
+.line li:last-child { padding-bottom: 0; }
+.line li::before { content: ""; position: absolute; left: -8px; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: #a84a18; }
+.line b { display: block; font: 500 23px/1.2 "Newsreader Variable", serif; }
+.line time { font-weight: 600; font-size: 15px; color: #a3430c; }
+
+/* contact */
+.doors { display: grid; gap: 14px; }
+.doors > section { border-radius: 20px; padding: 26px 22px; color: #fff; background: var(--c); scroll-margin-top: 20px; }
+.doors a:not(.btn) { color: #fff; }
+.doors .apps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.doors .apps a { display: flex; gap: 8px; align-items: center; background: #ffffff1f; border-radius: 99px; padding: 6px 14px 6px 8px; text-decoration: none; font-weight: 600; font-size: 15.5px; }
+.doors .apps a:hover { background: #ffffff3d; }
+.doors .apps img { width: 24px; height: 24px; }
+.doors .btn { margin-top: 18px; }
+
+/* legal notice, privacy */
+.law { gap: 34px; }
+.law h2 { font-size: 26px; margin-bottom: 8px; }
+.law address { font-style: normal; font-size: 20px; line-height: 1.6; }
+.law ul { list-style: disc; padding-left: 1.2em; display: grid; gap: 6px; margin-top: 10px; }
+
+@media (min-width: 900px) {
+  .q-top { padding-bottom: 60px; }
+  .q-top h1 { margin: 34px 0 14px; }
+  .cmd pre { padding-right: 92px; }
+  .cmd button { position: absolute; right: 10px; top: 11px; margin: 0; }
+  .q { padding: 64px 16px 40px; gap: 76px; font-size: 18px; }
+  .q h2 { font-size: 40px; }
+  .ways { grid-template-columns: repeat(3, 1fr); }
+  .who { grid-template-columns: 300px 1fr; gap: 56px; align-items: center; }
+  .who .say { font-size: 29px; }
+  .how { grid-template-columns: repeat(3, 1fr); gap: 20px 44px; padding: 44px 40px; }
+  .how h2 { grid-column: 1 / -1; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .doors { grid-template-columns: 1fr 1fr; }
+  .doors > section { padding: 34px; }
+  .doors .wide { grid-column: 1 / -1; }
+  .law { gap: 44px; }
+  .law h2 { font-size: 30px; }
+}

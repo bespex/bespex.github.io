@@ -1,0 +1,305 @@
+---
+import Site from "../layouts/Site.astro";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/linux.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(["cusq", "marq", "maiqe", "filedeck", "pockettray"].map(async (name, i) => [name, await picture(lang, name, i < 2)])),
+);
+---
+
+<Site
+  lang={lang}
+  page="linux"
+  title={t("Linux-Werkzeuge: Qiew, FileDeck, PocketTray · be spex", "Linux tools: Qiew, FileDeck, PocketTray · be spex")}
+  description={t(
+    "Neun kleine Dateibetrachter, ein Dateibrowser für Ordner, Server und Cloud und eine Tasche für Tray-Symbole.",
+    "Nine small file viewers, a file browser for folders, servers and the cloud, and a pocket for tray icons.",
+  )}
+  top="ds"
+>
+  <Fragment slot="top">
+    <p class="crumb">{t("Linux-Werkzeuge", "Linux tools")}</p>
+    <h1>{t("Ein Handgriff, ein Werkzeug.", "One task, one tool.")}</h1>
+    <p class="lead">
+      {t(
+        "Datei ansehen, Datei verschieben, Panel aufräumen: Für das Kleine zwischendurch braucht es kein großes Programm.",
+        "View a file, move a file, tidy up the panel: the small things in between do not need a big program.",
+      )}
+    </p>
+  </Fragment>
+  <div class="w">
+    <main style="display:block">
+      <div class="wall">
+        <div class="win">
+          <div class="tb">
+            <img src="/icons/cusq.svg" alt="" />
+            <span>example.csv – Cusq</span>
+            <i class="mi"></i>
+            <i class="ma"></i>
+            <i class="cl"></i>
+          </div>
+          <div class="vp">
+            <img {...pic["cusq"]} alt="" />
+          </div>
+        </div>
+        <div class="win">
+          <div class="tb">
+            <img src="/icons/marq.svg" alt="" />
+            <span>{t("Tourennotizen.md – Marq", "Trail-Notes.md – Marq")}</span>
+            <i class="mi"></i>
+            <i class="ma"></i>
+            <i class="cl"></i>
+          </div>
+          <div class="vp">
+            <img {...pic["marq"]} alt="" />
+          </div>
+        </div>
+        <div class="win">
+          <div class="tb">
+            <img src="/icons/maiqe.svg" alt="" />
+            <span>example.mmd – Maiqe</span>
+            <i class="mi"></i>
+            <i class="ma"></i>
+            <i class="cl"></i>
+          </div>
+          <div class="vp">
+            <img {...pic["maiqe"]} alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="sech" id="qiew">
+        <div class="hd">
+          <img src="/icons/marq.svg" alt="" />
+          <div>
+            <b>Qiew</b>
+            <span>{t("Neun Betrachter", "Nine viewers")}</span>
+          </div>
+        </div>
+        <h2>{t("Wozu ein Editor, wenn du nur schauen willst?", "Why open an editor when you only want to look?")}</h2>
+        <p>
+          {t(
+            "Doppelklick, ansehen, Esc. Für jeden Dateityp gibt es einen eigenen kleinen Betrachter, der genau diesen gut zeigt.",
+            "Double-click, look, Esc. Each file type has its own small viewer that shows just that type well.",
+          )}
+        </p>
+      </div>
+      <div class="types">
+        <div class="ty">
+          <img src="/icons/marq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/marq/">
+                Marq
+              </a>
+            </b>
+            <code>.md</code>
+            <p>{t("Markdown als lesbare Seite", "Markdown as a readable page")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/dirq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/dirq/">
+                Dirq
+              </a>
+            </b>
+            <code>.diff</code>
+            <p>{t("Änderungen nebeneinander", "Changes side by side")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/jayq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/jayq/">
+                Jayq
+              </a>
+            </b>
+            <code>.json</code>
+            <p>{t("aufklappen und mit jq filtern", "fold it and filter with jq")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/xaq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/xaq/">
+                Xaq
+              </a>
+            </b>
+            <code>.xml</code>
+            <p>{t("eingerückt, mit XSLT daneben", "indented, with XSLT next to it")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/cusq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/cusq/">
+                Cusq
+              </a>
+            </b>
+            <code>.csv</code>
+            <p>{t("Tabelle zum Sortieren und Filtern", "A table to sort and filter")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/hyqe.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/hyqe/">
+                Hyqe
+              </a>
+            </b>
+            <code>.html</code>
+            <p>{t("die Seite sehen, ohne Browser", "see the page, without a browser")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/trisq.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/trisq/">
+                Trisq
+              </a>
+            </b>
+            <code>.tsx</code>
+            <p>{t("React-Komponente, sofort lauffähig", "React component, running at once")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/maiqe.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/maiqe/">
+                Maiqe
+              </a>
+            </b>
+            <code>.mmd</code>
+            <p>{t("Mermaid-Diagramme, gezeichnet", "Mermaid diagrams, drawn")}</p>
+          </div>
+        </div>
+        <div class="ty">
+          <img src="/icons/shoqe.svg" alt="" />
+          <div>
+            <b>
+              <a class="to" href="/shoqe/">
+                Shoqe
+              </a>
+            </b>
+            <code>.shoqe.md</code>
+            <p>{t("Präsentation aus einer Textdatei", "A presentation from a text file")}</p>
+          </div>
+        </div>
+      </div>
+      <ul class="rules">
+        <li>{t("Zum Lesen gemacht, nicht zum Ändern", "Made for reading, not for editing")}</li>
+        <li>{t("Folgt der Datei, wenn sie sich ändert", "Follows the file when it changes")}</li>
+        <li>{t("Auch einzeln zu installieren", "Can be installed one by one")}</li>
+      </ul>
+      <a class="lnk" href={to("codedeck", "#qiew")}>
+        {t("So arbeitet Qiew mit CodeDeck zusammen →", "How Qiew works with CodeDeck →")}
+      </a>
+      <section class="app rev" style="--d:#8f3d12" id="filedeck">
+        <div>
+          <div class="hd">
+            <img src="/icons/filedeck.svg" alt="" />
+            <div>
+              <b>FileDeck</b>
+              <span>{t("Dateibrowser", "File browser")}</span>
+            </div>
+          </div>
+          <h2>{t("Warum ist der Server weiter weg als der Ordner daneben?", "Why is the server further away than the folder next to it?")}</h2>
+          <p>
+            {t(
+              "FileDeck zeigt eigene Ordner, Server und Cloud-Speicher in einem Fenster. Nichts wird eingehängt, nichts gleicht sich heimlich ab.",
+              "FileDeck shows your own folders, servers and cloud storage in one window. Nothing gets mounted, nothing syncs behind your back.",
+            )}
+          </p>
+          <dl>
+            <div>
+              <dt>{t("Von überall nach überall", "From anywhere to anywhere")}</dt>
+              <dd>{t("Ziehen oder F5: auch direkt von einem Server zum anderen.", "Drag or press F5: even straight from one server to another.")}</dd>
+            </div>
+            <div>
+              <dt>{t("Server anbinden, Schritt für Schritt", "Connect a server, step by step")}</dt>
+              <dd>{t("FileDeck prüft die Verbindung und hilft beim SSH-Schlüssel.", "FileDeck checks the connection and helps with the SSH key.")}</dd>
+            </div>
+            <div>
+              <dt>SSH, Proton Drive, rclone</dt>
+              <dd>{t("Über rclone kommen Google Drive, S3 und viele mehr dazu.", "rclone adds Google Drive, S3 and many more.")}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="box">
+          <div class="win">
+            <div class="tb">
+              <img src="/icons/filedeck.svg" alt="" />
+              <span>FileDeck</span>
+              <i class="mi"></i>
+              <i class="ma"></i>
+              <i class="cl"></i>
+            </div>
+            <div class="vp">
+              <img {...pic["filedeck"]} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="app" style="--d:#8f3d12" id="pockettray">
+        <div>
+          <div class="hd">
+            <img src="/icons/pockettray.svg" alt="" />
+            <div>
+              <b>PocketTray</b>
+              <span>{t("Applet für Cinnamon", "Applet for Cinnamon")}</span>
+            </div>
+          </div>
+          <h2>{t("Wer braucht zwanzig Symbole im Panel?", "Who needs twenty icons in the panel?")}</h2>
+          <p>
+            {t(
+              "Was du täglich nutzt, bleibt sichtbar. Der Rest kommt in eine kleine Tasche, einen Klick entfernt.",
+              "What you use every day stays visible. The rest goes into a small pocket, one click away.",
+            )}
+          </p>
+          <dl>
+            <div>
+              <dt>{t("Ein Schalter je Symbol", "One switch per icon")}</dt>
+              <dd>{t("Panel oder Tasche, du entscheidest.", "Panel or pocket, you decide.")}</dd>
+            </div>
+            <div>
+              <dt>{t("Nichts geht verloren", "Nothing gets lost")}</dt>
+              <dd>{t("In der Tasche verhalten sich die Symbole wie im Panel.", "In the pocket the icons behave just as they do in the panel.")}</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="box">
+          <img class="bare" {...pic["pockettray"]} alt={t("PocketTray: geöffnete Tasche über dem Panel", "PocketTray: open pocket above the panel")} />
+        </div>
+      </section>
+      <div class="get">
+        <div>
+          <h2>{t("Ausprobieren", "Try it")}</h2>
+          <p>{t("Nimm nur, was du brauchst.", "Take only what you need.")}</p>
+        </div>
+        <div>
+          <code>sudo apt install marq jayq filedeck pockettray</code>
+          <p style="margin-top:8px">
+            {t(
+              "Jeder Betrachter ist ein eigenes Paket. PocketTray läuft unter Linux Mint mit Cinnamon.",
+              "Each viewer is a package of its own. PocketTray runs on Linux Mint with Cinnamon.",
+            )}
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+</Site>

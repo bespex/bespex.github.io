@@ -1,0 +1,241 @@
+---
+import Site from "../layouts/Site.astro";
+import { downloads } from "../lib/downloads";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/pictorix.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = site(lang);
+const download = await downloads("pictorix");
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(
+    ["px-paar-h", "px-paar", "px-stand", "px-ko", "papagei", "px-sterne", "phoenix", "px-kat", "px-reihe-h", "px-reihe", "px-knopf"].map(async (name, i) => [
+      name,
+      await picture(lang, name, i < 3),
+    ]),
+  ),
+);
+---
+
+<Site
+  lang={lang}
+  page="pictorix"
+  title={t("Pictorix: Fotos sortieren, immer zwei zur Wahl · be spex", "Pictorix: sort photos, two at a time · be spex")}
+  description={t(
+    "Pictorix bringt einen Ordner voller Fotos in deine Reihenfolge: vergleichen, bewerten, verteilen. Kostenlos für Linux und Windows.",
+    "Pictorix puts a folder full of photos into your order: compare, rate, sort into folders. Free for Linux and Windows.",
+  )}
+  top="fd"
+>
+  <div role="main">
+    <div class="px">
+      <section class="px-a">
+        <div class="px-w">
+          <div class="px-a1">
+            <div>
+              <div class="px-n">
+                <img src="/icons/pictorix.svg" alt="" />
+                Pictorix
+              </div>
+              <h1>{t("Welches Bild kommt zuerst?", "Which image comes first?")}</h1>
+            </div>
+            <div>
+              <p>
+                {t(
+                  "Pictorix sortiert einen Ordner voller Fotos. Es zeigt dir zwei Bilder, du wählst eins, und das nächste Paar erscheint. Am Ende liegen alle Fotos in deiner Reihenfolge.",
+                  "Pictorix sorts a folder full of photos. It shows you two images, you choose one, and the next pair appears. In the end all photos are in your order.",
+                )}
+              </p>
+              <div class="px-b">
+                <a href={download.appImage}>{t("Für Linux", "For Linux")}</a>
+                <a href={download.windows}>{t("Für Windows", "For Windows")}</a>
+              </div>
+              <p class="px-s">{t("Kostenlos. Deine Fotos bleiben auf deinem Rechner.", "Free. Your photos stay on your computer.")}</p>
+            </div>
+          </div>
+          <div class="px-h">
+            <img
+              class="px-i m"
+              {...pic["px-paar-h"]}
+              alt={t("Zwei Bilder zur Wahl: links zuerst oder rechts zuerst", "Two images to choose from: left first or right first")}
+            />
+            <img
+              class="px-i d"
+              {...pic["px-paar"]}
+              alt={t("Zwei Bilder zur Wahl: links zuerst oder rechts zuerst", "Two images to choose from: left first or right first")}
+            />
+            <img class="px-i st" {...pic["px-stand"]} alt={t("7 Entscheidungen, noch etwa 8", "7 votes, about 8 to go")} />
+          </div>
+        </div>
+      </section>
+      <section class="px-r">
+        <div class="px-w px-g r">
+          <div>
+            <div class="px-k">{t("Turnier", "Knockout")}</div>
+            <h2>{t("Finde das beste Foto", "Find the best photo")}</h2>
+            <p>
+              {t(
+                "Die Bilder treten paarweise an, der Gewinner kommt weiter. Bei acht Fotos steht der Sieger nach sieben Entscheidungen fest. Willst du auch die übrigen Plätze wissen, spielst du das Turnier ganz aus.",
+                "The images compete in pairs, and the winner moves on. With eight photos the winner is clear after seven decisions. If you want to know the other places as well, play the tournament to the end.",
+              )}
+            </p>
+            <p class="px-f">{t("Schneller als die volle Reihenfolge", "Faster than the full order")}</p>
+          </div>
+          <div class="px-p">
+            <img class="px-i" {...pic["px-ko"]} alt={t("Turnier: Welches Bild gewinnt?", "Knockout: which image wins?")} />
+          </div>
+        </div>
+      </section>
+      <section class="px-r">
+        <div class="px-w px-g">
+          <div>
+            <div class="px-k">{t("Bewerten", "Rate")}</div>
+            <h2>{t("Gib jedem Foto Sterne", "Give every photo stars")}</h2>
+            <p>
+              {t(
+                "Du siehst ein Bild nach dem anderen und vergibst einen bis zehn Sterne, mit der Maus oder den Zifferntasten.",
+                "You see one image after the other and give one to ten stars, with the mouse or the number keys.",
+              )}
+            </p>
+            <p
+              class="px-f"
+              set:html={t(`Aus <code>papagei.jpg</code> wird <code>08-papagei.jpg</code>`, `<code>parrot.jpg</code> becomes <code>08-parrot.jpg</code>`)}
+            />
+          </div>
+          <div class="px-p">
+            <div class="px-ov">
+              <img class="px-i ph1" {...pic["papagei"]} alt={t("Papagei", "Parrot")} />
+              <img class="px-i bar1" {...pic["px-sterne"]} alt={t("Leiste mit zehn Sternen", "Bar with ten stars")} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="px-r">
+        <div class="px-w px-g r">
+          <div>
+            <div class="px-k">{t("Kategorisieren", "Categorize")}</div>
+            <h2>{t("Verteile Fotos auf Ordner", "Spread photos across folders")}</h2>
+            <p>
+              {t(
+                "Familie, Strand, Essen: Neue Kategorien legst du an, während du die Bilder durchgehst. Pictorix macht aus jeder einen Unterordner.",
+                "Family, beach, food: you add new categories while you go through the images. Pictorix turns each one into a subfolder.",
+              )}
+            </p>
+            <p
+              class="px-f"
+              set:html={t(
+                `Aus <code>phoenix.jpg</code> wird <code>Fabelwesen/phoenix.jpg</code>`,
+                `<code>phoenix.jpg</code> becomes <code>fantasy/phoenix.jpg</code>`,
+              )}
+            />
+          </div>
+          <div class="px-p">
+            <div class="px-ov">
+              <img class="px-i ph1" {...pic["phoenix"]} alt={t("Phönix", "Phoenix")} />
+              <img class="px-i bar1" {...pic["px-kat"]} alt={t("Kategorien Vögel, Fabelwesen, Katzen", "Categories birds, fantasy, cats")} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="px-e">
+        <div class="px-w">
+          <div class="px-e1">
+            <h2>{t("Das Ergebnis steht im Dateinamen", "The result is in the file name")}</h2>
+            <p>
+              {t(
+                "Pictorix stellt Platz oder Sterne vor den Namen. So zeigt jeder Dateimanager, jeder Fernseher und jeder Bilderrahmen, der nach Namen sortiert, die Fotos in deiner Reihenfolge.",
+                "Pictorix puts the place or the stars in front of the name. So every file manager, every TV and every picture frame that sorts by name shows the photos in your order.",
+              )}
+            </p>
+          </div>
+          <div class="px-p">
+            <img
+              class="px-i m"
+              {...pic["px-reihe-h"]}
+              alt={t("Die ersten drei Plätze mit neuen Dateinamen", "The first three places with their new file names")}
+            />
+            <img
+              class="px-i d"
+              {...pic["px-reihe"]}
+              alt={t("Die ersten fünf Plätze mit neuen Dateinamen", "The first five places with their new file names")}
+            />
+            <img class="px-i kn" {...pic["px-knopf"]} alt={t("Knopf: 8 Bilder umbenennen", "Button: rename 8 images")} />
+          </div>
+        </div>
+      </section>
+      <section class="px-l" id="installieren">
+        <div class="px-w">
+          <h2>{t("Du kannst nichts kaputt machen", "You cannot break anything")}</h2>
+          <ul>
+            <li>
+              <b>{t("Erst ansehen, dann umbenennen", "Look first, then rename")}</b>
+              <p>
+                {t(
+                  "Vor dem letzten Klick siehst du alle neuen Namen. Bis dahin bleibt jede Datei, wie sie ist.",
+                  "Before the last click you see all the new names. Until then every file stays as it is.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Rückgängig, auch später", "Undo, even later")}</b>
+              <p>
+                {t(
+                  "Jede Entscheidung lässt sich zurücknehmen, und auch das fertige Ergebnis. Oder du lässt die Originale liegen und schreibst Kopien in einen neuen Ordner.",
+                  "Every decision can be taken back, and so can the finished result. Or you leave the originals alone and write copies to a new folder.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Jederzeit aufhören", "Stop at any time")}</b>
+              <p>
+                {t(
+                  "Nach jeder Entscheidung ist der Stand gespeichert. Öffnest du den Ordner wieder, machst du dort weiter.",
+                  "Your progress is saved after every decision. Open the folder again and carry on from there.",
+                )}
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="px-o">
+        <div class="px-w">
+          <h2>{t("Installieren", "Install")}</h2>
+          <dl>
+            <div>
+              <dt>Ubuntu, Mint, Debian</dt>
+              <dd>
+                {t("Über das APT-Repository von be spex. Updates kommen mit dem System.", "From the be spex APT repository. Updates arrive with your system.")}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Andere Linux-Systeme", "Other Linux systems")}</dt>
+              <dd>
+                {t(
+                  "Als AppImage: herunterladen und starten. Neue Versionen bietet Pictorix selbst an.",
+                  "As an AppImage: download and start. Pictorix offers new versions itself.",
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Windows 10 und 11", "Windows 10 and 11")}</dt>
+              <dd>
+                {t(
+                  "Mit dem Installationsprogramm, ohne Administratorrechte. Windows kann vor einem unbekannten Herausgeber warnen: „Weitere Informationen“, dann „Trotzdem ausführen“.",
+                  "With the installer, no administrator rights needed. Windows may warn about an unknown publisher: choose “More info”, then “Run anyway”.",
+                )}
+              </dd>
+            </div>
+          </dl>
+          <div class="px-b">
+            <a href={download.appImage}>{t("Für Linux", "For Linux")}</a>
+            <a href={download.windows}>{t("Für Windows", "For Windows")}</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Site>

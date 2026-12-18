@@ -1,0 +1,84 @@
+---
+// Frame of the bilingual pages: head, bar, foot. The content of the coloured header goes into the slot "top".
+import "@fontsource-variable/open-sans";
+import "@fontsource-variable/figtree";
+import "@fontsource-variable/newsreader/opsz.css";
+import "../styles/site/base.css";
+import Bar from "../components/site/Bar.astro";
+import Foot from "../components/site/Foot.astro";
+import Counter from "../components/site/Counter.astro";
+import { routes, type Lang, type Page } from "../lib/site";
+
+interface Props {
+  lang: Lang;
+  page: Page;
+  title: string;
+  description: string;
+  /** Class of the header; "fd light" for a light one. */
+  top?: string;
+  /** Picture for sharing, 1200×630. */
+  image?: string;
+  schema?: object;
+}
+const { lang, page, title, description, top = "", image, schema } = Astro.props;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const url = abs(routes[page][lang]);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="de" href={abs(routes[page].de)} />
+    <link rel="alternate" hreflang="en" href={abs(routes[page].en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(routes[page].en)} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_GB"} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="be spex" />
+    <meta property="og:image" content={abs(image ?? "/be-spex.png")} />
+    <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {
+      // Whoever comes from elsewhere to the English home page with a German browser gets the German one.
+      // Not when coming from this site: then English was chosen. Nothing is stored.
+      page === "start" && lang === "en" && (
+        <script is:inline>
+          if (/^de\b/i.test(navigator.language) && !document.referrer.startsWith(location.origin)) location.replace("/de/");
+        </script>
+      )
+    }
+  </head>
+  <body class={`p-${page}`}>
+    <header class={`top ${top}`}>
+      <div class="w">
+        <Bar lang={lang} page={page} light={top.includes("light")} />
+        <slot name="top" />
+      </div>
+    </header>
+    <slot />
+    <Foot lang={lang} page={page} />
+    <script is:inline>
+      // Copy buttons of the command blocks.
+      document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-copy]");
+        if (!b) return;
+        navigator.clipboard.writeText(b.parentElement.querySelector("code").innerText).then(() => {
+          const before = b.textContent;
+          b.textContent = b.dataset.copy;
+          setTimeout(() => (b.textContent = before), 1600);
+        });
+      });
+    </script>
+    <Counter />
+  </body>
+</html>

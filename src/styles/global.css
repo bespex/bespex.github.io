@@ -59,41 +59,6 @@ code { font-family: var(--mono); font-size: .92em; }
 @media (max-width: 560px) { .wrap { width: calc(100% - 32px); } }
 
 /* ---- Wordmark: "be" above "spex", as in the logo ---- */
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  font-weight: 800;
-  line-height: .86;
-  letter-spacing: -.03em;
-  text-decoration: none;
-}
-.wordmark .be { color: var(--brand); font-size: 30px; }
-.wordmark .spex { color: var(--brand-grey); font-size: 21px; }
-.wordmark.small .be { font-size: 24px; }
-.wordmark.small .spex { font-size: 17px; }
-
-/* ---- Header and footer ---- */
-.site-head {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
-}
-.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.site-head nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 28px); font-size: 15px; font-weight: 600; }
-.site-head nav a { color: var(--fg); text-decoration: none; }
-.site-head nav a:hover { color: var(--link); }
-.site-head nav .gh { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; }
-@media (max-width: 560px) { .site-head nav a:not(.gh):nth-child(n + 2) { display: none; } }
-
-.site-foot { margin-top: 96px; border-top: 1px solid var(--line); background: var(--sunken); }
-.foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; padding-block: 32px; font-size: 15px; color: var(--muted); }
-.foot p { margin: 0; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-.foot nav a { color: var(--muted); }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr; gap: 14px; } }
 
 /* ---- Shared pieces ---- */
 .eyebrow { margin: 0 0 10px; color: var(--link); font-size: 13.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }

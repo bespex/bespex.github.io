@@ -1,0 +1,288 @@
+---
+import Site from "../layouts/Site.astro";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/codedeck.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to, man } = site(lang);
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(
+    [
+      "werkbank-plan",
+      "session-starten-neue-session",
+      "fragt",
+      "hyqe-k",
+      "marq-k",
+      "dirq",
+      "aenderungen-snapshot",
+      "zweite-meinung-befunde",
+      "aenderungen-commit",
+    ].map(async (name, i) => [name, await picture(lang, name, i < 0)]),
+  ),
+);
+---
+
+<Site
+  lang={lang}
+  page="codedeck"
+  title={t("CodeDeck: Leitstand für Claude Code und Codex · be spex", "CodeDeck: control deck for Claude Code and Codex · be spex")}
+  description={t(
+    "Sehen, was jede KI-Session tut, Änderungen prüfen, Stellen kommentieren und zu jedem früheren Stand zurück. Für Linux, frei und quelloffen.",
+    "See what each AI session is doing, review changes, comment on single spots and go back to any earlier state. For Linux, free and open source.",
+  )}
+  top="ds"
+>
+  <Fragment slot="top">
+    <div class="hgrid">
+      <div>
+        <p class="crumb">CodeDeck</p>
+        <h1>{t("Was ändert deine KI gerade?", "What is your AI changing right now?")}</h1>
+        <p class="lead">
+          {t(
+            "CodeDeck ist der Leitstand neben Claude Code und Codex: sehen, was jede Session tut, und eingreifen, wo es zählt.",
+            "CodeDeck is the control deck next to Claude Code and Codex: see what each session is doing and step in where it counts.",
+          )}
+        </p>
+        <div class="acts">
+          <a href={man("tutorial")}>{t("Handbuch lesen", "Read the manual")}</a>
+          <a href="https://github.com/bespex/CodeDeck">GitHub</a>
+        </div>
+      </div>
+      <div class="inst2">
+        <b>{t("In einer Zeile installiert", "Installed with one line")}</b>
+        <code>sudo apt install codedeck git tmux marq dirq hyqe</code>
+        <p
+          set:html={t(
+            `Vorher einmal das <a href="${to("install")}">APT-Repository einrichten</a>. Lieber ohne Paketverwaltung? Es gibt auch ein <a href="${to("install", "#appimage")}">AppImage</a>.`,
+            `Set up the <a href="${to("install")}">APT repository</a> once before. No package manager? There is an <a href="${to("install", "#appimage")}">AppImage</a> as well.`,
+          )}
+        />
+      </div>
+    </div>
+  </Fragment>
+  <div class="w">
+    <main style="display:block">
+      <div class="intro">
+        <h2>{t("Ein Vormittag mit CodeDeck", "A morning with CodeDeck")}</h2>
+        <p>
+          {t(
+            "Die KI schreibt Konzept, Entwurf und Code. Du entscheidest, was davon bleibt. So sieht ein Vormittag damit aus, vom Plan bis zum fertigen Ergebnis.",
+            "The AI writes the concept, the draft and the code. You decide what stays. This is what a morning looks like, from the plan to the finished result.",
+          )}
+        </p>
+      </div>
+      <div class="story">
+        <article class="tz">
+          <div class="im">
+            <img style="object-position:left top" {...pic["werkbank-plan"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>9:00</time>
+            <h3>{t("Du siehst, welche Aufgabe als Nächstes dran ist", "You see which task comes next")}</h3>
+            <p>
+              {t(
+                "CodeDeck liest den Plan aus der ROADMAP.md deines Projekts. Du siehst, was erledigt ist, was noch fehlt und womit es weitergeht.",
+                "CodeDeck reads the plan from your project's ROADMAP.md. You see what is done, what is missing and where to go on.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/06-werkbank/" href={man("plan")}>
+              {t("Handbuch: Plan und Entwürfe →", "Manual: plan and drafts →")}
+            </a>
+          </div>
+        </article>
+        <article class="tz">
+          <div class="im">
+            <img style="object-position:left top" {...pic["session-starten-neue-session"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>9:05</time>
+            <h3>{t("Du gibst die Aufgabe an eine KI-Session", "You give the task to an AI session")}</h3>
+            <p>
+              {t(
+                "Du wählst das Konto, hier Claude oder Codex, und schreibst den Auftrag: erst ein Konzept und einen Entwurf, danach der Code. Die Session arbeitet dann im Terminal. In CodeDeck verfolgst du an ihrer Karte, was sie gerade tut.",
+                "You choose the account, here Claude or Codex, and write the assignment: first a concept and a draft, then the code. The session works in the terminal. In CodeDeck its card tells you what it is doing.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/03-session-starten/" href={man("session")}>
+              {t("Handbuch: Session starten →", "Manual: start a session →")}
+            </a>
+          </div>
+        </article>
+        <article class="tz fit">
+          <div class="im">
+            <img style="object-position:left top" {...pic["fragt"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>9:20</time>
+            <h3>{t("Die KI braucht deine Erlaubnis", "The AI needs your permission")}</h3>
+            <p>
+              {t(
+                "Sie will einen Befehl ausführen und wartet auf dich. Ihre Karte wird orange und zeigt, welcher Befehl es ist. „Antworten“ bringt dich direkt in die richtige Session.",
+                "It wants to run a command and waits for you. Its card turns orange and shows which command it is. “Answer” takes you straight to the right session.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/03-session-starten/" href={man("session")}>
+              {t("Handbuch: Fragen beantworten →", "Manual: answer questions →")}
+            </a>
+          </div>
+        </article>
+        <article class="qz" id="qiew">
+          <div>
+            <time>9:40</time>
+            <h3>{t("Du kommentierst direkt im Dokument, und die KI arbeitet es ein", "You comment right in the document, and the AI works it in")}</h3>
+            <p>
+              {t(
+                "Das Konzept und der Entwurf liegen vor. CodeDeck öffnet beides in Qiew: das Konzept als lesbare Seite, den Entwurf wie im Browser.",
+                "The concept and the draft are ready. CodeDeck opens both in Qiew: the concept as a readable page, the draft as in a browser.",
+              )}
+            </p>
+            <ol class="st">
+              <li
+                set:html={t(
+                  `<b>Stelle anklicken.</b> Ein Absatz, eine Tabelle, ein Knopf im Entwurf.`,
+                  `<b>Click the spot.</b> A paragraph, a table, a button in the draft.`,
+                )}
+              />
+              <li
+                set:html={t(
+                  `<b>Dazuschreiben, was anders werden soll.</b> Der Kommentar steht dann genau dort in der Datei, in der fertigen Ansicht bleibt er unsichtbar.`,
+                  `<b>Write what should change.</b> The comment is stored at exactly that spot in the file and stays invisible in the finished view.`,
+                )}
+              />
+              <li
+                set:html={t(
+                  `<b>An die KI übergeben.</b> Du kopierst in CodeDeck eine Referenz und fügst sie in den Chat ein. Sie nennt der KI jeden Kommentar der Datei samt Stelle.`,
+                  `<b>Hand it to the AI.</b> In CodeDeck you copy a reference and paste it into the chat. It tells the AI every comment in the file and where it is.`,
+                )}
+              />
+            </ol>
+            <p>{t("Du musst nichts abschreiben und nicht erklären, welchen Absatz du meinst.", "No retyping, and no explaining which paragraph you mean.")}</p>
+            <ul class="fit">
+              <li>
+                <img src="/icons/marq.svg" alt="" />
+                Marq: Markdown
+              </li>
+              <li>
+                <img src="/icons/hyqe.svg" alt="" />
+                Hyqe: HTML
+              </li>
+            </ul>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/04-dateien/" href={man("comments")}>
+              {t("Handbuch: Kommentare an die KI →", "Manual: comments for the AI →")}
+            </a>
+          </div>
+          <div class="duo">
+            <div class="win b1">
+              <div class="tb">
+                <img src="/icons/hyqe.svg" alt="" />
+                <span>{t("Entwurf.html – Hyqe", "Draft.html – Hyqe")}</span>
+                <i class="mi"></i>
+                <i class="ma"></i>
+                <i class="cl"></i>
+              </div>
+              <div class="vp">
+                <img {...pic["hyqe-k"]} alt="" />
+              </div>
+            </div>
+            <div class="win b2">
+              <div class="tb">
+                <img src="/icons/marq.svg" alt="" />
+                <span>{t("Konzept.md – Marq", "Concept.md – Marq")}</span>
+                <i class="mi"></i>
+                <i class="ma"></i>
+                <i class="cl"></i>
+              </div>
+              <div class="vp">
+                <img {...pic["marq-k"]} alt="" />
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="tz l">
+          <div class="im">
+            <img style="object-position:left top" {...pic["dirq"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>10:10</time>
+            <h3>{t("Der Code ist fertig, du siehst jede Änderung", "The code is ready, and you see every change")}</h3>
+            <p>
+              {t(
+                "CodeDeck listet die geänderten Dateien auf, sortiert nach Session. Ein Doppelklick öffnet eine Datei in Dirq, dem Betrachter für Änderungen: links der alte Stand, rechts der neue. Auch hier kannst du einzelne Zeilen kommentieren.",
+                "CodeDeck lists the changed files, sorted by session. A double-click opens a file in Dirq, the viewer for changes: the old state on the left, the new one on the right. You can comment on single lines here, too.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/05-aenderungen/" href={man("changes")}>
+              {t("Handbuch: Änderungen ansehen →", "Manual: look at changes →")}
+            </a>
+          </div>
+        </article>
+        <article class="tz l">
+          <div class="im">
+            <img style="object-position:left top" {...pic["aenderungen-snapshot"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>10:25</time>
+            <h3>{t("Die KI verrennt sich, du setzt die Dateien zurück", "The AI goes astray, and you reset the files")}</h3>
+            <p>
+              {t(
+                "Nach der nächsten Runde passt nichts mehr. CodeDeck hat den Stand gesichert, bevor sie anfing. Du wählst ihn aus, und alle Dateien sind wieder wie vorher. Auch der verworfene Stand bleibt gesichert, falls du doch etwas daraus brauchst.",
+                "After the next round nothing fits any more. CodeDeck saved the state before the AI began. You choose it, and all files are as they were. The rejected state is saved as well, in case you still need something from it.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/05-aenderungen/" href={man("changes")}>
+              {t("Handbuch: Zurück zu einem früheren Stand →", "Manual: back to an earlier state →")}
+            </a>
+          </div>
+        </article>
+        <article class="tz l">
+          <div class="im">
+            <img style="object-position:left top" {...pic["zweite-meinung-befunde"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>10:40</time>
+            <h3>{t("Eine zweite KI prüft die Arbeit der ersten", "A second AI reviews the work of the first")}</h3>
+            <p>
+              {t(
+                "Sie darf nur lesen, nichts ändern. Was ihr auffällt, sortiert sie nach Muss, Sollte und Könnte, jeweils mit Datei und Zeile. Du hakst an, was behoben werden soll, und gibst die Liste der ersten Session.",
+                "It may only read, not change anything. It sorts its findings into must, should and could, each with file and line. You tick what should be fixed and give the list to the first session.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/07-zweite-meinung/" href={man("second")}>
+              {t("Handbuch: Zweite Meinung →", "Manual: second opinion →")}
+            </a>
+          </div>
+        </article>
+        <article class="tz l fit">
+          <div class="im">
+            <img style="object-position:left top" {...pic["aenderungen-commit"]} alt="" />
+          </div>
+          <div class="tx">
+            <time>11:00</time>
+            <h3>{t("Du sicherst das Ergebnis und lädst es hoch", "You save the result and upload it")}</h3>
+            <p>
+              {t(
+                "Alles passt. Du schreibst in einem Satz, was sich geändert hat, und klickst auf „Commit“, danach auf „Push“. Beides steht direkt über der Liste der Änderungen.",
+                "Everything fits. You write one sentence about what has changed and click “Commit”, then “Push”. Both sit right above the list of changes.",
+              )}
+            </p>
+            <a href="https://bespex.run/codedeck/manual/de/tutorial/05-aenderungen/" href={man("changes")}>
+              {t("Handbuch: Commit und Push →", "Manual: commit and push →")}
+            </a>
+          </div>
+        </article>
+      </div>
+      <div class="endz">
+        <h2>{t("Probier es an deinem Projekt", "Try it on your project")}</h2>
+        <p>{t("Das Tutorial führt dich Schritt für Schritt durch dieselbe Runde.", "The tutorial takes you through the same round, step by step.")}</p>
+        <div class="acts">
+          <a href={man("tutorial")}>{t("Tutorial starten", "Start the tutorial")}</a>
+          <a href={man("not")}>{t("Was CodeDeck nicht ist", "What CodeDeck is not")}</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</Site>

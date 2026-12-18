@@ -1,0 +1,85 @@
+---
+// The foot of every page: who builds this, how to install, all pages.
+import { routes, site, type Lang, type Page } from "../../lib/site";
+
+interface Props {
+  lang: Lang;
+  page?: Page;
+  other?: string;
+}
+const { lang, page, other } = Astro.props;
+const { t, to } = site(lang);
+const otherLang = lang === "de" ? "en" : "de";
+const otherUrl = other ?? routes[page ?? "start"][otherLang];
+const columns = [
+  { title: t("Anwendungen", "Applications"), links: [["Maillet", to("spexlets", "#maillet")], ["Tasqlet", to("spexlets", "#tasqlet")], ["Daylet", to("spexlets", "#daylet")], ["Pictorix", to("pictorix")], ["FamilyDeck", to("familydeck")]] },
+  { title: t("Werkzeuge", "Tools"), links: [["Qiew", to("linux", "#qiew")], ["FileDeck", to("linux", "#filedeck")], ["PocketTray", to("linux", "#pockettray")], ["CodeDeck", to("codedeck")]] },
+  { title: t("Hilfe", "Help"), links: [[t("Installieren", "Install"), to("install")], [t("CodeDeck-Tutorial", "CodeDeck tutorial"), site(lang).man("tutorial")], [t("Fehler melden", "Report a bug"), to("contact", "#fehler")], [t("Idee vorschlagen", "Suggest an idea"), to("contact", "#idee")]] },
+  { title: "be spex", links: [[t("Über mich", "About me"), to("about")], [t("Kontakt", "Contact"), to("contact")], ["GitHub", "https://github.com/bespex"], [t("Impressum", "Legal notice"), to("imprint")], [t("Datenschutz", "Privacy"), to("privacy")]] },
+];
+---
+
+<footer class="foot">
+  <div class="in">
+    <div class="me">
+      <div class="face" aria-hidden="true">BS</div>
+      <div>
+        <h3>{t("Wer hier baut", "Who builds this")}</h3>
+        <p>{t("Bert Speckels, Softwareentwickler aus Oldenburg. be spex sind die Programme, die ich mir selbst gewünscht habe.", "Bert Speckels, software developer from Oldenburg, Germany. be spex is the software I wanted for myself.")}</p>
+        <p><a class="lnk" href={to("about")}>{t("Mehr über mich", "More about me")}</a></p>
+      </div>
+    </div>
+    <div>
+      <h3>{t("Installieren", "Install")}</h3>
+      <p>{t("Einmal das APT-Repository einrichten, danach kommen Updates mit dem System.", "Set up the APT repository once, and updates arrive with your system.")}</p>
+      <p class="sm">{t("Debian 13, Ubuntu 24.04, Linux Mint 22 oder neuer. Für andere Distributionen gibt es die meisten Programme als AppImage, Pictorix auch für Windows.", "Debian 13, Ubuntu 24.04, Linux Mint 22 or newer. For other distributions most programs come as an AppImage, Pictorix for Windows as well.")}</p>
+      <a class="btn" href={to("install")}>{t("Zur Anleitung", "How to install")}</a>
+    </div>
+  </div>
+  <nav class="cols" aria-label={t("Alle Seiten", "All pages")}>
+    {columns.map((c) => (
+      <div>
+        <h4>{c.title}</h4>
+        {c.links.map(([name, href]) => <a href={href}>{name}</a>)}
+      </div>
+    ))}
+  </nav>
+  <div class="low">
+    <a class="logo" href={to("start")} aria-label={t("be spex, zur Startseite", "be spex, home page")}>be<span>spex</span></a>
+    <span>{t("Freie Software mit offenem Quelltext. Diese Seite zählt Besuche, aber ohne Cookies.", "Free software with open source code. This site counts visits, but without cookies.")}</span>
+    <span class="lang">
+      {lang === "de" ? <b>Deutsch</b> : <a href={otherUrl} hreflang="de" lang="de" data-lang>Deutsch</a>}
+      {lang === "en" ? <b>English</b> : <a href={otherUrl} hreflang="en" lang="en" data-lang>English</a>}
+    </span>
+  </div>
+</footer>
+
+<style>
+  .foot { margin-top: var(--foot-gap, 44px); background: #1b1c2e; color: #c9cbd8; padding: 36px 0 22px; font: 15px/1.4 "Figtree Variable", sans-serif; }
+  .foot :where(*) { box-sizing: border-box; margin: 0; padding: 0; }
+  .foot :where(a) { color: inherit; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+  .foot .in, .cols, .low { max-width: 1132px; margin: auto; padding: 0 16px; }
+  .foot .in { display: grid; gap: 30px; }
+  .in p { max-width: 46em; }
+  .me { display: flex; gap: 16px; }
+  .face { flex: none; width: 72px; height: 72px; border-radius: 50%; background: #32344a; display: grid; place-items: center; font: 500 26px "Newsreader Variable", serif; color: #ffb37a; }
+  .foot h3 { font: 500 22px/1.15 "Newsreader Variable", serif; color: #fff; margin: 2px 0 6px; }
+  .foot .sm { font-size: 13.5px; color: #9a9db3; margin-top: 8px; }
+  .foot .btn { display: inline-block; margin-top: 14px; padding: 9px 18px; border-radius: 99px; background: #f26500; color: #1b1c2e; font-weight: 700; }
+  .foot .lnk { display: inline-block; margin-top: 6px; color: #ffb37a; font-weight: 600; }
+  .foot .cols { margin: 30px auto 0; padding: 26px 16px 0; border-top: 1px solid #ffffff1f; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .foot h4 { color: #fff; font-size: 13px; margin-bottom: 8px; }
+  .cols a { display: block; padding: 3px 0; }
+  .foot .low { margin: 26px auto 0; padding: 18px 16px 0; border-top: 1px solid #ffffff1f; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; }
+  .low > span:nth-child(2) { flex: 1 1 220px; }
+  .foot .logo { font: 800 22px/0.85 "Open Sans Variable", sans-serif; color: #f26500; }
+  .logo span { display: block; font-size: 15px; color: #fff; }
+  .foot .lang { display: flex; gap: 2px; font-size: 12.5px; font-weight: 700; border: 1px solid #ffffff3b; border-radius: 99px; padding: 3px; }
+  .foot .lang > * { padding: 3px 10px; border-radius: 99px; }
+  .lang b { background: #fff; color: #1b1c2e; }
+  @media (min-width: 900px) {
+    .in { grid-template-columns: 1fr 1.3fr; gap: 60px; }
+    .foot .cols { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

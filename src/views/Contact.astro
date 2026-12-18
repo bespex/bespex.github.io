@@ -1,0 +1,45 @@
+---
+import Site from "../layouts/Site.astro";
+import { site, type Lang } from "../lib/site";
+import "../styles/site/texte.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t } = site(lang);
+const repos = [["codedeck", "CodeDeck"], ["marq", "Qiew"], ["filedeck", "FileDeck"], ["pockettray", "PocketTray"], ["maillet", "Maillet"], ["tasqlet", "Tasqlet"], ["pictorix", "Pictorix"], ["familydeck", "FamilyDeck"]];
+---
+
+<Site
+  lang={lang}
+  page="contact"
+  title={t("Kontakt · be spex", "Contact · be spex")}
+  description={t("Fehler melden, eine Idee vorschlagen oder einfach schreiben: bespex@speckels.net.", "Report a bug, suggest an idea or just write: bespex@speckels.net.")}
+  top="q-top"
+>
+  <Fragment slot="top">
+    <h1>{t("Schreib mir.", "Write to me.")}</h1>
+    <p class="lead">{t("Deine Nachricht landet direkt bei mir, auf Deutsch oder Englisch.", "Your message goes straight to me, in English or German.")}</p>
+  </Fragment>
+  <main class="q" style="margin-top:0">
+    <div class="doors">
+      <section id="fehler" style="--c:#a84a18">
+        <h2>{t("Etwas geht nicht", "Something does not work")}</h2>
+        <p>{t("Beschreibe kurz, was du getan hast, was passiert ist und welche Version du benutzt. Ein Bild hilft oft. Am besten auf GitHub, dort siehst du auch, wann der Fehler behoben ist:", "Briefly describe what you did, what happened and which version you use. A picture often helps. GitHub is the best place, because there you can also see when the bug is fixed:")}</p>
+        <div class="apps">{repos.map(([icon, name]) => <a href={`https://github.com/bespex/${name}/issues`}><img src={`/icons/${icon}.svg`} alt="" />{name}</a>)}</div>
+      </section>
+      <section id="idee" style="--c:#3d378f">
+        <h2>{t("Dir fehlt etwas", "Something is missing")}</h2>
+        <p>{t("Erzähl mir, was du gerade erledigen wolltest und wo du hängen geblieben bist. Daraus lerne ich mehr als aus einer fertigen Lösung.", "Tell me what you wanted to get done and where you got stuck. I learn more from that than from a finished solution.")}</p>
+        <a class="btn" href={`mailto:bespex@speckels.net?subject=${encodeURIComponent(t("Idee für be spex", "Idea for be spex"))}`}>{t("Idee schicken", "Send your idea")}</a>
+      </section>
+      <section class="wide" style="--c:#14665c">
+        <h2>{t("Alles andere", "Anything else")}</h2>
+        <p>{t("Fragen, Lob, Kritik, oder du hast kein Konto bei GitHub: Eine E-Mail genügt.", "Questions, praise, criticism, or no GitHub account: an email is all it takes.")}</p>
+        <p style="font:400 clamp(24px,6.6vw,42px)/1.2 'Newsreader Variable',serif;margin-top:14px"><a href="mailto:bespex@speckels.net">bespex@speckels.net</a></p>
+        <p>{t("Bitte schick keine Familiendaten oder Passwörter mit. Ein erfundenes Beispiel reicht fast immer.", "Please do not include family data or passwords. An invented example is almost always enough.")}</p>
+      </section>
+    </div>
+  </main>
+</Site>

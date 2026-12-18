@@ -60,6 +60,7 @@ const mark = (p: Page) =>
   accent={accent}
   noindex={!listed || frontmatter.draft}
   lang={lang}
+  other={otherUrl}
 >
   <div class="wrap manual">
     <nav class="manual-nav" aria-label={words.manual}>
@@ -74,7 +75,7 @@ const mark = (p: Page) =>
           </ul>
         </div>
       ))}
-      <a class="manual-app" href="/codedeck/">{words.app}</a>
+      <a class="manual-app" href={lang === "de" ? "/de/codedeck/" : "/codedeck/"}>{words.app}</a>
       <a class="manual-app" href={otherUrl} hreflang={words.otherLang} lang={words.otherLang}>{words.other}</a>
     </nav>
     <article class="manual-page">

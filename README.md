@@ -2,7 +2,8 @@
 
 **What be spex is and which apps there are.**
 
-Static pages built with [Astro](https://astro.build); no tracking, no cookies, fonts served from here.
+Static pages built with [Astro](https://astro.build); no cookies, fonts served from here. Visits are counted with GoatCounter
+(`src/components/site/Counter.astro`); what it records is described on the privacy page.
 
 **Website:** https://bespex.github.io · [be spex](https://github.com/bespex) – apps for the way you work, for Linux, some also for Windows
 
@@ -11,6 +12,19 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # into dist/
 ```
+
+## The bilingual pages
+
+The home page, the pages of Spexlets, Linux tools, CodeDeck, FamilyDeck and Pictorix, and install, about,
+contact, legal notice and privacy exist in German (`/de/…`) and English. Each is one file in `src/views/`;
+every text stands there twice, side by side: `t("Deutsch", "English")`. `src/pages/` only says which address
+shows which view in which language; the addresses are listed in `src/lib/site.ts`. Pictures are in
+`public/site/de`, `en` and `both` (same for both languages). A visitor with a German browser who comes from
+elsewhere to `/` is led to `/de/`.
+
+Gaps that are still to be filled are marked `class="fill"` (yellow): `grep -rn 'class="fill"\|class="photo"' src/views`.
+
+The single pages of the other apps (`/marq/`, `/maillet/` …) come from `src/data/apps.ts` and are English.
 
 ## Adding an app
 
@@ -46,17 +60,20 @@ The card on the home page, the app's page at `/<slug>/` and the install line com
 
 Each page tells search engines what it is about: `search` in `apps.ts` is the description shown in search
 results (say what the app is in the words people search with), the app pages carry structured data
-(schema.org `SoftwareApplication`), and `/sitemap.xml` and `/robots.txt` list the pages. Nothing is tracked.
+(schema.org `SoftwareApplication`), and `/sitemap.xml` and `/robots.txt` list the pages.
 Download links (AppImage, Windows installer) are read from the GitHub releases when the site is built. The site names no version numbers; it links to the list of releases instead.
 
 ## Layout
 
 ```
 src/data/apps.ts        the apps and groups, with all their texts
-src/pages/index.astro   home page
+src/views/              the bilingual pages
+src/lib/site.ts         their addresses, languages and pictures
+src/components/site/    header bar, footer, command block of all pages
+src/styles/site/        styles of the bilingual pages: base.css and one file per page
 src/pages/[slug].astro  page of one app
 src/pages/sitemap.xml.ts  the list of pages for search engines
-src/components/         screenshot frame, app card, command block
-src/styles/global.css   the one stylesheet
+src/components/         screenshot frame, command block
+src/styles/global.css   styles of the single app pages and the manual
 public/                 logo, icons, screenshots, pictures of modes (public/modes/<slug>/)
 ```

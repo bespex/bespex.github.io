@@ -1,0 +1,456 @@
+---
+import Site from "../layouts/Site.astro";
+import { downloads } from "../lib/downloads";
+import { picture, site, type Lang } from "../lib/site";
+import "../styles/site/familydeck.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+const download = await downloads("familydeck");
+/** The pictures; those on the first screen are loaded at once. */
+const pic = Object.fromEntries(
+  await Promise.all(
+    [
+      "fd-kt",
+      "fd-pk",
+      "fd-pill",
+      "fd-ganz-h",
+      "fd-ganz",
+      "fd-leiste",
+      "fd-nah",
+      "fd-mann",
+      "fd-geschw",
+      "fd-menu",
+      "fd-farben",
+      "fd-popup",
+      "fd-listes",
+      "fd-z1750",
+      "fd-z1850",
+      "fd-z1930",
+      "fd-heirat",
+      "fd-kinder",
+      "fd-namen",
+      "fd-vergleich",
+      "fd-pruefen",
+    ].map(async (name, i) => [name, await picture(lang, name, i < 3)]),
+  ),
+);
+---
+
+<Site
+  lang={lang}
+  page="familydeck"
+  title={t("FamilyDeck: deinen Stammbaum auswerten · be spex", "FamilyDeck: analyse your family tree · be spex")}
+  description={t(
+    "FamilyDeck liest deine GEDCOM-Datei und zeigt sie als Karte, Baum, Statistik und Liste. Kostenlos, deine Daten bleiben auf deinem Rechner.",
+    "FamilyDeck reads your GEDCOM file and shows it as a map, a tree, statistics and a list. Free, and your data stays on your computer.",
+  )}
+  top="fd light"
+>
+  <div role="main">
+    <div class="fam">
+      <section class="fd-open">
+        <div class="fi fd-top2">
+          <div>
+            <div class="nm">
+              <img src="/icons/familydeck.svg" alt="" />
+              FamilyDeck
+            </div>
+            <h1>{t("Wo kamen deine Vorfahren her?", "Where did your ancestors come from?")}</h1>
+            <p>
+              {t(
+                "FamilyDeck wertet deinen Stammbaum aus. Es liest deine GEDCOM-Datei und zeigt sie als Karte, Baum, Statistik und Liste. Ein Klick führt immer zu den Menschen dahinter.",
+                "FamilyDeck analyses your family tree. It reads your GEDCOM file and shows it as a map, a tree, statistics and a list. One click always leads to the people behind it.",
+              )}
+            </p>
+            <div class="btns">
+              <a href="#laden">{t("Herunterladen", "Download")}</a>
+              <a href="#funktionen">{t("Funktionen ansehen", "See what it does")}</a>
+            </div>
+            <p class="sm">{t("Kostenlos, für Linux. Windows folgt.", "Free, for Linux. Windows will follow.")}</p>
+          </div>
+          <div class="hw">
+            <div class="fd-hero">
+              <img class="pc a" {...pic["fd-kt"]} alt={t("Karte mit Werkzeugleiste und Zeitregler", "Map with toolbar and time slider")} />
+              <img class="pc b" {...pic["fd-pk"]} alt={t("Details zu einer Person", "Details of a person")} />
+              <img class="pc c" {...pic["fd-pill"]} alt={t("Filter: 10 von 1.925 Personen", "Filter: 10 of 1,925 people")} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="tr" id="funktionen">
+        <div class="fi">
+          <div class="tr-h">
+            <div>
+              <div class="vw">{t("Baum", "Tree")}</div>
+              <h2>{t("Aus einem Riesenbaum werden einzelne Stammbäume", "One giant tree becomes separate family trees")}</h2>
+            </div>
+            <p>
+              {t(
+                "Heiraten verknüpfen viele Familien, und irgendwann blickt im Baum niemand mehr durch. FamilyDeck teilt ihn auf: Jede Familie bekommt eine eigene Fläche mit Farbe, Namen und Zahl der Personen.",
+                "Marriages link many families, and at some point nobody can find their way around the tree. FamilyDeck divides it: each family gets its own area with a colour, a name and the number of people.",
+              )}
+            </p>
+          </div>
+          <div class="tr-g">
+            <img
+              class="pc m"
+              {...pic["fd-ganz-h"]}
+              alt={t("Ganzer Baum, aufgeteilt in farbige Stammbäume", "The whole tree, divided into coloured family trees")}
+            />
+            <img
+              class="pc d"
+              {...pic["fd-ganz"]}
+              alt={t(
+                "Ganzer Baum mit 1.925 Personen, aufgeteilt in fünf farbige Stammbäume",
+                "The whole tree with 1,925 people, divided into five coloured family trees",
+              )}
+            />
+            <img
+              class="pc tl"
+              {...pic["fd-leiste"]}
+              alt={t("Werkzeugleiste: Zoom, Rechteck, Zurück, Linien, Person suchen", "Toolbar: zoom, rectangle, back, lines, find a person")}
+            />
+          </div>
+          <div class="tr-z">
+            <figure>
+              <img class="pc" {...pic["fd-nah"]} alt={t("Mit dem Mausrad näher heran", "Move closer with the mouse wheel")} />
+              <figcaption
+                set:html={t(
+                  `<b>Mit dem Mausrad näher heran</b>Du zoomst stufenlos, dorthin, wo der Mauszeiger steht. Unten steht immer, in welchen Stammbäumen du gerade bist.`,
+                  `<b>Move closer with the mouse wheel</b>You zoom smoothly, right to where the pointer is. The line below always tells you which family trees you are in.`,
+                )}
+              />
+            </figure>
+            <figure>
+              <img class="pc" {...pic["fd-mann"]} alt={t("Hedwig bei ihrem Mann", "Hedwig with her husband")} />
+              <figcaption
+                set:html={t(
+                  `<b>Hedwig bei ihrem Mann</b>Nah genug, und jede Person ist lesbar. Hedwig Buttgereit steht im Stammbaum Pohl, neben Peter Kretschmer und den Töchtern.`,
+                  `<b>Hedwig with her husband</b>Close enough, and every person is readable. Hedwig Buttgereit stands in the Pohl family tree, next to Peter Kretschmer and their daughters.`,
+                )}
+              />
+            </figure>
+            <figure>
+              <img class="pc" {...pic["fd-geschw"]} alt={t("Hedwig bei ihren Geschwistern", "Hedwig with her siblings")} />
+              <figcaption
+                set:html={t(
+                  `<b>Hedwig bei ihren Geschwistern</b>Ein Tastendruck, und du bist in ihrer Herkunftsfamilie, im Stammbaum Gerdes. So wechselst du von einer Familie in die nächste.`,
+                  `<b>Hedwig with her siblings</b>One key press, and you are in the family she came from, in the Gerdes family tree. This is how you move from one family to the next.`,
+                )}
+              />
+            </figure>
+          </div>
+          <div class="tr-k">
+            <div>
+              <h3>{t("Was das Erforschen leichter macht", "What makes exploring easier")}</h3>
+              <dl>
+                <div>
+                  <dt>{t("Person suchen", "Find a person")}</dt>
+                  <dd>{t("Name eintippen, und der Baum bewegt sich zu ihr.", "Type a name, and the tree moves to that person.")}</dd>
+                </div>
+                <div>
+                  <dt>{t("Bereich aufziehen", "Draw an area")}</dt>
+                  <dd>{t("Ein Rechteck ziehen und genau dorthin zoomen.", "Draw a rectangle and zoom right into it.")}</dd>
+                </div>
+                <div>
+                  <dt>{t("Zurück", "Back")}</dt>
+                  <dd>{t("Wieder zum vorigen Ausschnitt, auch nach mehreren Schritten.", "Return to the previous view, even after several steps.")}</dd>
+                </div>
+                <div>
+                  <dt>{t("Verwandte hervorheben", "Highlight relatives")}</dt>
+                  <dd>
+                    {t("Linien zu Eltern, Geschwistern und Kindern, oder zu allen Vorfahren.", "Lines to parents, siblings and children, or to all ancestors.")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("Zwei Menschen verbinden", "Connect two people")}</dt>
+                  <dd>{t("Den Weg zeigen, auf dem sie verwandt sind.", "Show the path by which they are related.")}</dd>
+                </div>
+                <div>
+                  <dt>{t("Einfärben", "Colour the tree")}</dt>
+                  <dd>{t("Nach Nachname, Geburtsort oder dem, was noch fehlt.", "By surname, birthplace or by what is still missing.")}</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="tr-m">
+              <img
+                class="pc a"
+                {...pic["fd-menu"]}
+                alt={t("Darstellung: Teilbäume nicht markiert, dezent oder farbig", "Display: partial trees not marked, quiet or in colour")}
+              />
+              <img class="pc b" {...pic["fd-farben"]} alt={t("Feld zum Filtern und Einfärben", "Panel for filtering and colouring")} />
+            </div>
+          </div>
+          <div class="nx">
+            <h3>{t("Für den Baum geplant", "Planned for the tree")}</h3>
+            <ul>
+              <li
+                set:html={t(
+                  `<b>Stammbäume auswählen und zuklappen</b>Ein Klick auf den Namen, und du arbeitest nur mit dieser Familie.`,
+                  `<b>Select and fold family trees</b>One click on the name, and you work with this family only.`,
+                )}
+              />
+              <li
+                set:html={t(
+                  `<b>Verwandtschaft benennen</b>Am Weg zwischen zwei Menschen steht dann, was sie füreinander sind, etwa Großcousine.`,
+                  `<b>Name the relationship</b>The path between two people will say what they are to each other, for example second cousins.`,
+                )}
+              />
+              <li
+                set:html={t(
+                  `<b>Den Baum durch die Zeit abspielen</b>Sehen, wer in welchen Jahren gelebt hat.`,
+                  `<b>Play the tree through time</b>See who lived in which years.`,
+                )}
+              />
+            </ul>
+          </div>
+        </div>
+      </section>
+      <section class="fd-ft">
+        <div class="fi fd-tw">
+          <div>
+            <div class="vw">{t("Filtern", "Filter")}</div>
+            <h2>{t("Finde genau die Menschen, die du suchst", "Find exactly the people you are looking for")}</h2>
+            <p>
+              {t(
+                "Zum Beispiel alle Näherinnen aus Ostpreußen, die zwischen 1850 und 1899 lebten. Aus 1.925 Personen werden zehn.",
+                "For example all seamstresses from East Prussia who lived between 1850 and 1899. 1,925 people become ten.",
+              )}
+            </p>
+            <ul>
+              <li>
+                {t("Nach Ort, Name, Beruf, Lebenszeit oder Verwandtschaft eingrenzen", "Narrow down by place, name, occupation, lifetime or relationship")}
+              </li>
+              <li>{t("Der Filter gilt in allen Ansichten, auch auf der Karte", "The filter applies in every view, on the map as well")}</li>
+              <li>{t("Als Gruppe speichern und später wieder aufrufen", "Save it as a group and use it again later")}</li>
+            </ul>
+          </div>
+          <div class="fd-cut">
+            <div class="fd-cp fd-c1">
+              <img class="pc x" {...pic["fd-popup"]} alt={t("Filter mit drei Bedingungen", "Filter with three conditions")} />
+              <img class="pc y" {...pic["fd-listes"]} alt={t("Liste der zehn gefundenen Personen", "List of the ten people found")} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="fd-ft">
+        <div class="fi">
+          <div class="fd-med">
+            <div>
+              <div class="vw" set:html={t("Karte &amp; Zeit", "Map &amp; time")} />
+              <h2>{t("Spiel die Jahrhunderte ab", "Play through the centuries")}</h2>
+            </div>
+            <p>
+              {t(
+                "Stelle einen Zeitraum ein oder lass ihn laufen. Die Kreise zeigen, wo die Familie lebte, Bögen zeigen die Umzüge. Ein Klick auf einen Ort nennt dir, wer dort war.",
+                "Set a period or let it run. The circles show where the family lived, the arcs show the moves. A click on a place tells you who was there.",
+              )}
+            </p>
+          </div>
+          <div class="fd-cp fd-c2">
+            <figure>
+              <img class="pc" {...pic["fd-z1750"]} alt="" />
+              <figcaption set:html={t(`<b>1750–1799</b> · 19 Orte`, `<b>1750–1799</b> · 19 places`)} />
+            </figure>
+            <figure>
+              <img class="pc" {...pic["fd-z1850"]} alt="" />
+              <figcaption set:html={t(`<b>1850–1899</b> · 28 Orte`, `<b>1850–1899</b> · 28 places`)} />
+            </figure>
+            <figure>
+              <img class="pc" {...pic["fd-z1930"]} alt="" />
+              <figcaption set:html={t(`<b>1930–1979</b> · 90 Umzüge`, `<b>1930–1979</b> · 90 moves`)} />
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="fd-ft">
+        <div class="fi fd-tw">
+          <div>
+            <div class="vw">{t("Statistik", "Statistics")}</div>
+            <h2>{t("Lass ausrechnen, wie sie lebten", "Work out how they lived")}</h2>
+            <p>
+              {t(
+                "Wie alt wurden sie? Wann heirateten sie? Wie viele Kinder hatten sie, und wie hießen sie?",
+                "How old did they get? When did they marry? How many children did they have, and what were their names?",
+              )}
+            </p>
+            <ul>
+              <li>{t("Jeder Balken lässt sich anklicken", "Every bar can be clicked")}</li>
+              <li>{t("Unter jedem Balken steht, auf wie vielen Fällen er beruht", "Below each bar you see how many cases it is based on")}</li>
+              <li>{t("Bei zu wenigen Fällen bleibt der Balken blass", "With too few cases the bar stays pale")}</li>
+            </ul>
+          </div>
+          <div class="fd-cut" style="margin-right:0">
+            <div class="fd-cp fd-c4">
+              <img class="pc x" {...pic["fd-heirat"]} alt={t("Heiratsalter", "Age at marriage")} />
+              <img class="pc y" {...pic["fd-kinder"]} alt={t("Kinder je Familie", "Children per family")} />
+              <img class="pc z" {...pic["fd-namen"]} alt={t("Häufige Vornamen je Jahrhundert", "Common first names per century")} />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="fd-ft">
+        <div class="fi fd-tw r">
+          <div>
+            <div class="vw">{t("Vergleich", "Compare")}</div>
+            <h2>{t("Stell zwei Linien nebeneinander", "Put two lines side by side")}</h2>
+            <p>
+              {t(
+                "Westfalen gegen Ostpreußen, 18. gegen 19. Jahrhundert, eine Familie gegen die andere: FamilyDeck stellt die Zahlen beider Gruppen gegenüber.",
+                "Westphalia against East Prussia, 18th against 19th century, one family against another: FamilyDeck sets the figures of both groups side by side.",
+              )}
+            </p>
+          </div>
+          <div class="fd-cp fd-c5">
+            <img class="pc" {...pic["fd-vergleich"]} alt={t("Vergleich Westfalen und Ostpreußen", "Comparison of Westphalia and East Prussia")} />
+          </div>
+        </div>
+      </section>
+      <section class="fd-ft">
+        <div class="fi fd-tw">
+          <div>
+            <div class="vw">{t("Prüfen", "Review")}</div>
+            <h2>{t("Finde Fehler in deinen Daten", "Find mistakes in your data")}</h2>
+            <p>
+              {t(
+                "FamilyDeck prüft alle Einträge und nennt den Grund dazu. Maria Wagner soll 1725 gestorben, aber erst 1754 geboren sein: wahrscheinlich ein Zahlendreher.",
+                "FamilyDeck checks every entry and gives you the reason. Maria Wagner is said to have died in 1725 but to be born in 1754: probably swapped digits.",
+              )}
+            </p>
+            <ul>
+              <li>{t("Nach Art des Fehlers sortiert", "Sorted by kind of mistake")}</li>
+              <li>{t("Mit einer Notiz merken, was du klären willst", "Add a note about what you want to clear up")}</li>
+              <li>{t("Berichtigt wird in deinem Ahnenprogramm", "You correct it in your genealogy program")}</li>
+            </ul>
+          </div>
+          <div class="fd-cp fd-c5">
+            <img class="pc" {...pic["fd-pruefen"]} alt={t("Liste unplausibler Angaben", "List of implausible entries")} />
+          </div>
+        </div>
+      </section>
+      <section class="fd-all">
+        <div class="fi">
+          <h2>{t("Alle Ansichten", "All views")}</h2>
+          <dl>
+            <div>
+              <dt>{t("Übersicht", "Overview")}</dt>
+              <dd>{t("Wer, wann, wo: das Wichtigste auf einer Seite", "Who, when, where: the essentials on one page")}</dd>
+            </div>
+            <div>
+              <dt>{t("Verlauf", "Over time")}</dt>
+              <dd>{t("Was sich von Jahrzehnt zu Jahrzehnt ändert", "What changes from decade to decade")}</dd>
+            </div>
+            <div>
+              <dt>{t("Personen", "People")}</dt>
+              <dd>{t("Liste zum Suchen, Sortieren und Filtern", "A list to search, sort and filter")}</dd>
+            </div>
+            <div>
+              <dt>{t("Medien", "Media")}</dt>
+              <dd>{t("Bilder und Dokumente nach Person und Jahr", "Pictures and documents by person and year")}</dd>
+            </div>
+            <div>
+              <dt>{t("Statistik", "Statistics")}</dt>
+              <dd>{t("Lebensalter, Heirat, Kinder, Berufe, Vornamen", "Age, marriage, children, occupations, first names")}</dd>
+            </div>
+            <div>
+              <dt>{t("Vergleich", "Compare")}</dt>
+              <dd>{t("Zwei Linien, Gegenden oder Jahrhunderte", "Two lines, regions or centuries")}</dd>
+            </div>
+            <div>
+              <dt>Graph</dt>
+              <dd>{t("Wie zwei Menschen verwandt sind", "How two people are related")}</dd>
+            </div>
+            <div>
+              <dt set:html={t("Karte &amp; Zeit", "Map &amp; time")} />
+              <dd>{t("Wohnorte und Umzüge", "Homes and moves")}</dd>
+            </div>
+            <div>
+              <dt>{t("Baum", "Tree")}</dt>
+              <dd>{t("Der ganze Baum, aufgeteilt in Stammbäume", "The whole tree, divided into family trees")}</dd>
+            </div>
+            <div>
+              <dt>{t("Prüfen", "Review")}</dt>
+              <dd>{t("Was in den Daten nicht stimmen kann", "What cannot be right in the data")}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="fd-own">
+        <div class="fi">
+          <h2>{t("Deine Forschung bleibt deine", "Your research stays yours")}</h2>
+          <ul>
+            <li>
+              <b>{t("Nichts wird verändert", "Nothing gets changed")}</b>
+              <p>
+                {t(
+                  "FamilyDeck liest deine Datei nur. Du pflegst deinen Stammbaum weiter im gewohnten Programm.",
+                  "FamilyDeck only reads your file. You keep looking after your tree in the program you are used to.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Alles bleibt bei dir", "Everything stays with you")}</b>
+              <p>
+                {t(
+                  "Die Daten deiner Familie verlassen deinen Rechner nicht. Du brauchst kein Konto.",
+                  "Your family's data does not leave your computer. You do not need an account.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Deine Notizen bleiben", "Your notes remain")}</b>
+              <p>
+                {t(
+                  "Liest du später eine neue Fassung der Datei ein, bleiben deine Ergänzungen erhalten.",
+                  "If you load a newer version of the file later, your additions are kept.",
+                )}
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="go3" id="laden">
+        <div class="fi">
+          <h2>{t("So fängst du an", "How to start")}</h2>
+          <ol>
+            <li>
+              <b>{t("Stammbaum exportieren", "Export your tree")}</b>
+              <p>
+                {t(
+                  "Als GEDCOM-Datei, das können fast alle Ahnenprogramme. Getestet mit Ancestry und RootsMagic.",
+                  "As a GEDCOM file, which almost every genealogy program can do. Tested with Ancestry and RootsMagic.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("In FamilyDeck öffnen", "Open it in FamilyDeck")}</b>
+              <p>
+                {t(
+                  "Nach dem Einlesen siehst du, wie gut die Datei lesbar war und was fehlt.",
+                  "After loading you see how well the file could be read and what is missing.",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Losklicken", "Start clicking")}</b>
+              <p>
+                {t(
+                  "Noch keine Datei? Familie Schulte von dieser Seite ist als Beispiel eingebaut. Sie ist erfunden.",
+                  "No file yet? The Schulte family from this page is built in as an example. It is invented.",
+                )}
+              </p>
+            </li>
+          </ol>
+          <div class="btns">
+            <a href={download.appImage}>{t("FamilyDeck herunterladen", "Download FamilyDeck")}</a>
+            <a href={to("contact")}>{t("Frage stellen", "Ask a question")}</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Site>

@@ -1,0 +1,39 @@
+---
+import Site from "../layouts/Site.astro";
+import { site, type Lang } from "../lib/site";
+import "../styles/site/texte.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+---
+
+<Site lang={lang} page="imprint" title={t("Impressum · be spex", "Legal notice · be spex")} description={t("Anbieter dieser Seite: Bert Speckels.", "Provider of this site: Bert Speckels.")} top="q-top">
+  <h1 slot="top">{t("Impressum", "Legal notice")}</h1>
+  <main class="q law" style="margin-top:0">
+    <section>
+      <h2>{t("Angaben nach § 5 DDG", "Information under section 5 DDG (German law)")}</h2>
+      <address>
+        Bert Speckels<br />
+        <span class="fill">{t("Straße und Hausnummer", "Street and number")}</span><br />
+        <span class="fill">{t("PLZ und Ort", "Postcode and town")}</span><br />
+        {t("Deutschland", "Germany")}
+      </address>
+    </section>
+    <section>
+      <h2>{t("Kontakt", "Contact")}</h2>
+      <p>{t("E-Mail:", "Email:")} <a href="mailto:bespex@speckels.net">bespex@speckels.net</a></p>
+      <p>{t("Weitere Wege stehen unter", "Other ways are listed under")} <a href={to("contact")}>{t("Kontakt", "Contact")}</a>.</p>
+    </section>
+    <section>
+      <h2>{t("be spex", "be spex")}</h2>
+      <p>{t("be spex ist der Name, unter dem ich meine Programme veröffentliche. Sie sind freie Software; die Lizenz steht jeweils beim Quelltext auf GitHub.", "be spex is the name under which I publish my programs. They are free software; each licence is stored with the source code on GitHub.")}</p>
+    </section>
+    <section>
+      <h2>{t("Genannte Marken", "Trademarks")}</h2>
+      <p>{t("Claude Code, Codex, GitHub, Google Drive, Proton, Ancestry, RootsMagic und andere Namen gehören ihren Inhabern. Ich nenne sie nur, um zu sagen, womit meine Programme zusammenarbeiten.", "Claude Code, Codex, GitHub, Google Drive, Proton, Ancestry, RootsMagic and other names belong to their owners. I only mention them to say what my programs work with.")}</p>
+    </section>
+  </main>
+</Site>

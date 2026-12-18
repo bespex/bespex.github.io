@@ -1,0 +1,66 @@
+---
+// Proposal: everything in <span class="fill"> is still to be written by the author.
+import Site from "../layouts/Site.astro";
+import { site, type Lang } from "../lib/site";
+import "../styles/site/texte.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+---
+
+<Site
+  lang={lang}
+  page="about"
+  title={t("Über mich · be spex", "About me · be spex")}
+  description={t("Bert Speckels, Softwareentwickler aus Oldenburg, und wie die Programme von be spex entstehen.", "Bert Speckels, software developer from Oldenburg, Germany, and how the be spex programs come about.")}
+  top="q-top"
+>
+  <Fragment slot="top">
+    <h1>{t("Ich baue die Software, die mir gefehlt hat.", "I build the software I was missing.")}</h1>
+    <p class="lead">{t("Bert Speckels, Softwareentwickler aus Oldenburg", "Bert Speckels, software developer from Oldenburg, Germany")}</p>
+  </Fragment>
+  <main class="q" style="margin-top:0">
+    <section class="who">
+      <div class="photo">{t("Platz für dein Foto, Hochformat", "Room for your photo, portrait format")}</div>
+      <div>
+        <p class="say">{t("Software entwickle ich beruflich. be spex ist das, was daneben entsteht: Programme, die eine Frage aus meinem Alltag beantworten und dann wieder Platz machen.", "Software is my profession. be spex is what I make besides: programs that answer one question from my everyday life and then get out of the way.")}</p>
+        <p style="margin-top:20px"><span class="fill">{t("Dein Beruf in einem Satz: seit wann, was für Software, für wen?", "Your job in one sentence: since when, what kind of software, for whom?")}</span></p>
+        <p><span class="fill">{t("Etwas Persönliches: Was machst du, wenn der Rechner aus ist?", "Something personal: what do you do when the computer is off?")}</span></p>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>{t("So entstehen meine Programme", "How my programs come about")}</h2>
+      <div><h3>{t("Am Anfang steht eine Frage", "It starts with a question")}</h3><p>{t("Was ist heute wirklich dran? Was ändert die KI gerade? Das Programm soll genau diese Frage beantworten. Was nicht dazu beiträgt, bleibt weg.", "What really matters today? What is the AI changing right now? The program should answer exactly that question. What does not help stays out.")}</p></div>
+      <div><h3>{t("Ich benutze es selbst", "I use it myself")}</h3><p>{t("Was mich beim Arbeiten stört, fällt mir dadurch schnell auf und wird geändert. Deshalb erscheinen neue Versionen oft in kleinen Schritten.", "That way I soon notice what gets in the way, and change it. This is why new versions often come in small steps.")}</p></div>
+      <div><h3>{t("Es gehört dir", "It is yours")}</h3><p>{t("Der Quelltext ist offen, die Programme kosten nichts und brauchen kein Konto bei mir. Deine Daten bleiben auf deinem Rechner oder deinem Server.", "The source code is open, the programs cost nothing and need no account with me. Your data stays on your computer or your own server.")}</p></div>
+    </section>
+
+    <section>
+      <h2>{t("Wie es dazu kam", "How it came about")}</h2>
+      <ul class="line" style="margin-top:22px">
+        <li><time><span class="fill">{t("Jahr", "Year")}</span></time><b>{t("Die ersten Programme", "The first programs")}</b><p><span class="fill">{t("Womit hat es angefangen? Erster Rechner, Studium, erste Stelle", "How did it start? First computer, studies, first job")}</span></p></li>
+        <li><time>2023</time><b>Image Organizr</b><p>{t("Ein Java-Programm, das Fotos paarweise vergleicht und so in eine Reihenfolge bringt. Daraus wurde später Pictorix.", "A Java program that compares photos in pairs and so puts them in order. It later became Pictorix.")}</p></li>
+        <li><time>{t("November 2026", "November 2026")}</time><b>be spex</b><p>{t("PocketTray räumt das Panel auf, Qiew zeigt Dateien, CodeDeck behält KI-Sessions im Blick. Dazu kommen Maillet, Tasqlet, Pictorix und FileDeck.", "PocketTray tidies up the panel, Qiew shows files, CodeDeck keeps an eye on AI sessions. Maillet, Tasqlet, Pictorix and FileDeck join them.")}</p></li>
+        <li><time>{t("Dezember 2026", "December 2026")}</time><b>FamilyDeck {t("und", "and")} Daylet</b><p>{t("FamilyDeck wertet Stammbäume aus. Daylet hilft, Termine rechtzeitig vorzubereiten, und ist noch in Arbeit.", "FamilyDeck analyses family trees. Daylet helps to prepare for dates in good time and is still in progress.")}</p></li>
+      </ul>
+    </section>
+
+    <div class="two" style="display:grid;gap:40px">
+      <section>
+        <h2>{t("Womit ich baue", "What I build with")}</h2>
+        <p>{t("Die Desktop-Programme bestehen aus Rust und TypeScript, zusammengehalten von Tauri. Die Oberflächen entstehen mit React oder Svelte.", "The desktop programs are written in Rust and TypeScript, held together by Tauri. The interfaces are made with React or Svelte.")}</p>
+        <p><a href="https://github.com/bespex">{t("Quelltext auf GitHub", "Source code on GitHub")}</a></p>
+      </section>
+      <section>
+        <h2>{t("Außerdem", "Also")}</h2>
+        <p>{t("Mein Seitenprojekt heißt", "My side project is called")} <a href="https://ruumble-project.github.io/">Ruumble</a>: {t("ein Sprachchat, der wie ein Bürogebäude aufgebaut ist.", "a voice chat that is built like an office building.")}</p>
+        <p><span class="fill">{t("Suchst du Aufträge, Mitstreiter oder einfach Rückmeldungen? Ein Satz dazu", "Are you looking for projects, contributors or just feedback? One sentence about it")}</span></p>
+        <p style="margin-top:20px"><a class="btn" href={to("contact")}>{t("Schreib mir", "Write to me")}</a></p>
+      </section>
+    </div>
+  </main>
+</Site>

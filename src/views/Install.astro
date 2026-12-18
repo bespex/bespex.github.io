@@ -1,0 +1,104 @@
+---
+import Cmd from "../components/site/Cmd.astro";
+import Site from "../layouts/Site.astro";
+import { downloads } from "../lib/downloads";
+import { site, type Lang } from "../lib/site";
+import "../styles/site/texte.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const { t, to } = site(lang);
+const pictorix = await downloads("pictorix");
+const apk = "https://github.com/bespex/Maillet/releases/tag/android-v0.4.0";
+const rel = (repo: string) => `https://github.com/bespex/${repo}/releases/latest`;
+const programs: { icon: string; name: string; pkg: string; what: string; image?: string }[] = [
+  { icon: "codedeck", name: "CodeDeck", pkg: "codedeck", what: t("Claude Code und Codex im Blick", "Keep an eye on Claude Code and Codex"), image: rel("CodeDeck") },
+  { icon: "marq", name: "Qiew", pkg: "qiew", what: t("alle neun Betrachter auf einmal", "all nine viewers at once"), image: "https://github.com/bespex/Qiew/releases" },
+  { icon: "filedeck", name: "FileDeck", pkg: "filedeck", what: t("Dateibrowser für Ordner, Server und Cloud", "file browser for folders, servers and the cloud"), image: rel("FileDeck") },
+  { icon: "pockettray", name: "PocketTray", pkg: "pockettray", what: t("Tasche für Tray-Symbole, für Cinnamon", "a pocket for tray icons, for Cinnamon") },
+  { icon: "maillet", name: "Maillet", pkg: "maillet", what: t("E-Mail im Tray", "email in the tray"), image: "https://github.com/bespex/Maillet/releases" },
+  { icon: "tasqlet", name: "Tasqlet", pkg: "tasqlet", what: t("Aufgaben und Notizen im Tray", "tasks and notes in the tray"), image: rel("Tasqlet") },
+  { icon: "pictorix", name: "Pictorix", pkg: "pictorix", what: t("Fotos sortieren und bewerten", "sort and rate photos"), image: rel("Pictorix") },
+  { icon: "familydeck", name: "FamilyDeck", pkg: "familydeck", what: t("Stammbaum auswerten", "analyse your family tree"), image: rel("FamilyDeck") },
+];
+---
+
+<Site
+  lang={lang}
+  page="install"
+  title={t("Installieren · be spex", "Install · be spex")}
+  description={t("Die Programme von be spex unter Ubuntu, Linux Mint und Debian, als AppImage oder unter Windows installieren.", "Install the be spex programs on Ubuntu, Linux Mint and Debian, as an AppImage or on Windows.")}
+  top="q-top"
+>
+  <Fragment slot="top">
+    <h1>{t("Einmal einrichten, dann läuft es mit.", "Set it up once, and it keeps itself up to date.")}</h1>
+    <p class="lead">{t("Unter Ubuntu, Linux Mint und Debian kommen alle Programme aus einer Paketquelle. Updates installiert dann dein System.", "On Ubuntu, Linux Mint and Debian all programs come from one package source. Your system then installs the updates.")}</p>
+  </Fragment>
+  <main class="q" style="margin-top:0">
+    <nav class="ways" aria-label={t("Dein System", "Your system")}>
+      <a href="#apt"><b>Ubuntu, Mint, Debian</b>{t("Paketquelle einrichten, danach mit APT", "Set up the package source, then use APT")}</a>
+      <a href="#appimage"><b>{t("Anderes Linux", "Other Linux")}</b>{t("Eine Datei laden und starten", "Download one file and start it")}</a>
+      <a href="#windows"><b>Windows {t("und", "and")} Android</b>{t("Pictorix und Maillet", "Pictorix and Maillet")}</a>
+    </nav>
+
+    <section id="apt">
+      <h2>Ubuntu, Linux Mint, Debian</h2>
+      <p>{t("Das geht ab Ubuntu 24.04, Linux Mint 22 und Debian 13. Öffne ein Terminal und füge die Befehle ein.", "This works from Ubuntu 24.04, Linux Mint 22 and Debian 13. Open a terminal and paste the commands.")}</p>
+      <ol class="steps" style="margin-top:28px;list-style:none">
+        <li>
+          <h3>{t("Paketquelle einrichten, nur beim ersten Mal", "Set up the package source, only the first time")}</h3>
+          <Cmd lang={lang} lines={["curl -fsSLO https://bespex.run/apt/be-spex-archive-keyring.deb", "sudo apt install ./be-spex-archive-keyring.deb", "sudo apt update"]} />
+          <p class="small">{t("Das kleine Paket bringt den Schlüssel mit, mit dem alle Pakete signiert sind. So erkennt dein System, dass sie von mir kommen.", "This small package brings the key that signs all packages. That is how your system knows they come from me.")}</p>
+        </li>
+        <li>
+          <h3>{t("Programme installieren", "Install programs")}</h3>
+          <Cmd lang={lang} lines={["sudo apt install codedeck qiew filedeck"]} />
+          <p>{t("Nimm, was du brauchst. Die Paketnamen:", "Take what you need. These are the package names:")}</p>
+          <table class="tab" style="margin-top:16px">
+            <thead><tr><th scope="col">{t("Programm", "Program")}</th><th scope="col">{t("Paket", "Package")}</th></tr></thead>
+            <tbody>
+              {programs.map((p) => <tr><td><img src={`/icons/${p.icon}.svg`} alt="" />{p.name}</td><td><code>{p.pkg}</code><br /><span class="small">{p.what}</span></td></tr>)}
+            </tbody>
+          </table>
+        </li>
+        <li>
+          <h3>{t("Fertig", "Done")}</h3>
+          <p>{t("Neue Versionen kommen mit den normalen Systemupdates. Wieder loswerden kannst du ein Programm mit", "New versions arrive with your normal system updates. To get rid of a program, use")} <code>sudo apt remove</code>.</p>
+        </li>
+      </ol>
+      <details style="margin-top:26px">
+        <summary>{t("Schlüssel selbst prüfen", "Check the key yourself")}</summary>
+        <p class="small" style="margin-top:10px;overflow-wrap:anywhere">{t("Der Schlüssel liegt unter", "The key is at")} <a href="/key.asc">bespex.run/key.asc</a>. {t("Sein Fingerabdruck:", "Its fingerprint:")} <code>5200 6D90 BDB8 272E D203 7F60 36AE 9C5B 18B0 3CC0</code></p>
+      </details>
+    </section>
+
+    <section id="appimage">
+      <h2>{t("Anderes Linux: AppImage", "Other Linux: AppImage")}</h2>
+      <p>{t("Ein AppImage ist das ganze Programm in einer Datei. Lade sie herunter, erlaube in den Eigenschaften der Datei das Ausführen und starte sie mit einem Doppelklick.", "An AppImage is the whole program in one file. Download it, allow it to be executed in the file's properties, and start it with a double-click.")}</p>
+      <p>{programs.filter((p) => p.image).map((p, i) => <>{i > 0 && " · "}<a href={p.image}>{p.name}</a></>)}</p>
+      <p class="small">{t("PocketTray gehört zur Arbeitsfläche Cinnamon und kommt nur als Paket.", "PocketTray is part of the Cinnamon desktop and comes only as a package.")}</p>
+    </section>
+
+    <div class="two" id="windows" style="display:grid;gap:44px">
+      <section>
+        <h2>Windows</h2>
+        <p>{t("Pictorix läuft auch unter Windows 10 und 11. Das Installationsprogramm braucht keine Administratorrechte.", "Pictorix also runs on Windows 10 and 11. The installer needs no administrator rights.")}</p>
+        <p><a class="btn" href={pictorix.windows}>{t("Pictorix für Windows", "Pictorix for Windows")}</a></p>
+        <p class="small">{t("Das Programm ist noch nicht signiert, deshalb kann Windows vor einem unbekannten Herausgeber warnen. Klicke dann auf „Weitere Informationen“ und „Trotzdem ausführen“. FamilyDeck für Windows folgt.", "The installer is not signed yet, so Windows may warn about an unknown publisher. Then click “More info” and “Run anyway”. FamilyDeck for Windows will follow.")}</p>
+      </section>
+      <section>
+        <h2>Android</h2>
+        <p>{t("Maillet gibt es als APK-Datei. Beim Öffnen fragt Android einmal, ob du Apps aus dieser Quelle installieren möchtest.", "Maillet comes as an APK file. When you open it, Android asks once whether you want to install apps from this source.")}</p>
+        <p><a class="btn" href={apk}>{t("Maillet für Android", "Maillet for Android")}</a></p>
+        <p class="small">{t("Tasqlet für Android ist im Test, Daylet in Arbeit.", "Tasqlet for Android is in testing, Daylet in progress.")}</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>{t("Klappt etwas nicht?", "Something does not work?")}</h2>
+      <p>{t("Schreib mir, welches System du hast und was im Terminal steht.", "Tell me which system you have and what the terminal says.")} <a href={to("contact")}>{t("Zum Kontakt", "Contact me")}</a></p>
+    </section>
+  </main>
+</Site>
