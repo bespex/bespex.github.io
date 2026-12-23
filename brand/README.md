@@ -1,7 +1,7 @@
 # be spex – Corporate Identity
 
 Stand 2026-11-16. Baut auf dem auf, was es schon gibt: Website `bespex.github.io` (Farben, Schrift, „be“ über
-„spex“), App-Icons, die URL-Schriftzüge in `Logos/`, die Daten in `bespex.github.io/src/data/apps.ts`. Neu sind die
+„spex“), App-Icons, die URL-Schriftzüge in `brand/logos/`, die Daten in `bespex.github.io/src/data/apps.ts`. Neu sind die
 Regeln, die das zusammenhalten, die Schriftzüge der Qiew-Programme und die Frage, wo was erscheint. Die Tafel dazu:
 `board.html` (Bild: `board.png`, neu bauen mit `node brand/build.mjs` aus dem Repo-Wurzelordner).
 
@@ -107,7 +107,7 @@ Regel: Die App-Farben erscheinen in Icons, Website-Karten und App-Seiten, nie im
 - **Open Sans** (frei, OFL; die Website lädt sie schon als `@fontsource-variable/open-sans`) für alles: Text 400,
   Hervorhebung 600, Schriftzüge 800 mit enger Laufweite (−0,03 em) wie heute „be spex“ auf der Website.
 - **Monospace** für Befehle, Dateinamen und Code: System-Monospace (JetBrains Mono, DejaVu Sans Mono).
-- Logos werden als SVG mit **Pfaden** ausgeliefert, nicht als Text. Die URL-Schriftzüge in `Logos/` nutzen heute
+- Logos werden als SVG mit **Pfaden** ausgeliefert, nicht als Text. Die URL-Schriftzüge in `brand/logos/` nutzen heute
   „Nimbus Sans“ als Schrift im SVG. Auf Rechnern ohne diese Schrift sieht das anders aus. Neu setzen in Open Sans 800,
   dann in Pfade wandeln.
 
@@ -116,7 +116,7 @@ Regel: Die App-Farben erscheinen in Icons, Website-Karten und App-Seiten, nie im
 - **Hauptform:** „be“ (orange) über „spex“ (grau, dunkel: weiß), linksbündig, eng gesetzt. So zeigt es heute
   `be-spex.png` und der Website-Kopf.
 - **Einzeilig:** „be spex“, „be“ orange, „spex“ grau. Für Fußzeilen, About-Dialoge und kleine Absenderzeilen.
-- **Plakette:** der runde Metall-Badge (`be-spex-logo.png`, `be-spex-badge.webp`). Nur für Avatar und Profilbild
+- **Plakette:** der runde Metall-Badge (`brand/be-spex-logo.png`, `be-spex-badge.webp`). Nur für Avatar und Profilbild
   (GitHub-Organisation, Social), nicht in Programmen, weil er bei kleiner Größe matschig wird.
 - **Schutzraum:** um das Logo herum mindestens die Höhe des „e“ frei. Nicht dehnen, nicht umfärben, keine Schatten.
 
@@ -151,7 +151,7 @@ Die Familie selbst: **Qiew**, `Q` orange, `iew` voll in Schriftfarbe: „Quick v
 ### Die anderen Programme: die Idee hervorheben
 
 Regel: **Der Teil, der die Idee trägt, im Markenorange**, der Rest im Markengrau (dunkel: weiß). Klein, Open Sans
-800. So zeigen es schon die URL-Schriftzüge in `Logos/` (code|deck, mail|let).
+800. So zeigen es schon die URL-Schriftzüge in `brand/logos/` (code|deck, mail|let).
 
 | App | Schriftzug | Idee |
 |---|---|---|
@@ -199,7 +199,7 @@ Drei Formen, eine Bauweise: 512 × 512, abgerundet, ein **heller Hauptglyph** un
 |---|---|---|
 | **Kopf** | Icon (Höhe = 2 Zeilen) · Schriftzug · darunter `tagline` klein | README-Kopf, App-Seite, About-Dialog |
 | **Zeile** | Icon (Höhe = Versalhöhe × 1,4) · Schriftzug | Website-Karte, Menüs, Dokumentkopf |
-| **URL** | `bespex.run/` in Schriftfarbe, normale Stärke, Punkte als Kreise · Schriftzug | Folien, Aufkleber, Social-Bilder (wie `Logos/url-*.svg`) |
+| **URL** | `bespex.run/` in Schriftfarbe, normale Stärke, Punkte als Kreise · Schriftzug | Folien, Aufkleber, Social-Bilder (wie `brand/logos/url-*.svg`) |
 | **Absender** | „be spex“ einzeilig, klein, rechts oder unten | Fußzeilen, About, Dokumente |
 
 ## 10 Domains und Kennungen

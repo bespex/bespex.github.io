@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1560.715" height="197.537" viewBox="0 0 1560.715 197.537">
+  <title>url-codedeck.svg</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+      <text transform="matrix(1 0 0 1 445.616 158.087)" x="0" y="0" xml:space="preserve" font-family="&apos;Nimbus Sans&apos;, sans-serif" font-size="205" font-weight="bold" fill="#6b7280"><tspan x="0" y="0">deck</tspan></text>
+      <text transform="matrix(1 0 0 1 0 158.801)" x="0" y="0" xml:space="preserve" font-family="&apos;Nimbus Sans&apos;, sans-serif" font-size="205" font-weight="bold" fill="#ff6a13"><tspan x="0" y="0">code</tspan></text>
+      <text transform="matrix(0.65 0 0 0.687 926.347 159.347)" x="0" y="0" xml:space="preserve" font-family="&apos;Nimbus Sans&apos;, sans-serif" font-size="205" fill="#f3f4f6"><tspan x="0" y="0">bespex</tspan></text>
+      <text transform="matrix(0.615 0 0 0.687 1378.21 159.347)" x="0" y="0" xml:space="preserve" font-family="&apos;Nimbus Sans&apos;, sans-serif" font-size="205" fill="#f3f4f6"><tspan x="0" y="0">run</tspan></text>
+    </g>
+    <circle cx="910.347" cy="146.075" r="12" fill="#f3f4f6"/>
+    <circle cx="1365.347" cy="146.075" r="12" fill="#f3f4f6"/>
+  </g>
+</svg>
