@@ -90,9 +90,13 @@ const programs: { icon: string; name: string; pkg: string; what: string; image?:
       </section>
       <section>
         <h2>Android</h2>
-        <p>{t("Maillet gibt es als APK-Datei. Beim Öffnen fragt Android einmal, ob du Apps aus dieser Quelle installieren möchtest.", "Maillet comes as an APK file. When you open it, Android asks once whether you want to install apps from this source.")}</p>
-        <p><a class="btn" href={apk}>{t("Maillet für Android", "Maillet for Android")}</a></p>
-        <p class="small">{t("Tasqlet für Android ist im Test, Daylet in Arbeit.", "Tasqlet for Android is in testing, Daylet in progress.")}</p>
+        <p>{t("Maillet, Daylet und Tasqlet gibt es ab Android 13 als signierte APK-Dateien. Für automatische Updates lässt sich die fertige Obtainium-Konfiguration importieren.", "Maillet, Daylet and Tasqlet are available for Android 13+ as signed APK files. For automatic updates, import the ready-made Obtainium configuration.")}</p>
+        <p>
+          <a class="btn" href={apk}>{t("Maillet für Android", "Maillet for Android")}</a>
+          {" "}
+          <a class="btn" href="/obtainium-spexlets.json">{t("Obtainium-Import", "Obtainium import")}</a>
+        </p>
+        <p class="small">{t("Beim ersten Öffnen einer APK fragt Android einmal, ob Apps aus dieser Quelle installiert werden dürfen. Ein eigenes F-Droid-Repository (bespex.run/fdroid/) ist in Vorbereitung.", "When opening an APK for the first time, Android asks once whether to allow installing apps from this source. A dedicated F-Droid repository (bespex.run/fdroid/) is in preparation.")}</p>
       </section>
     </div>
 
